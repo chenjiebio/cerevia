@@ -155,18 +155,18 @@ section{position:relative}
 /* ---------- RNA ---------- */
 #rna{padding:clamp(100px,18vh,220px) var(--pad)}
 #rna .head{display:grid;grid-template-columns:1fr;gap:clamp(.9rem,2.4vh,1.6rem);align-items:start;margin-bottom:clamp(3rem,8vh,6rem)}
-.tabs{display:flex;gap:0;border-top:1px solid rgba(255,255,255,.3)}
-.tab{flex:1;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;text-align:left;padding:1.3rem 1rem 1.3rem 0;cursor:pointer;position:relative;font:inherit;opacity:.6;transition:opacity .5s}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid rgba(255,255,255,.3)}
+.tab{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.3);color:#fff;text-align:left;padding:1.3rem 1rem 1.3rem 0;cursor:pointer;position:relative;font:inherit;opacity:.6;transition:opacity .5s}
 .tab:hover,.tab[aria-selected=true]{opacity:1}
 .tab::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--botanical);transform:scaleX(0);transform-origin:left}
-.tab[aria-selected=true]::after{transform:scaleX(1);transition:transform 9s linear}
+.tab[aria-selected=true]::after{transform:scaleX(1);transition:transform .45s var(--ease)}
 .tab b{display:block;font-weight:400;letter-spacing:-.035em;font-size:clamp(1.3rem,2vw,2rem);margin-top:.5rem;line-height:1.05}
 .rna-stage{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.5rem,3vw,3.5rem);margin-top:1.4rem;align-items:center}
 #rc{width:100%;height:clamp(300px,48vh,520px);display:block}
 .rna-copy h3{margin-bottom:1rem;font-size:clamp(1.8rem,2.8vw,3rem)}
 .rna-copy p{max-width:none;font-size:clamp(.95rem,1.1vw,1.15rem)}
 @media(min-width:861px){.rna-copy p{white-space:nowrap}}
-@media(max-width:860px){#rna .head,.rna-stage{grid-template-columns:1fr;gap:1.6rem}.tabs{flex-direction:row;gap:.9rem}.tab{padding:.7rem 0;flex:1 1 0;min-width:0}.tab b{font-size:.9rem;line-height:1.15;margin-top:.35rem;letter-spacing:-.02em}.tab:nth-child(3){flex-grow:1.5}#rc{height:250px}.rna-stage{margin-top:.6rem;gap:.4rem}.rna-copy h3{margin-bottom:.5rem}}
+@media(max-width:860px){#rna .head,.rna-stage{grid-template-columns:1fr;gap:1.6rem}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:1rem}.tab{padding:.55rem 0;min-width:0}.tab .t-cap{display:none}.tab b{font-size:.9rem;line-height:1.15;margin-top:.35rem;letter-spacing:-.02em}#rc{height:250px}.rna-stage{margin-top:.6rem;gap:.4rem}.rna-copy h3{margin-bottom:.5rem}}
 
 /* decode scramble colour on white sections */
 .light .dc span[style*='opacity']{}
@@ -459,15 +459,19 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
     <p class="t-body dc">Different programmable medicines give us different ways to act on cells, each matched to a therapeutic goal.</p>
   </div>
   <div class="tabs" role="tablist" aria-label="RNA modalities">
-    <button class="tab" role="tab" aria-selected="true" data-i="0" id="tab0" aria-controls="rpanel"><span class="t-cap">I</span><b>RNA Editing</b></button>
-    <button class="tab" role="tab" aria-selected="false" data-i="1" id="tab1" aria-controls="rpanel"><span class="t-cap">II</span><b>RNA Silencing</b></button>
-    <button class="tab" role="tab" aria-selected="false" data-i="2" id="tab2" aria-controls="rpanel"><span class="t-cap">III</span><b>RNA Splicing Modulation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="0" data-i="0" id="tab0" aria-controls="rpanel"><span class="t-cap">I</span><b>RNA Editing</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="1" id="tab1" aria-controls="rpanel"><span class="t-cap">II</span><b>RNA Silencing</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="2" id="tab2" aria-controls="rpanel"><span class="t-cap">III</span><b>RNA Splicing Modulation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="3" id="tab3" aria-controls="rpanel"><span class="t-cap">IV</span><b>Gene Replacement</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="4" id="tab4" aria-controls="rpanel"><span class="t-cap">V</span><b>Genome Editing</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="5" id="tab5" aria-controls="rpanel"><span class="t-cap">VI</span><b>Gene Regulation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="6" id="tab6" aria-controls="rpanel"><span class="t-cap">VII</span><b>Secreted Proteins</b></button>
   </div>
   <div class="rna-stage" id="rpanel" role="tabpanel" aria-labelledby="tab0">
     <canvas id="rc" role="img" aria-label="Animated RNA molecule illustrating the selected modality"></canvas>
     <div class="rna-copy">
-      <h3 class="t-title" id="rt">RNA Editing</h3>
-      <p class="t-body" id="rd">Correct disease-associated RNA sequences.</p>
+      <h3 class="t-title" id="rt">One platform, many medicines</h3>
+      <p class="t-body" id="rd">Select a modality to see how it works.</p>
     </div>
   </div>
 </section>
@@ -913,8 +917,12 @@ const rc=setup2d($('#rc'));
 const modes=[
  {t:'RNA Editing',d:'Correct disease-associated RNA sequences.'},
  {t:'RNA Silencing',d:'Reduce harmful or excessive gene expression.'},
- {t:'RNA Splicing Modulation',d:'Exclude toxic exons to boost protein expression.'}];
-let rmode=0, rstart=performance.now(), rtimer=null;
+ {t:'RNA Splicing Modulation',d:'Exclude toxic exons to boost protein expression.'},
+ {t:'Gene Replacement',d:'Deliver a working copy of a missing gene.'},
+ {t:'Genome Editing',d:'Correct disease-causing DNA sequences.'},
+ {t:'Gene Regulation',d:'Turn gene expression up or down without changing the sequence.'},
+ {t:'Secreted Proteins',d:'Make brain cells produce therapeutic proteins.'}];
+let rmode=-1, rstart=performance.now(), rtimer=null;
 const LOOP=9000;
 const RW='#ffffff', RG='#CDEBA5';
 let RSEQ=null;
@@ -940,7 +948,7 @@ function rring(ctx,x,y,r,a,glow=.16){
   ctx.strokeStyle='rgba(205,235,165,.8)'; ctx.lineWidth=1.4; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.moveTo(-r*1.3,r*.28); ctx.quadraticCurveTo(0,-r*.06,r*1.3,r*.24); ctx.stroke(); ctx.setLineDash([]);
   ctx.restore(); ctx.globalAlpha=1 }
 const RLABELS=true;
-const RBC={A:'#CDEBA5',U:'#ffffff',G:'#7fcaa6',C:'#E9F6CC'};
+const RBC={A:'#CDEBA5',U:'#ffffff',T:'#ffffff',G:'#7fcaa6',C:'#E9F6CC',X:'#ff6b6b'};
 function rlabel(ctx,txt,x,y,a,al='left',col='#ffffff'){ if(!RLABELS||a<=.01)return; ctx.save(); ctx.globalAlpha=a*.85; ctx.fillStyle=col; ctx.font='500 10.5px Geist,Helvetica,Arial,sans-serif'; ctx.textAlign=al; ctx.textBaseline='middle'; if('letterSpacing' in ctx) ctx.letterSpacing='1.4px'; ctx.fillText(txt.toUpperCase(),x,y); ctx.restore(); ctx.globalAlpha=1 }
 function rpill(ctx,txt,x,y,a,col='#ffffff',sub){
   if(!RLABELS||a<=.01)return; ctx.save(); ctx.font='600 11px Geist,Helvetica,Arial,sans-serif'; if('letterSpacing' in ctx) ctx.letterSpacing='1.2px'; const tw=ctx.measureText(txt.toUpperCase()).width+18, th=22;
@@ -993,7 +1001,11 @@ function drawRNA(t){
   const lx=i=>x0+i*sp, wob=i=>Math.sin(i*.45+t*.0011)*2.5;
   const seqAt=(i,o)=>{ const L=(typeof MECP2==='string'?MECP2:'ACGU')[(i+o)%800]; return L==='T'?'U':L };
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  if(rmode===0){
+  if(rmode<0){
+    // nothing plays until a modality is chosen: a still strand
+    const ip=[],il=[]; for(let i=0;i<N;i++){ ip.push({x:lx(i),y:baseY,a:1}); il.push(seqAt(i,300)) }
+    rbases(ctx,ip,il,1,14*k,.55,'rgba(255,255,255,1)');
+  }else if(rmode===0){
     // RNA editing: guide RNA pairs with the message, ADAR flips the target base out of the helix and edits it
     const yT=baseY+30*k, yG=baseY-22*k, gE=rE(sm(.08,.3,u)), gOut=1-sm(.78,.95,u), ga=gE*gOut, f=sm(.52,.62,u);
     const letters=[]; for(let i=0;i<N;i++) letters.push(seqAt(i,300)); letters[m]='A'; letters[m-1]='U'; letters[m+1]='G';
@@ -1033,7 +1045,7 @@ function drawRNA(t){
     rclamp(ctx,lx(mp),cy,40*Math.max(.8,k)*Math.min(1,Math.max(.7,w/460)),rin*(1-rout)*fade,'ago');
     const fl=1-Math.min(1,Math.abs(u-.52)/.05); if(fl>0){ ctx.globalAlpha=fl; ctx.strokeStyle=RG; ctx.lineWidth=1.8; for(let q=0;q<10;q++){ const a=q/10*6.2832; ctx.beginPath(); ctx.moveTo(lx(mp)+Math.cos(a)*10,yM+Math.sin(a)*10); ctx.lineTo(lx(mp)+Math.cos(a)*(22+fl*10),yM+Math.sin(a)*(22+fl*10)); ctx.stroke() } ctx.globalAlpha=1 }
     rlabel(ctx,cut>.5?'Toxic RNA degraded':'Toxic RNA',lx(0)-4,yM+26*k,(1-sm(.9,.97,u))*fade,'left','#ff6b6b'); rpill(ctx,'Argonaute-2 (RISC)',lx(mp),cy+84*k,rin*(1-rout)*fade);
-  }else{
+  }else if(rmode===2){
     // splicing modulation: an antisense oligo makes the cell leave out a toxic (poison) exon, restoring productive mRNA
     const ew=Math.min(w*.17,118), gi=(w*.9-3*ew)/2, xs=[w*.05,w*.05+ew+gi,w*.05+2*(ew+gi)], y1=baseY-40*k, y2=baseY+58*k, eh=30, POI='#ff6b6b';
     const incA=1-sm(.3,.46,u), skipA=sm(.34,.5,u), dim=sm(.34,.5,u);
@@ -1060,20 +1072,69 @@ function drawRNA(t){
     // labels, kept clear of the drawing
     rlabel(ctx,'Pre-mRNA',xs[0],y1+eh/2+16*k,fade*(1-sm(.6,.7,u))); rlabel(ctx,'Poison exon',xs[1]+ew/2,y1+eh/2+14*k,fade*(1-sm(.1,.28,u)),'center',POI); rlabel(ctx,'ASO',ax+58,ay,aa,'left',RG);
     rlabel(ctx,'Poison exon included: mRNA degraded',w/2,y2+eh/2+18*k,pa*(1-sm(.28,.4,u)),'center',POI); rlabel(ctx,'Poison exon skipped: more protein',w/2,y2+eh/2+18*k,ia*sm(.74,.84,u),'center',RG);
+  }else if(rmode===3){
+    // gene replacement: the delivered gene copy is transcribed and a working protein is made
+    const cx0=w*.2, ring=Math.min(34*k+8,44,w*.075), a1=sm(.04,.16,u)*fade, tx=sm(.2,.62,u), pa=sm(.62,.8,u)*fade, nmax=w<460?9:14;
+    ctx.save(); ctx.globalAlpha=a1; ctx.strokeStyle='rgba(255,255,255,.35)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cx0,baseY,ring,0,6.2832); ctx.stroke(); ctx.restore();
+    for(let i=0;i<20;i++){ const an=i/20*6.2832-1.5708+(reduce?0:t*.0002); ctx.globalAlpha=a1; ctx.fillStyle=RBC[seqAt(i,200)]; ctx.beginPath(); ctx.arc(cx0+Math.cos(an)*ring,baseY+Math.sin(an)*ring,3,0,6.2832); ctx.fill() } ctx.globalAlpha=1;
+    const nm=Math.floor(tx*nmax), mx0=cx0+ring+28, step=Math.min(20,(w*.7-mx0)/(nmax-1));
+    const mp=[],ml=[]; for(let i=0;i<nm;i++){ mp.push({x:mx0+i*step,y:baseY+Math.sin(i*.5+t*.0011)*2.5,a:1}); ml.push(seqAt(i,200)) }
+    rbases(ctx,mp,ml,1,12*k,fade*sm(.2,.26,u),'rgba(255,255,255,1)');
+    ctx.globalAlpha=a1*.7; ctx.strokeStyle='#fff'; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(cx0+ring+6,baseY); ctx.lineTo(cx0+ring+20,baseY); ctx.moveTo(cx0+ring+15,baseY-4); ctx.lineTo(cx0+ring+20,baseY); ctx.lineTo(cx0+ring+15,baseY+4); ctx.stroke(); ctx.globalAlpha=1;
+    const px=w*.86;
+    if(pa>.01){ ctx.save(); ctx.globalAlpha=pa; ctx.strokeStyle=RG; ctx.lineWidth=3.2; ctx.lineCap='round'; ctx.beginPath(); for(let q=0;q<=60;q++){ const a2=q/60*6.2832, x=px+Math.sin(3*a2+1)*26, y=baseY+Math.sin(2*a2)*20; q?ctx.lineTo(x,y):ctx.moveTo(x,y) } ctx.stroke(); ctx.restore() }
+    rlabel(ctx,'Working gene copy',w<460?8:cx0,baseY+ring+22*k,a1,w<460?'left':'center'); rlabel(ctx,'mRNA',mx0+Math.max(0,nm-1)*step/2,baseY+34*k,fade*sm(.3,.4,u),'center'); rlabel(ctx,'Functional protein',px,baseY+44*k,pa,'center',RG);
+  }else if(rmode===4){
+    // genome editing: the editor cuts the DNA at the disease-causing base and the sequence is corrected
+    const yT=baseY-12*k, yB=baseY+16*k, cutP=sm(.4,.5,u), fix=sm(.58,.7,u), close=sm(.7,.8,u), ein=rE(sm(.08,.3,u)), eout=rE(sm(.82,.96,u)), gap=cutP*(1-close)*14, POI='#ff6b6b';
+    const comp={A:'T',T:'A',G:'C',C:'G'}, dna=i=>(typeof MECP2==='string'?MECP2:'ACGT')[(i+500)%800];
+    const tl=[],bl=[],tp=[],bp=[]; for(let i=0;i<N;i++){ let L=dna(i); if(i===m) L=fix>.5?'A':'X'; tl.push(L); bl.push(i===m?(fix>.5?'T':'X'):comp[L]||'A'); const sh=(i<=m?-1:1)*gap*.5, y=wob(i); tp.push({i,x:lx(i)+sh,y:yT+y,a:1}); bp.push({i,x:lx(i)+sh,y:yB+y,a:1}) }
+    const parts=a=>(gap<.5?[a]:[a.slice(0,m+1),a.slice(m+1)]);
+    for(const p of parts(tp)) rbases(ctx,p,p.map(q=>tl[q.i]),1,12*k,fade,'rgba(255,255,255,1)');
+    for(const p of parts(bp)) rbases(ctx,p,p.map(q=>bl[q.i]),-1,12*k,fade,'rgba(255,255,255,1)');
+    const fl=1-Math.min(1,Math.abs(u-.45)/.04); if(fl>0){ ctx.globalAlpha=fl; ctx.strokeStyle=RG; ctx.lineWidth=1.8; for(let q=0;q<10;q++){ const a=q/10*6.2832; ctx.beginPath(); ctx.moveTo(lx(m)+Math.cos(a)*14,baseY+Math.sin(a)*14); ctx.lineTo(lx(m)+Math.cos(a)*(26+fl*10),baseY+Math.sin(a)*(26+fl*10)); ctx.stroke() } ctx.globalAlpha=1 }
+    const py=lerp(baseY-86*k,baseY-52*k,ein), ea=ein*(1-eout)*fade;
+    if(ea>.02){ ctx.globalAlpha=ea*.7; ctx.strokeStyle=RG; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(lx(m),py+12); ctx.lineTo(lx(m),yT-6*k); ctx.stroke(); ctx.globalAlpha=1 }
+    rpill(ctx,'Genome editor',lx(m),py,ea);
+    rlabel(ctx,w<460?'Mutation':'Disease-causing sequence',lx(m),yB+34*k,fade*(1-fix),'center',POI); rlabel(ctx,w<460?'Corrected':'Corrected DNA',lx(m),yB+34*k,fade*fix,'center',RG);
+  }else if(rmode===5){
+    // gene regulation: a regulator on the promoter turns a gene's output up, then down, with the sequence unchanged
+    const yT=baseY+8*k, yB=baseY+36*k, ein=rE(sm(.08,.24,u)), up=sm(.26,.34,u)*(1-sm(.56,.62,u)), pr=2, pe=Math.min(5,Math.floor(N/2)-2), gs=pe+2;
+    const dna=i=>(typeof MECP2==='string'?MECP2:'ACGT')[(i+560)%800], comp={A:'T',T:'A',G:'C',C:'G'};
+    const tp=[],bp=[],tl=[],bl=[]; for(let i=0;i<N;i++){ const L=dna(i); tl.push(L); bl.push(comp[L]||'A'); tp.push({x:lx(i),y:yT+wob(i),a:1}); bp.push({x:lx(i),y:yB+wob(i),a:1}) }
+    rbases(ctx,tp,tl,1,12*k,fade,'rgba(255,255,255,1)'); rbases(ctx,bp,bl,-1,12*k,fade,'rgba(255,255,255,1)');
+    ctx.save(); ctx.globalAlpha=fade*.8; ctx.strokeStyle=RG; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(lx(pr)-8,yB+12*k); ctx.lineTo(lx(pr)-8,yB+18*k); ctx.lineTo(lx(pe)+8,yB+18*k); ctx.lineTo(lx(pe)+8,yB+12*k); ctx.moveTo(lx(gs)-8,yB+12*k); ctx.lineTo(lx(gs)-8,yB+18*k); ctx.lineTo(lx(N-1)+8,yB+18*k); ctx.lineTo(lx(N-1)+8,yB+12*k); ctx.stroke(); ctx.restore();
+    rlabel(ctx,'Promoter',(lx(pr)+lx(pe))/2,yB+34*k,fade,'center'); rlabel(ctx,'Gene',(lx(gs)+lx(N-1))/2,yB+34*k,fade,'center');
+    const ry=lerp(baseY-96*k,baseY-52*k,ein), ra=ein*(1-sm(.88,.97,u))*fade, rx=(lx(pr)+lx(pe))/2;
+    if(ra>.02){ ctx.globalAlpha=ra*.7; ctx.strokeStyle=RG; ctx.lineWidth=1.4; ctx.beginPath(); ctx.moveTo(rx,ry+12); ctx.lineTo(rx,yT-6*k); ctx.stroke(); ctx.globalAlpha=1 }
+    rpill(ctx,w<460?'Regulator':'Gene regulator',rx,ry,ra);
+    const nt=Math.min(7,N-gs-1), tstep=Math.min(16,(lx(N-1)-lx(gs))/Math.max(1,nt-1));
+    for(let j=0;j<3;j++){ const aj=sm(.26+.05*j,.36+.05*j,u)*(1-sm(.56+.02*j,.64+.02*j,u))*fade; if(aj<.02) continue; const q=[],ql=[]; for(let i=0;i<nt;i++){ q.push({x:lx(gs)+i*tstep,y:baseY-22*k-j*22*k+Math.sin(i*.6+j+t*.0011)*2,a:1}); ql.push(seqAt(i+j*9,40)) } rbases(ctx,q,ql,1,8*k,aj,'rgba(255,255,255,1)',1) }
+    rlabel(ctx,'Expression up',lx(N-1)+4,baseY-100*k,up*fade,'right',RG);
+    rlabel(ctx,'Expression down',lx(N-1)+4,baseY-100*k,sm(.64,.74,u)*fade*(1-sm(.88,.96,u)),'right','#fff');
+  }else if(rmode===6){
+    // secreted proteins: transduced cells make a therapeutic protein that reaches neighbouring cells
+    const cw=Math.min(92,w*.22), lxC=w*.07, rxC=w*.66, ch=Math.min(46,52*k), ys=[baseY-56*k,baseY,baseY+56*k], cA=sm(.04,.16,u)*fade;
+    rbox(ctx,lxC,baseY,cw,ch*1.4,'rgba(205,235,165,.12)','rgba(205,235,165,.9)',cA);
+    ctx.globalAlpha=cA; ctx.fillStyle=RG; ctx.beginPath(); ctx.arc(lxC+cw*.5,baseY,6,0,6.2832); ctx.fill(); ctx.globalAlpha=1;
+    const Y=(x,y,sz,a,col)=>{ if(a<=.01)return; ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle=col; ctx.lineWidth=2.2; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,y+sz); ctx.lineTo(x,y); ctx.moveTo(x,y); ctx.lineTo(x-sz*.75,y-sz*.75); ctx.moveTo(x,y); ctx.lineTo(x+sz*.75,y-sz*.75); ctx.stroke(); ctx.restore() };
+    ys.forEach((yn,n)=>{
+      const recv=sm(.46+.07*n,.6+.07*n,u);
+      rbox(ctx,rxC,yn,cw,ch,'rgba(205,235,165,'+(.16*recv).toFixed(3)+')',recv>.5?'rgba(205,235,165,.9)':'rgba(255,255,255,.45)',fade*cA);
+      for(let r=0;r<2;r++){ const ph=clamp((u-.14-n*.05-r*.13)/.3); if(ph<=0||ph>=1) continue; const e=rE(ph), x=lerp(lxC+cw,rxC-8,e), y=lerp(baseY,yn,e); Y(x,y,6,Math.sin(Math.PI*ph)*fade,RG) }
+    });
+    rlabel(ctx,'Transduced cell',w<460?8:lxC+cw/2,baseY+ch*.7+18*k,cA,w<460?'left':'center'); rlabel(ctx,'Neighbouring cells',rxC+cw/2,ys[2]+ch*.5+16*k,cA,'center');
+    if(w>=460) rlabel(ctx,'Therapeutic protein',(lxC+cw+rxC)/2,baseY-86*k,sm(.18,.28,u)*(1-sm(.8,.9,u))*fade,'center',RG);
   }
   ctx.textAlign='left'; ctx.textBaseline='top'; ctx.restore();
 }
 
 function setMode(i,manual){
   rmode=i;rstart=performance.now();
-  $$('.tab').forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;
-    // restart progress underline
-    const cs=b.style;cs.transition='none';b.classList.remove('x');void b.offsetWidth;cs.transition='';});
-  $('#rt').textContent=modes[i].t;$('#rd').textContent=modes[i].d;$('#rpanel').setAttribute('aria-labelledby','tab'+i);
-  clearTimeout(rtimer);if(!reduce)rtimer=setTimeout(()=>{if(rc.vis||true)setMode((rmode+1)%3)},LOOP);
+  $$('.tab').forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=(i<0?k===0:on)?0:-1});
+  if(i>=0){$('#rt').textContent=modes[i].t;$('#rd').textContent=modes[i].d;$('#rpanel').setAttribute('aria-labelledby','tab'+i)}
 }
-$$('.tab').forEach((b,k)=>{b.addEventListener('click',()=>setMode(k,true));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){setMode((k+1)%3);$('#tab'+((k+1)%3)).focus()}if(e.key==='ArrowLeft'){setMode((k+2)%3);$('#tab'+((k+2)%3)).focus()}})});
-setMode(0);
+$$('.tab').forEach((b,k)=>{b.addEventListener('click',()=>setMode(k,true));b.addEventListener('keydown',e=>{const n=$$('.tab').length;if(e.key==='ArrowRight'){setMode((k+1)%n);$('#tab'+((k+1)%n)).focus()}if(e.key==='ArrowLeft'){setMode((k+n-1)%n);$('#tab'+((k+n-1)%n)).focus()}})});
 
 /* ---------- Platform ---------- */
 const pf=setup2d($('#pf'));
