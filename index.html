@@ -467,6 +467,32 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
   #ov-partnering .pflow{margin-top:clamp(1.4rem,4vh,2.4rem)}
   #ov-partnering .pcta{margin-top:clamp(1.4rem,4vh,2.4rem)}
 }
+
+/* partnering v2: two visual cards on a nucleotide field */
+#ov-partnering{position:fixed}
+#pbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
+#ov-partnering .ovin{position:relative;z-index:1}
+.pduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:clamp(2rem,5.5vh,3.4rem)}
+.pcard{display:grid;gap:.5rem;align-content:start;padding:clamp(1rem,2vw,1.6rem);border:1px solid rgba(205,235,165,.28);border-radius:14px;background:rgba(8,26,22,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
+.pcard .t-cap{color:var(--botanical);margin-top:.6rem}
+.pcard .t-title{font-size:clamp(1.5rem,2.4vw,2.4rem)}
+.pcard .t-body{opacity:.85;font-size:clamp(.95rem,1.1vw,1.15rem)}
+.pv{width:100%;height:auto;display:block;color:#fff;overflow:visible}
+.pv text{fill:currentColor;font:500 10px Geist,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.pv .aav{animation:aavflow 7s linear infinite;animation-delay:var(--d)}
+@keyframes aavflow{0%{transform:translateX(24px);opacity:0}10%{opacity:1}78%{transform:translateX(284px);opacity:1}88%{transform:translateX(300px);opacity:0}100%{transform:translateX(300px);opacity:0}}
+.pv .nuc{transform-origin:340px 65px;animation:nucpulse 1.75s ease-in-out infinite;opacity:.8}
+@keyframes nucpulse{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.05);opacity:1}}
+.pv .prog2{stroke-dasharray:100;stroke-dashoffset:100;animation:progdraw 8s ease-in-out infinite}
+@keyframes progdraw{0%{stroke-dashoffset:100}70%{stroke-dashoffset:0}92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.pv .g{fill:#0b211b;stroke:#CDEBA5;stroke-width:1.6;animation-duration:8s;animation-iteration-count:infinite}
+.pv .g1{animation-name:lit1}.pv .g2{animation-name:lit2}.pv .g3{animation-name:lit3}.pv .g4{animation-name:lit4}
+@keyframes lit1{0%,2%{fill:#0b211b}6%,92%{fill:#CDEBA5}100%{fill:#0b211b}}
+@keyframes lit2{0%,24%{fill:#0b211b}30%,92%{fill:#CDEBA5}100%{fill:#0b211b}}
+@keyframes lit3{0%,46%{fill:#0b211b}52%,92%{fill:#CDEBA5}100%{fill:#0b211b}}
+@keyframes lit4{0%,68%{fill:#0b211b}74%,92%{fill:#CDEBA5}100%{fill:#0b211b}}
+@media(min-width:861px){#ov-partnering.ov{padding-top:clamp(84px,12vh,120px);padding-bottom:28px}#ov-partnering .t-headline{font-size:clamp(2.6rem,min(6.4vw,11vh),5.4rem);line-height:1}#ov-partnering .pcta{margin-top:clamp(1.4rem,4vh,2.4rem)}}
+@media(max-width:860px){.pduo{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -492,16 +518,27 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 </div>
 
 <div class="ov" id="ov-partnering" role="dialog" aria-modal="true" aria-label="Partnering" hidden>
+  <canvas id="pbg" aria-hidden="true"></canvas>
   <div class="ovin"><h2 class="t-headline">Partnering</h2>
-    <p class="t-body ovlede">Two ways to work with us, for companies, foundations and researchers.</p>
-    <div class="pcols">
-      <div class="pcol"><span class="t-cap">License</span><h3 class="t-title">Use our delivery technology</h3><p class="t-body">License our brain delivery platform for your own program: precise, efficient and durable targeting of brain cells through a single intravenous administration.</p></div>
-      <div class="pcol"><span class="t-cap">Co-develop</span><h3 class="t-title">Build a program with us</h3><p class="t-body">Fund and develop a program together, stage by stage. Ownership and returns follow what each side contributes.</p></div>
-    </div>
-    <div class="pflow" aria-label="Co-development stages">
-      <p class="t-cap">Co-development, gate by gate</p>
-      <ol><li><i></i><span>Discovery</span></li><li><i></i><span>Preclinical candidate</span></li><li><i></i><span>IND</span></li><li><i></i><span>Phase I</span></li></ol>
-      <p class="t-body">Funding is released as each gate is passed.</p>
+    <div class="pduo">
+      <div class="pcard">
+        <svg viewBox="0 0 400 130" aria-hidden="true" class="pv">
+        <line x1="10" y1="65" x2="300" y2="65" stroke="rgba(205,235,165,.45)" stroke-width="1"/>
+        <g transform="translate(0,65)"><g class="aav" style="--d:-0.0s"><polygon points="11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5 -0.0,-13.0 11.3,-6.5" fill="#4c8dff" stroke="rgba(255,255,255,.85)" stroke-width="1" /></g><g class="aav" style="--d:-1.5s"><polygon points="11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5 -0.0,-13.0 11.3,-6.5" fill="#ff9f43" stroke="rgba(255,255,255,.85)" stroke-width="1" /></g><g class="aav" style="--d:-3.0s"><polygon points="11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5 -0.0,-13.0 11.3,-6.5" fill="#8e6bff" stroke="rgba(255,255,255,.85)" stroke-width="1" /></g><g class="aav" style="--d:-4.5s"><polygon points="11.3,6.5 0.0,13.0 -11.3,6.5 -11.3,-6.5 -0.0,-13.0 11.3,-6.5" fill="#37c58a" stroke="rgba(255,255,255,.85)" stroke-width="1" /></g></g>
+        <circle class="cell" cx="340" cy="65" r="38" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/>
+        <circle class="nuc" cx="340" cy="65" r="15" fill="#CDEBA5"/>
+      </svg>
+        <span class="t-cap">License</span><h3 class="t-title">Use our delivery technology</h3><p class="t-body">Precise, efficient and durable brain delivery for your program.</p>
+      </div>
+      <div class="pcard">
+        <svg viewBox="0 0 400 130" aria-hidden="true" class="pv">
+        <line x1="45" y1="48" x2="355" y2="48" stroke="rgba(205,235,165,.28)" stroke-width="1.5"/>
+        <line class="prog2" x1="45" y1="48" x2="355" y2="48" stroke="#CDEBA5" stroke-width="2" pathLength="100"/>
+        <circle class="g g1" cx="45" cy="48" r="9"/><circle class="g g2" cx="148" cy="48" r="9"/><circle class="g g3" cx="252" cy="48" r="9"/><circle class="g g4" cx="355" cy="48" r="9"/>
+        <text x="45" y="86" text-anchor="middle">Discovery</text><text x="148" y="86" text-anchor="middle">Preclinical</text><text x="252" y="86" text-anchor="middle">IND</text><text x="355" y="86" text-anchor="middle">Phase I</text>
+      </svg>
+        <span class="t-cap">Co-develop</span><h3 class="t-title">Build a program with us</h3><p class="t-body">Stage by stage, shared by contribution.</p>
+      </div>
     </div>
     <p class="pcta t-title">To start a conversation, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
   </div>
@@ -1656,6 +1693,7 @@ function frame(now){
   if(window.__fwDraw)window.__fwDraw(now);
   if(window.__aiDraw)window.__aiDraw(now);
   if(window.__rbgDraw)window.__rbgDraw(now);
+  if(window.__pbgDraw)window.__pbgDraw(now);
   navState();
   if(!hasGSAP||!lenis)requestAnimationFrame(frame);
 }
@@ -1724,6 +1762,20 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
     el.style.left=Math.min(left,hr.width-cw2)+'px'; el.style.top=top+'px' }
   addEventListener('resize',()=>place()); (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>place()); setTimeout(place,300);
   render(0); new IntersectionObserver(e=>{ inView=e[0].isIntersecting; if(inView){ place(); type() } },{threshold:.3}).observe(sec);
+})();
+/* ---------- Partnering background: still nucleotides, glow on hover, click to edit ---------- */
+(function(){
+  const ov=$('#ov-partnering'), cv=$('#pbg'); if(!ov||!cv) return; const ctx=cv.getContext('2d'); let w=0,h=0,dpr=1,cols=0,rows=0,cw=26,ch=32,L=null,A=null,mx=-9999,my=-9999,hot=false;
+  function size(){ const r=ov.getBoundingClientRect(); if(!r.width) return; w=r.width; h=ov.scrollHeight||r.height; dpr=Math.min(devicePixelRatio||1,2); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); cv.style.height=h+'px'; ctx.setTransform(dpr,0,0,dpr,0,0);
+    cw=w<700?20:26; ch=w<700?26:32; cols=Math.ceil(w/cw); rows=Math.ceil(h/ch); L=new Uint8Array(cols*rows); A=new Float32Array(cols*rows); for(let i=0;i<L.length;i++) L[i]=Math.random()*4|0 }
+  new ResizeObserver(size).observe(ov); window.__pbgSize=size;
+  const NT='ATCG', local=e=>{ const r=ov.getBoundingClientRect(); return [e.clientX-r.left,e.clientY-r.top+ov.scrollTop] }, skip=e=>!!e.target.closest('a,button,.pcard');
+  ov.addEventListener('pointermove',e=>{ if(e.pointerType==='touch') return; [mx,my]=local(e); hot=!skip(e) },{passive:true}); ov.addEventListener('pointerleave',()=>{hot=false});
+  ov.addEventListener('pointerdown',e=>{ if(skip(e)||!L) return; const [x,y]=local(e); const c=Math.floor(x/cw), r=Math.floor(y/ch); if(c<0||r<0||c>=cols||r>=rows) return; const i=r*cols+c; L[i]=(L[i]+1)%4; A[i]=1;
+    for(const [dc,dr,v] of [[1,0,.55],[-1,0,.55],[0,1,.55],[0,-1,.55],[1,1,.3],[-1,-1,.3],[1,-1,.3],[-1,1,.3]]){ const cc=c+dc, rr=r+dr; if(cc>=0&&rr>=0&&cc<cols&&rr<rows){ const j=rr*cols+cc; A[j]=Math.max(A[j],v) } } });
+  window.__pbgDraw=function(){ if(ov.hidden||!L) return; if(Math.abs((ov.scrollHeight||0)-h)>2) size(); ctx.clearRect(0,0,w,h); ctx.font='500 '+(ch*.5)+'px Geist,Helvetica,Arial,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; const R=110,R2=R*R;
+    for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){ const i=r*cols+c; let a=A[i]; A[i]=a>.001?a*.985:0; let g=0; if(hot){ const dx=c*cw+cw/2-mx, dy=r*ch+ch/2-my, d2=dx*dx+dy*dy; if(d2<R2) g=(1-Math.sqrt(d2)/R)*.45 }
+      const al=Math.max(.06,a,g), lit=Math.max(a,g)>.12; ctx.globalAlpha=al; ctx.fillStyle=lit?'#CDEBA5':'#ffffff'; ctx.fillText(NT[L[i]],c*cw+cw/2,r*ch+ch/2) } ctx.globalAlpha=1 };
 })();
 /* ---------- Autoplay: delivery story and flywheel run by themselves while their page is on screen ---------- */
 const play={dv:null,pf:null}; const stepEls=$$('#steps li');
