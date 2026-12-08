@@ -300,6 +300,24 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .light :focus-visible{outline-color:#102622}
 /* phones: never let a canvas or grid item stretch its column wider than the screen */
 @media(max-width:860px){
+  /* calmer phone layout: pipeline as plain cards, quieter hero background, even spacing */
+  .pl{border:0;background:none;font-size:.9rem}
+  .pl-cap{padding:0 0 .8rem}
+  .pl-h{display:block;background:none;border-top:0}
+  .pl-h .ph{display:block}
+  .pl-h .ph>span{display:none}
+  .phs{grid-template-columns:repeat(4,1fr);opacity:.6;margin-bottom:.4rem}
+  .phs i{border:0;font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;padding:.2rem 0;text-align:left}
+  .pl-band{border:0;background:none;padding:.6rem 0 .2rem;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+  .pl-row{display:block;border-top:1px solid rgba(255,255,255,.18);padding:1.1rem 0}
+  .pl-row>div{display:block;padding:0}
+  .pl-row .c1{font-size:1.15rem;font-weight:400;margin-bottom:.35rem}
+  .pl-row .c2,.pl-row .c3{opacity:.7;font-size:.85rem}
+  .pl-row .c3{margin:.6rem 0 .9rem;color:var(--botanical);opacity:.85}
+  .pl-row .ph{display:block;min-height:0;height:8px;background:rgba(255,255,255,.1);border-radius:4px;position:relative}
+  .pl .ph b{height:8px;border-radius:4px}
+  #seqbg{opacity:.55}
+
   #fw{top:auto;bottom:34px;height:min(88vw,430px)}
   footer .fgrid,footer .fbase{position:relative;z-index:2}
   #rna,#platform,#focus,#about{padding-top:76px;padding-bottom:56px}
