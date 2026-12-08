@@ -371,8 +371,18 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .dvlede{max-width:30rem;margin:1.2rem 0 1.6rem;opacity:.85}
 @media(max-width:860px){.dvlede{margin:.6rem 0 1rem;font-size:.95rem}}
 .dvlede{max-width:none}
-@media(min-width:1280px){.dvlede{white-space:nowrap;font-size:clamp(.78rem,1.02vw,1rem)}}
-@media(min-width:861px) and (max-width:1279px){.dvlede{max-width:100%}}
+
+/* delivery, desktop: full-width heading and lead line, then steps beside the animation (same structure as the modalities screen) */
+.dvh{font-size:clamp(2.2rem,4.4vw,5rem)}
+@media(min-width:861px){
+  #science .pin{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);grid-template-rows:auto auto 1fr;align-items:start;row-gap:0;padding-top:clamp(84px,12vh,120px);padding-bottom:clamp(24px,5vh,48px)}
+  #science .pin>div{display:contents}
+  #science .dvh{grid-column:1/-1;grid-row:1;font-size:clamp(1.9rem,min(3.6vw,7.4vh),4.2rem);line-height:1.04;margin:0 0 clamp(.8rem,2vh,1.2rem)}
+  #science .dvh em{display:block}
+  #science .dvlede{grid-column:1/-1;grid-row:2;white-space:normal;max-width:none;font-size:clamp(1.05rem,1.3vw,1.3rem);margin:0 0 clamp(1.2rem,3vh,2rem);opacity:1}
+  #science .steps{grid-column:1;grid-row:3;align-self:start}
+  #science #dv{grid-column:2;grid-row:3;height:min(56vh,580px);align-self:start;margin-top:-1rem}
+}
 </style>
 </head>
 <body>
@@ -445,7 +455,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 <section id="science" class="light">
   <div class="pin">
     <div>
-      <h2 class="t-headline" style="font-size:clamp(2.2rem,4.4vw,5rem)">Efficient and safe access to <em>the brain</em></h2>
+      <h2 class="t-headline dvh">Efficient and safe access <em>to the brain</em></h2>
       <p class="t-body dc dvlede"><span class="ln">The blood&ndash;brain barrier protects the brain,</span> <span class="ln">but it also keeps most medicines out.</span></p>
       <ol class="steps" id="steps">
         <li class="on"><span class="t-cap">01</span><b>Intravenous Administration</b></li>
