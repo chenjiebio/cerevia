@@ -511,6 +511,20 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 #ov-partnering .pcard .pv polygon{stroke:rgba(16,38,34,.5)}
 #ov-partnering .pcard .pv rect{fill:#fff;stroke:#2f7a3d}
 .pcard .ln2{display:block;text-wrap:balance}
+
+/* partnering on large screens: one row per audience, so every sentence stays on one line */
+@media(min-width:1100px) and (min-height:740px){
+  .pduo{grid-template-columns:1fr;gap:.9rem;margin-top:clamp(1.2rem,3vh,2rem)}
+  .pcard{grid-template-columns:clamp(220px,22vw,320px) minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:clamp(1.4rem,3vw,3rem);align-items:center;padding:.9rem 1.6rem}
+  .pcard .pv{grid-column:1;grid-row:1/4;align-self:center}
+  .pcard .t-cap{grid-column:2;margin-top:0}
+  .pcard .t-title{grid-column:2}
+  .pcard .t-body{grid-column:2}
+  .pcard .t-body .ln2{display:block;white-space:nowrap}
+  #ov-partnering .pcta{margin-top:clamp(1rem,3vh,1.8rem)}
+  #ov-partnering.ov{padding-top:clamp(80px,10vh,110px)}
+  #ov-partnering .t-headline{font-size:clamp(2.4rem,min(5.2vw,9vh),4.6rem)}
+}
 </style>
 </head>
 <body>
