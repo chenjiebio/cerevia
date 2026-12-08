@@ -1002,9 +1002,7 @@ function drawRNA(t){
   const seqAt=(i,o)=>{ const L=(typeof MECP2==='string'?MECP2:'ACGU')[(i+o)%800]; return L==='T'?'U':L };
   ctx.textAlign='center'; ctx.textBaseline='middle';
   if(rmode<0){
-    // nothing plays until a modality is chosen: a still strand
-    const ip=[],il=[]; for(let i=0;i<N;i++){ ip.push({x:lx(i),y:baseY,a:1}); il.push(seqAt(i,300)) }
-    rbases(ctx,ip,il,1,14*k,.55,'rgba(255,255,255,1)');
+    // nothing is drawn or played until a modality is chosen
   }else if(rmode===0){
     // RNA editing: guide RNA pairs with the message, ADAR flips the target base out of the helix and edits it
     const yT=baseY+30*k, yG=baseY-22*k, gE=rE(sm(.08,.3,u)), gOut=1-sm(.78,.95,u), ga=gE*gOut, f=sm(.52,.62,u);
