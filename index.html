@@ -101,7 +101,8 @@ section{position:relative}
 #hero .copy h1{text-shadow:0 0 30px rgba(16,38,34,.9)}
 #hero .copy{position:relative;z-index:2}
 #hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(40px,7vh,84px)}
-#hero .copy{max-width:min(980px,92vw)}
+#hero .copy{max-width:min(1180px,92vw)}
+#hero h1.t-display{font-size:clamp(1.75rem,4.2vw,5rem)}
 #hero h1{margin-bottom:clamp(1.6rem,3vw,2.8rem)}
 #hero .lede{font-size:clamp(1.02rem,1.1vw,1.1rem);line-height:1.6;max-width:min(80rem,92vw);margin-top:clamp(1.6rem,3.5vh,2.6rem)}
 #hero .lede{text-wrap:pretty}
@@ -421,10 +422,10 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
     <svg viewBox="0 0 800 500" fill="none" stroke="#CDEBA5" stroke-width=".8"><g id="fb"></g></svg>
   </div>
   <div class="copy">
-    <h1 class="t-display" aria-label="Programmable medicine and delivery for neurological disease">
-      <span class="mask"><span class="hl"><span class="pg">Programmable</span></span></span>
-      <span class="mask"><span class="hl"><em>delivery</em> and <em>medicine</em></span></span>
-      <span class="mask"><span class="hl">for <span class="dz">neurological disease</span></span></span></h1>
+    <h1 class="t-display" aria-label="Developing targeted delivery and programmable medicine for treating neurological disease">
+      <span class="mask"><span class="hl">Developing <em>targeted delivery</em></span></span>
+      <span class="mask"><span class="hl">and <em><span class="pg">programmable</span> medicine</em></span></span>
+      <span class="mask"><span class="hl">for treating <span class="dz">neurological disease</span></span></span></h1>
     <p class="lede t-body hl2"><span>Brain disease touches billions. We pair precise delivery with programmable medicines that regulate brain cells.</span> <span>Along the way, our datasets build a foundational understanding of the brain for the next generation of medicines.</span></p>
   </div>
   </div>
@@ -1501,8 +1502,8 @@ if(hasGSAP&&!reduce){
   // order of attention: 1 "Programmable" decodes, 2 "medicine and delivery", 3 "for neurological disease", 4 the two sentences
   const tl=gsap.timeline({delay:.2,defaults:{ease:'expo.out'}});
   tl.to(H[0],{yPercent:0,duration:1.2},0)
-    .to(H[1],{yPercent:0,duration:1.7},2.3)
-    .to(H[2],{yPercent:0,duration:1.7},3.1);
+    .to(H[1],{yPercent:0,duration:1.5},.7)
+    .to(H[2],{yPercent:0,duration:1.7},2.4);
   gsap.from('#nav',{opacity:0,y:-20,duration:1.6,delay:.6,ease:'expo.out'});
   // generic reveals with varied directions
   $$('.rv').forEach((el,i)=>gsap.to(el,{opacity:1,y:0,duration:1.5,ease:'expo.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
