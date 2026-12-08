@@ -144,7 +144,8 @@ section{position:relative}
 .steps li .t-cap{align-self:center}
 #dv{width:100%;height:min(74vh,720px);display:block}
 @media(max-width:860px){
-  #science .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:84px;gap:1rem;align-content:start}
+  #science{min-height:0}
+  #science .pin{height:auto;min-height:0;grid-template-columns:1fr;grid-template-rows:auto auto;padding-top:84px;padding-bottom:48px;gap:1rem;align-content:start}
   #dv{height:min(38vh,320px);order:-1}
   .steps li.on p{min-height:2.9em}
   #science h2{font-size:2.1rem;margin-bottom:1rem}
@@ -291,7 +292,7 @@ footer .fgrid,footer .fbase{position:relative;z-index:1}
 footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgba(11,33,27,.8)}
 .fbase{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.18);padding-top:1.1rem;opacity:.9}
 @media(min-width:861px){footer{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding-top:96px}}
-@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fcols{justify-content:start;grid-template-columns:repeat(2,auto)}footer{min-height:980px;display:flex;flex-direction:column;justify-content:space-between;padding-top:84px}#fw{opacity:.95}}
+@media(max-width:860px){.fgrid{grid-template-columns:1fr}.fcols{justify-content:start;grid-template-columns:repeat(2,auto)}footer{min-height:900px;display:flex;flex-direction:column;justify-content:space-between;padding-top:84px}#fw{opacity:.95}}
 
 .rv{opacity:0;transform:translateY(28px)}
 .reduce .rv{opacity:1;transform:none}
@@ -299,6 +300,8 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .light :focus-visible{outline-color:#102622}
 /* phones: never let a canvas or grid item stretch its column wider than the screen */
 @media(max-width:860px){
+  #rna,#platform,#focus,#about{padding-top:76px;padding-bottom:56px}
+  #rna .head,#focus .head{margin-bottom:1.6rem}
   #science .pin,.rna-stage,#rna .head,.fly,#about .vtop,.loop,.fgrid,#platform .pin{grid-template-columns:minmax(0,1fr)}
   #science .pin>*,.rna-stage>*,.fly>*,#about .vtop>*,#platform .pin>*{min-width:0}
   #dv,#rc,#pf,#aiv,#fw{width:100%;max-width:100%;min-width:0}
@@ -963,7 +966,7 @@ function drawRNA(t){
     ctx.save(); ctx.globalAlpha=fade; ctx.strokeStyle=cc; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(lx(m-1)-9,yT+14*k); ctx.lineTo(lx(m-1)-9,yT+22*k); ctx.lineTo(lx(m+1)+9,yT+22*k); ctx.lineTo(lx(m+1)+9,yT+14*k); ctx.stroke(); ctx.restore();
     rlabel(ctx,'Target RNA',lx(0)-4,yT+30*k,fade); rlabel(ctx,'Guide RNA',lx(0)-4,yG-34*k,ga*fade);
     rpill(ctx,f>.5?'ADAR2: A \u2192 I':'ADAR2 deaminase',ex,(yT+yG)/2+92*k,ein*(1-eout)*fade);
-    rlabel(ctx,rep2<.5?(w<460?'Stop codon':'Premature stop codon'):'Repaired codon',lx(m),yT+40*k,fade*(1-ein*(1-eout)),'center',cc);
+    rlabel(ctx,rep2<.5?(w<460?'Stop codon':'Premature stop codon'):(w<460?'Repaired':'Repaired codon'),lx(m),yT+40*k,fade*(1-ein*(1-eout)),'center',cc);
   }else if(rmode===1){
     // RNA silencing: RISC loaded with a guide pairs with the message and cuts it; the protein stops
     const yM=baseY+30*k, yG=baseY-26*k, mp=m, cut=sm(.5,.62,u), deg=sm(.62,.84,u), prod=1-sm(.48,.58,u);
