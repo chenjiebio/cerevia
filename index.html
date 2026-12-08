@@ -555,6 +555,10 @@ footer .cform{text-shadow:none}
 #rna .tabs{border-top:0}
 #rna .tab{border-bottom:0}
 @media(min-width:1100px){#about .vtop p .ln{white-space:nowrap;font-size:min(1.3rem,calc((100vw - 140px)/79))}}
+/* selected modality: bold and bright, no underline */
+#rna .tab::after{display:none}
+#rna .tab[aria-selected=true] b{font-weight:600;color:#fff}
+#rna .tab[aria-selected=true]{opacity:1}
 </style>
 </head>
 <body>
