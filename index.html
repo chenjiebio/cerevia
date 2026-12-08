@@ -380,13 +380,13 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
   #science .dvh{grid-column:1/-1;grid-row:1;font-size:clamp(1.9rem,min(3.6vw,7.4vh),4.2rem);line-height:1.04;margin:0 0 clamp(.8rem,2vh,1.2rem)}
   #science .dvh em{display:block}
   #science .dvlede{grid-column:1/-1;grid-row:2;white-space:normal;max-width:none;font-size:clamp(1rem,1.3vw,1.3rem);margin:0 0 clamp(1.2rem,3vh,2rem);opacity:1}
-  #science{--hc:min(49vh,520px)}
+  #science{--hc:min(55vh,570px)}
   #science .steps{grid-column:1;grid-row:3;align-self:start;display:flex;flex-direction:column;height:calc(var(--hc)*.72);margin-top:calc(var(--hc)*.14)}
   #science .steps li{flex:1;align-items:center;padding:0}
   #science #dv{grid-column:2;grid-row:3;height:var(--hc);align-self:start}
 }
 @media(min-width:1280px){#science .dvlede .ln{display:block}}
-@media(min-width:861px){#science .dvlede .ln:nth-child(2){max-width:56rem}}
+@media(min-width:1280px){#science .dvlede{font-size:min(1.3rem,calc((100vw - 130px)/88))}#science .dvlede .ln{white-space:nowrap;display:block}}
 
 /* alternating bands: white pipeline, green platform */
 .flist{border-top-color:rgba(255,255,255,.3)}
@@ -482,7 +482,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
   <div class="pin">
     <div>
       <h2 class="t-headline dvh">Efficient and safe access <em>to the brain and the cells that matter</em></h2>
-      <p class="t-body dc dvlede"><span class="ln">The blood&ndash;brain barrier protects the brain, but it also keeps most medicines out.</span> <span class="ln">We have developed a proprietary brain delivery platform engineered for precise, efficient, and durable targeting of specific cell populations through a single intravenous administration.</span></p>
+      <p class="t-body dc dvlede"><span class="ln">The blood&ndash;brain barrier protects the brain, but it also keeps most medicines out.</span> <span class="ln">We have developed a proprietary brain delivery platform engineered for precise, efficient, and durable targeting of specific brain populations through a single intravenous administration.</span></p>
       <ol class="steps" id="steps">
         <li class="on"><span class="t-cap">01</span><b>Intravenous Administration</b></li>
         <li><span class="t-cap">02</span><b>Blood–Brain Barrier Crossing</b></li>
