@@ -533,10 +533,9 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 footer .cform{text-shadow:none}
 @media(min-width:861px){
   footer{min-height:max(100vh,860px);padding-top:104px}
-  .fgrid .fslogan .ln:first-child::after{content:' '}
   .fgrid{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:clamp(2.5rem,6vw,7rem);align-items:start}
   .fgrid .fslogan{grid-column:1;grid-row:1;font-size:clamp(1.6rem,2.35vw,2.7rem);line-height:1.12}
-  .fgrid .fslogan .ln{white-space:normal;display:inline}
+  .fgrid .fslogan .ln{white-space:nowrap;display:block}
   .fgrid .fslogan br{display:none}
   .fgrid .fcols{grid-column:1;grid-row:2;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem clamp(1.2rem,2.2vw,2.4rem);padding-top:1.4rem;margin-top:.4rem}
   .fgrid .fcols>div,.fgrid .fcols ul{display:contents}
