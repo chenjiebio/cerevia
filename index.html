@@ -1008,7 +1008,7 @@ function drawRNA(t){
   ctx.textAlign='center'; ctx.textBaseline='middle';
   if(rmode<0){
     // abstract overview: one delivery lane, interchangeable modalities, one brain cell
-    const n=7, per=1900, tt=reduce?per*2.5:t, ai=Math.floor(tt/per)%n, pp=(tt%per)/per, narrow=w<460;
+    const n=7, tt=0, ai=-1, pp=0, narrow=w<460;
     const cs=narrow?Math.min(34,(w*.9)/(n*1.45)):Math.min(54,w*.062), gap=cs*.45, rowW=n*cs+(n-1)*gap, rx0=w*.5-rowW/2, cxOf=i=>rx0+cs/2+i*(cs+gap), ry=baseY;
     const laneY=narrow?baseY-66*k:baseY, laneA=narrow?w*.08:w*.05, laneB=narrow?w*.92:rx0-cs*.8;
     const cellR=narrow?21:Math.min(46,h*.27), cellX=narrow?w/2:w*.9, cellY=narrow?baseY+66*k:baseY;
@@ -1016,7 +1016,7 @@ function drawRNA(t){
     const hex=(x,y,r,col,a)=>{ ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=col; ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=1; ctx.beginPath(); for(let q=0;q<6;q++){ const an=q/6*6.2832+.5236; q?ctx.lineTo(x+Math.cos(an)*r,y+Math.sin(an)*r):ctx.moveTo(x+Math.cos(an)*r,y+Math.sin(an)*r) } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore() };
     // delivery lane with capsids
     ctx.save(); ctx.globalAlpha=.3; ctx.strokeStyle='#fff'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(laneA,laneY); ctx.lineTo(laneB,laneY); ctx.stroke(); ctx.restore();
-    for(let j=0;j<4;j++){ const s2=((tt/3400)+j/4)%1; hex(lerp(laneA,laneB,s2),laneY,narrow?6:8,pal[(j+ai)%pal.length],Math.sin(Math.PI*s2)) }
+    for(let j=0;j<4;j++){ hex(lerp(laneA,laneB,(j+.5)/4),laneY,narrow?6:8,pal[j%pal.length],.95) }
     // the modality chips: same delivery, interchangeable cargo
     for(let i=0;i<n;i++){
       const act=i===ai, cx=cxOf(i), s=cs*.5, A=act?1:.42, gc=act?'#ffffff':'rgba(255,255,255,.75)';
@@ -1031,14 +1031,12 @@ function drawRNA(t){
       else { ctx.beginPath(); ctx.moveTo(cx,ry+u2*.8); ctx.lineTo(cx,ry); ctx.moveTo(cx,ry); ctx.lineTo(cx-u2*.7,ry-u2*.7); ctx.moveTo(cx,ry); ctx.lineTo(cx+u2*.7,ry-u2*.7); ctx.stroke() }
       ctx.restore();
     }
-    // path from the lane, through the active chip, to the cell
-    const ax=cxOf(ai), sx=narrow?ax:laneB, sy=laneY, ex=narrow?cellX:cellX-cellR, ey=narrow?cellY-cellR:cellY;
-    const t1=clamp(pp/.5), t2=clamp((pp-.4)/.5), top=ry-cs*.5, bot=ry+cs*.5;
-    ctx.save(); ctx.globalAlpha=.5; ctx.strokeStyle=RG; ctx.lineWidth=1.3; ctx.beginPath(); ctx.moveTo(sx,sy); ctx.lineTo(ax,narrow?top:ry-cs*.5); ctx.moveTo(ax,bot); ctx.lineTo(ex,ey); ctx.stroke(); ctx.restore();
-    ctx.fillStyle=RG; ctx.globalAlpha=Math.sin(Math.PI*t1); ctx.beginPath(); ctx.arc(lerp(sx,ax,t1),lerp(sy,top,t1),3,0,6.2832); ctx.fill();
-    ctx.globalAlpha=Math.sin(Math.PI*t2); ctx.beginPath(); ctx.arc(lerp(ax,ex,t2),lerp(bot,ey,t2),3,0,6.2832); ctx.fill(); ctx.globalAlpha=1;
+    // static connectors: delivery -> modalities -> brain cell
+    ctx.save(); ctx.globalAlpha=.4; ctx.strokeStyle=RG; ctx.lineWidth=1.3; ctx.beginPath();
+    if(narrow){ ctx.moveTo(w*.5,laneY); ctx.lineTo(w*.5,ry-cs*.5); ctx.moveTo(w*.5,ry+cs*.5); ctx.lineTo(cellX,cellY-cellR) } else { ctx.moveTo(laneB,laneY); ctx.lineTo(cxOf(0)-cs*.5,ry); ctx.moveTo(cxOf(n-1)+cs*.5,ry); ctx.lineTo(cellX-cellR,cellY) }
+    ctx.stroke(); ctx.restore();
     // the brain cell responds
-    const resp=ai===1?1-sm(.5,.9,pp):ai===5?.5+.5*Math.sin(pp*6.2832):sm(.5,.9,pp);
+    const resp=.7;
     ctx.save(); ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cellX,cellY,cellR,0,6.2832); ctx.stroke();
     ctx.fillStyle='rgba(205,235,165,'+(.18+.62*resp).toFixed(3)+')'; ctx.beginPath(); ctx.arc(cellX,cellY,cellR*.4,0,6.2832); ctx.fill(); ctx.strokeStyle=RG; ctx.globalAlpha=.7; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cellX,cellY,cellR*.4,0,6.2832); ctx.stroke(); ctx.restore();
     // three short labels
