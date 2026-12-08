@@ -145,7 +145,8 @@ section{position:relative}
 #dv{width:100%;height:min(74vh,720px);display:block}
 @media(max-width:860px){
   #science .pin{grid-template-columns:1fr;grid-template-rows:auto 1fr;padding-top:84px;gap:1rem;align-content:start}
-  #dv{height:38vh;order:-1}
+  #dv{height:min(38vh,320px);order:-1}
+  .steps li.on p{min-height:2.9em}
   #science h2{font-size:2.1rem;margin-bottom:1rem}
   .steps li{padding:.6rem 0}
 }
@@ -164,7 +165,7 @@ section{position:relative}
 .rna-copy h3{margin-bottom:1rem;font-size:clamp(1.8rem,2.8vw,3rem)}
 .rna-copy p{max-width:none;font-size:clamp(.95rem,1.1vw,1.15rem)}
 @media(min-width:861px){.rna-copy p{white-space:nowrap}}
-@media(max-width:860px){#rna .head,.rna-stage{grid-template-columns:1fr;gap:1.6rem}.tabs{flex-direction:column}.tab{padding:1rem 0}}
+@media(max-width:860px){#rna .head,.rna-stage{grid-template-columns:1fr;gap:1.6rem}.tabs{flex-direction:row;gap:.9rem}.tab{padding:.7rem 0;flex:1 1 0;min-width:0}.tab b{font-size:.9rem;line-height:1.15;margin-top:.35rem;letter-spacing:-.02em}.tab:nth-child(3){flex-grow:1.5}#rc{height:250px}.rna-stage{margin-top:.6rem;gap:.4rem}.rna-copy h3{margin-bottom:.5rem}}
 
 /* decode scramble colour on white sections */
 .light .dc span[style*='opacity']{}
@@ -949,13 +950,13 @@ function drawRNA(t){
     const bx=lx(m);
     if(f>0&&f<1){ ctx.strokeStyle=RG; ctx.globalAlpha=(1-f)*.9; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(bx,yT+8*k,12+f*40,0,6.2832); ctx.stroke(); ctx.globalAlpha=1 }
     const ein=rE(sm(.3,.46,u)), eout=rE(sm(.76,.95,u)), ex=lerp(w+80,bx,ein)+eout*(w+80-bx);
-    rclamp(ctx,ex,(yT+yG)/2-2*k,38*Math.max(.8,k),fade*(1-sm(.92,.98,u)),'adar');
+    rclamp(ctx,ex,(yT+yG)/2-2*k,38*Math.max(.8,k)*Math.min(1,Math.max(.7,w/460)),fade*(1-sm(.92,.98,u)),'adar');
     // the mutation and its consequence: a premature stop codon truncates the protein; editing the A restores a full-length protein
     const POI='#ff6b6b', rep2=sm(.55,.66,u), cc=rep2>.5?RG:POI, yP=yT+64*k;
     ctx.save(); ctx.globalAlpha=fade; ctx.strokeStyle=cc; ctx.lineWidth=1.5; ctx.beginPath(); ctx.moveTo(lx(m-1)-9,yT+14*k); ctx.lineTo(lx(m-1)-9,yT+22*k); ctx.lineTo(lx(m+1)+9,yT+22*k); ctx.lineTo(lx(m+1)+9,yT+14*k); ctx.stroke(); ctx.restore();
     rlabel(ctx,'Target RNA',lx(0)-4,yT+30*k,fade); rlabel(ctx,'Guide RNA',lx(0)-4,yG-34*k,ga*fade);
     rpill(ctx,f>.5?'ADAR2: A \u2192 I':'ADAR2 deaminase',ex,(yT+yG)/2+92*k,ein*(1-eout)*fade);
-    rlabel(ctx,rep2<.5?'Premature stop codon':'Repaired codon',lx(m),yT+40*k,fade*(1-ein*(1-eout)),'center',cc);
+    rlabel(ctx,rep2<.5?(w<460?'Stop codon':'Premature stop codon'):'Repaired codon',lx(m),yT+40*k,fade*(1-ein*(1-eout)),'center',cc);
   }else if(rmode===1){
     // RNA silencing: RISC loaded with a guide pairs with the message and cuts it; the protein stops
     const yM=baseY+30*k, yG=baseY-26*k, mp=m, cut=sm(.5,.62,u), deg=sm(.62,.84,u), prod=1-sm(.48,.58,u);
@@ -971,7 +972,7 @@ function drawRNA(t){
     const gl=[], gp=[]; for(let i=mp-half;i<=mp+half;i++){ gl.push(({A:'U',U:'A',G:'C',C:'G'})[letters[i]]||'U'); gp.push({x:lx(i),y:lerp(cy-20*k,yG,bind)+wob(i),a:1,len:20*k}) }
     rbases(ctx,gp,gl,1,20*k,rin*(1-rout)*fade,'rgba(205,235,165,1)');
     if(bind>.05){ ctx.save(); ctx.globalAlpha=bind*.5*fade; ctx.strokeStyle='#fff'; ctx.lineWidth=1.2; for(let i=mp-half;i<=mp+half;i++){ ctx.beginPath(); ctx.moveTo(lx(i),yG+8*k); ctx.lineTo(lx(i),yM-8*k); ctx.stroke() } ctx.restore() }
-    rclamp(ctx,lx(mp),cy,40*Math.max(.8,k),rin*(1-rout)*fade,'ago');
+    rclamp(ctx,lx(mp),cy,40*Math.max(.8,k)*Math.min(1,Math.max(.7,w/460)),rin*(1-rout)*fade,'ago');
     const fl=1-Math.min(1,Math.abs(u-.52)/.05); if(fl>0){ ctx.globalAlpha=fl; ctx.strokeStyle=RG; ctx.lineWidth=1.8; for(let q=0;q<10;q++){ const a=q/10*6.2832; ctx.beginPath(); ctx.moveTo(lx(mp)+Math.cos(a)*10,yM+Math.sin(a)*10); ctx.lineTo(lx(mp)+Math.cos(a)*(22+fl*10),yM+Math.sin(a)*(22+fl*10)); ctx.stroke() } ctx.globalAlpha=1 }
     rlabel(ctx,cut>.5?'Toxic RNA degraded':'Toxic RNA',lx(0)-4,yM+26*k,(1-sm(.9,.97,u))*fade,'left','#ff6b6b'); rpill(ctx,'Argonaute-2 (RISC)',lx(mp),cy+84*k,rin*(1-rout)*fade);
   }else{
@@ -1147,7 +1148,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const mob=w<860;cw=mob?10:13;ch=mob?15:19;cols=Math.ceil(w/cw);rows=Math.ceil(h/ch);
     sprites={};
     for(const col of [['w','#ffffff'],['g','#CDEBA5'],['r','#ff3030']]){for(const L of 'ATGC'){const c=document.createElement('canvas');c.width=Math.ceil(cw*dpr)+2;c.height=Math.ceil(ch*dpr)+2;const g=c.getContext('2d');g.fillStyle=col[1];g.font='500 '+Math.round(ch*.74*dpr)+'px Geist,Helvetica,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(L,c.width/2,c.height/2+1);sprites[col[0]+L]=c}}
-    const RA=1.186441; const bh=mob?h*.4:h*.84, bw=bh*RA, bx=mob?(w-bw)/2:w*.74-bw/2, by=mob?h*.1:h*.07;
+    const RA=1.186441; const bw=mob?Math.min(w*.86,h*.4*RA):h*.84*RA, bh=bw/RA, bx=mob?(w-bw)/2:w*.74-bw/2, by=mob?h*.12:h*.07;
     const big=brainImg||brainMask(800,600);const mc=document.createElement('canvas');mc.width=cols;mc.height=rows;const mg=mc.getContext('2d');
     mg.drawImage(big,bx/cw,by/ch,bw/cw,bh/ch);
     const d=mg.getImageData(0,0,cols,rows).data;mask=new Float32Array(cols*rows);for(let i=0;i<mask.length;i++){const al=d[i*4+3]/255;if(brainImg){const lum=(.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])/255;mask[i]=al>0?al*(.4+.6*Math.min(1,lum*1.7)):0}else mask[i]=al}
