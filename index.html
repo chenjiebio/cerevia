@@ -415,7 +415,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 #rna{position:relative;overflow:hidden}
 #rbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 #rna>*:not(#rbg){position:relative;z-index:1}
-.rcode{position:absolute;z-index:1;right:clamp(2rem,6vw,8rem);top:-1.6rem;margin:0;font-family:var(--mono);font-size:var(--cf);line-height:1.55;color:rgba(255,255,255,.78);white-space:pre;pointer-events:none;display:none;min-width:21em}
+.rcode{position:absolute;z-index:1;right:auto;left:0;top:0;margin:0;font-family:var(--mono);font-size:var(--cf);line-height:1.55;color:rgba(255,255,255,.78);white-space:pre;pointer-events:none;display:none;min-width:21em}
 .rcode .c{color:rgba(255,255,255,.4)}.rcode .k{color:#CDEBA5}.rcode .s{color:#fff}.rcode .cur{display:inline-block;width:.55em;height:1.05em;background:#CDEBA5;vertical-align:-.18em;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media(min-width:1240px){#rna{--cf:clamp(1rem,1.32vw,1.5rem)}.rcode{display:block}#rna .head{min-height:calc(var(--cf)*1.55*7 + 4.6rem);align-content:start}}
@@ -1673,7 +1673,13 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
         n++; render(n); if(n>=total){ setTimeout(()=>{ if(my===token) run() },7000); return }
         const prev=(function(){ let k=0,left=n; for(const l of lines){ const len=l.reduce((x,sg)=>x+sg[1].length,0); if(left<=len) return left===0?'\n':(l.map(sg=>sg[1]).join('')[left-1]); left-=len+1; if(left===0) return '\n' } return '' })();
         setTimeout(step, prev==='\n'?320:(prev===' '?70:34+Math.random()*70)) })() })() }
-  render(0); new IntersectionObserver(e=>{ inView=e[0].isIntersecting; if(inView) type() },{threshold:.3}).observe(sec);
+  function place(){ const head=el.parentElement; if(!head||getComputedStyle(el).display==='none') return;
+    el.style.minWidth=''; el.style.minHeight=''; render(total); const cw2=el.offsetWidth, ch2=el.offsetHeight; el.style.minWidth=cw2+'px'; el.style.minHeight=ch2+'px'; if(!started) render(0);
+    const hr=head.getBoundingClientRect(); let tr=0; head.querySelectorAll('h2,p').forEach(n=>{ const g=document.createRange(); g.selectNodeContents(n); const b=g.getBoundingClientRect(); if(b.width) tr=Math.max(tr,b.right-hr.left) });
+    const x0=tr+24, x1=hr.width, left=Math.max(x0,(x0+x1-cw2)/2), top=Math.max(0,(hr.height-ch2)/2);
+    el.style.left=Math.min(left,hr.width-cw2)+'px'; el.style.top=top+'px' }
+  addEventListener('resize',()=>place()); (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>place()); setTimeout(place,300);
+  render(0); new IntersectionObserver(e=>{ inView=e[0].isIntersecting; if(inView){ place(); type() } },{threshold:.3}).observe(sec);
 })();
 /* ---------- Autoplay: delivery story and flywheel run by themselves while their page is on screen ---------- */
 const play={dv:null,pf:null}; const stepEls=$$('#steps li');
