@@ -297,6 +297,13 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .reduce .rv{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--botanical);outline-offset:4px}
 .light :focus-visible{outline-color:#102622}
+/* phones: never let a canvas or grid item stretch its column wider than the screen */
+@media(max-width:860px){
+  #science .pin,.rna-stage,#rna .head,.fly,#about .vtop,.loop,.fgrid,#platform .pin{grid-template-columns:minmax(0,1fr)}
+  #science .pin>*,.rna-stage>*,.fly>*,#about .vtop>*,#platform .pin>*{min-width:0}
+  #dv,#rc,#pf,#aiv,#fw{width:100%;max-width:100%;min-width:0}
+  section{overflow-x:clip}
+}
 @media(prefers-reduced-motion:reduce){.scrollcue i::after{animation:none}}
 /* ---------- one screen per section (desktop) ---------- */
 @media(min-width:700px){#focus h2{white-space:nowrap}#focus .head{max-width:none}}
