@@ -449,6 +449,24 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 #rna.sel .head h2{cursor:pointer;transition:opacity .3s}#rna.sel .head h2:hover{opacity:.7}#rna .head h2:focus-visible{outline:1px dashed rgba(205,235,165,.7);outline-offset:6px}
 #rna .tab:focus,#rna .tab:focus-visible,#rna .head h2:focus,#rna .head h2:focus-visible{outline:none}
 #rna .tab:focus-visible{opacity:1}
+
+/* partnering: the co-development path */
+.pflow{margin-top:clamp(2rem,6vh,3.6rem);display:grid;gap:1rem}
+.pflow .t-cap{color:var(--botanical)}
+.pflow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.pflow ol::before{content:"";position:absolute;left:.4rem;right:0;top:.4rem;height:1px;background:rgba(205,235,165,.55)}
+.pflow li{position:relative;padding-top:1.7rem;font-size:clamp(.9rem,1.1vw,1.1rem)}
+.pflow li i{position:absolute;left:0;top:0;width:.8rem;height:.8rem;border-radius:50%;background:var(--botanical)}
+.pflow .t-body{opacity:.8;font-size:.95rem}
+@media(max-width:860px){.pflow li{font-size:.82rem;padding-right:.4rem}}
+@media(min-width:861px){
+  #ov-partnering.ov{padding-top:clamp(84px,12vh,120px);padding-bottom:28px}
+  #ov-partnering .t-headline{font-size:clamp(2.6rem,min(6.4vw,11vh),5.4rem);line-height:1}
+  #ov-partnering .pcols{margin-top:clamp(1.4rem,4vh,2.6rem)}
+  #ov-partnering .pcols .t-title{font-size:clamp(1.4rem,min(2.2vw,3.6vh),2.1rem)}
+  #ov-partnering .pflow{margin-top:clamp(1.4rem,4vh,2.4rem)}
+  #ov-partnering .pcta{margin-top:clamp(1.4rem,4vh,2.4rem)}
+}
 </style>
 </head>
 <body>
@@ -475,10 +493,15 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 
 <div class="ov" id="ov-partnering" role="dialog" aria-modal="true" aria-label="Partnering" hidden>
   <div class="ovin"><h2 class="t-headline">Partnering</h2>
-    <p class="t-body ovlede">We are open to working with researchers and companies who share our goal to cure diseases affecting the brain.</p>
+    <p class="t-body ovlede">Two ways to work with us, for companies, foundations and researchers.</p>
     <div class="pcols">
-      <div class="pcol"><span class="t-cap">01</span><h3 class="t-title">Academic collaboration</h3><p class="t-body">For researchers working on brain disease. Tell us what you would&nbsp;like to explore together.</p></div>
-      <div class="pcol"><span class="t-cap">02</span><h3 class="t-title">Commercial partnering</h3><p class="t-body">Licensing, co-development and data collaboration with companies and organizations.</p></div>
+      <div class="pcol"><span class="t-cap">License</span><h3 class="t-title">Use our delivery technology</h3><p class="t-body">License our brain delivery platform for your own program: precise, efficient and durable targeting of brain cells through a single intravenous administration.</p></div>
+      <div class="pcol"><span class="t-cap">Co-develop</span><h3 class="t-title">Build a program with us</h3><p class="t-body">Fund and develop a program together, stage by stage. Ownership and returns follow what each side contributes.</p></div>
+    </div>
+    <div class="pflow" aria-label="Co-development stages">
+      <p class="t-cap">Co-development, gate by gate</p>
+      <ol><li><i></i><span>Discovery</span></li><li><i></i><span>Preclinical candidate</span></li><li><i></i><span>IND</span></li><li><i></i><span>Phase I</span></li></ol>
+      <p class="t-body">Funding is released as each gate is passed.</p>
     </div>
     <p class="pcta t-title">To start a conversation, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
   </div>
