@@ -559,6 +559,15 @@ footer .cform{text-shadow:none}
 #rna .tab::after{display:none}
 #rna .tab[aria-selected=true] b{font-weight:600;color:#fff}
 #rna .tab[aria-selected=true]{opacity:1}
+
+/* news: subscribe */
+.subform{margin-top:clamp(2rem,6vh,3.4rem);max-width:34rem;display:grid;gap:.8rem}
+.subform>label{color:var(--botanical)}
+.subrow{display:flex;gap:.8rem;align-items:stretch;flex-wrap:wrap}
+.subrow input{flex:1 1 15rem;min-width:0;font:inherit;font-size:1rem;color:#fff;background:rgba(8,26,22,.82);border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:.75rem .9rem;transition:border-color .3s}
+.subrow input::placeholder{color:rgba(255,255,255,.4)}
+.subrow input:focus{outline:none;border-color:var(--botanical)}
+.subrow input.invalid{border-color:#ff8f7a}
 </style>
 </head>
 <body>
@@ -623,6 +632,11 @@ footer .cform{text-shadow:none}
   <div class="ovin"><h2 class="t-headline">News</h2>
     <p class="t-body ovlede">Announcements and updates from Cerevia.</p>
     <div class="empty"><span class="t-cap">No news yet</span><p class="t-title">Our first announcement will appear here.</p></div>
+    <form class="subform" id="subform" novalidate aria-label="Subscribe to news">
+      <label class="t-cap" for="sub-email">Get our news by email</label>
+      <div class="subrow"><input id="sub-email" name="email" type="email" autocomplete="email" placeholder="Your email" required><button type="submit" class="cbtn">Subscribe</button></div>
+      <p class="cnote" id="sub-note" role="status" aria-live="polite"></p>
+    </form>
   </div>
 </div>
 <div class="ov" id="ov-people" role="dialog" aria-modal="true" aria-label="People" hidden>
@@ -1874,6 +1888,14 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
     const subj='Message from '+(n.value.trim()||m.value.trim()), body=g.value.trim()+'\n\n'+(n.value.trim()?n.value.trim()+'\n':'')+m.value.trim();
     note.textContent='Your email app should open with the message ready. If it does not, write to '+TO+'.';
     location.href='mailto:'+TO+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body) });
+})();
+/* ---------- News subscribe: opens an email draft asking to be added to the list ---------- */
+(function(){
+  const f=$('#subform'); if(!f) return; const note=$('#sub-note'), TO='contact@cerevia.com';
+  f.addEventListener('submit',e=>{ e.preventDefault(); const m=$('#sub-email'); m.classList.remove('invalid');
+    if(!/^\S+@\S+\.\S+$/.test(m.value.trim())){ m.classList.add('invalid'); note.textContent='Please enter a valid email address.'; return }
+    note.textContent='Your email app should open with the request ready. If it does not, write to '+TO+'.';
+    location.href='mailto:'+TO+'?subject='+encodeURIComponent('Subscribe to Cerevia news')+'&body='+encodeURIComponent('Please add me to the Cerevia news list.\n\n'+m.value.trim()) });
 })();
 /* ---------- Autoplay: delivery story and flywheel run by themselves while their page is on screen ---------- */
 const play={dv:null,pf:null}; const stepEls=$$('#steps li');
