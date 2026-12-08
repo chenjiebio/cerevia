@@ -387,6 +387,28 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 }
 @media(min-width:1280px){#science .dvlede .ln{display:block}}
 @media(min-width:861px){#science .dvlede .ln:nth-child(2){max-width:56rem}}
+
+/* alternating bands: white pipeline, green platform */
+.flist{border-top-color:rgba(255,255,255,.3)}
+.flist li{border-bottom-color:rgba(255,255,255,.3)}
+.flist .t-cap{color:var(--botanical)}
+#focus .pl{border-color:rgba(16,38,34,.3);background:none}
+#focus .pl-row{border-top-color:rgba(16,38,34,.25)}
+#focus .pl-row>div{border-right-color:rgba(16,38,34,.14)}
+#focus .pl-h{background:rgba(16,38,34,.06)}
+#focus .pl-h .ph>span{border-bottom-color:rgba(16,38,34,.25)}
+#focus .phs i{border-right-color:rgba(16,38,34,.14)}
+#focus .pl-band{border-top-color:rgba(16,38,34,.35);background:linear-gradient(90deg,rgba(143,209,176,.38),rgba(205,235,165,.16));color:#102622}
+#focus .pl .ph:not(.pl-h .ph){background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(16,38,34,.12) calc(25% - 1px),rgba(16,38,34,.12) 25%)}
+#focus .plx .t-cap{color:#3f6f32}
+@media(max-width:860px){
+  #focus .pl-row{border-top-color:rgba(16,38,34,.2)}
+  #focus .pl-h{background:none}
+  #focus .pl-band{background:none;color:#3f6f32}
+  #focus .pl-row .c3{color:#3f6f32}
+  #focus .pl-row .ph{background:rgba(16,38,34,.1)}
+  #focus .pl .ph:not(.pl-h .ph){background:rgba(16,38,34,.1)}
+}
 </style>
 </head>
 <body>
@@ -501,7 +523,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 </section>
 
 <!-- 06 FOCUS -->
-<section id="focus" class="solid-dark">
+<section id="focus" class="light">
   <div class="head">
     <h2 class="t-headline">Our science, <em>in programs</em></h2>
   </div>
@@ -543,7 +565,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 </section>
 
 <!-- 05 PLATFORM -->
-<section id="platform" class="light">
+<section id="platform" class="solid-dark">
   <div class="fly">
     <canvas id="pf" role="img" aria-label="A data flywheel. Outer ring: organs that delivery reaches, with the brain as the target. Middle ring: a sequence of nucleotides linking delivery, biology, data and AI. Inner ring: DNA, RNA and protein."></canvas>
     <div class="fr">
@@ -1202,7 +1224,7 @@ function inkOf(k){
   const im=k==='brain'?window.__brainImg:ORGIMG[k]; if(!im) return null;
   const W=k==='brain'?200:Math.min(260,im.width), H=Math.round(W*im.height/im.width), c=document.createElement('canvas'); c.width=W; c.height=H; const g=c.getContext('2d');
   g.drawImage(im,0,0,W,H); const d=g.getImageData(0,0,W,H), px=d.data;
-  for(let i=0;i<px.length;i+=4){const lum=(px[i]*.3+px[i+1]*.59+px[i+2]*.11)/255, a=px[i+3]/255; const o=k==='brain'?a*(lum<.3?1:.1+(1-lum)*.3):a*Math.min(.72,.22+(1-lum)*1.5); px[i]=16;px[i+1]=38;px[i+2]=34;px[i+3]=Math.round(o*255)}
+  for(let i=0;i<px.length;i+=4){const lum=(px[i]*.3+px[i+1]*.59+px[i+2]*.11)/255, a=px[i+3]/255; const o=k==='brain'?a*(lum<.3?1:.1+(1-lum)*.3):a*Math.min(.72,.22+(1-lum)*1.5); if(k==='brain'){px[i]=16;px[i+1]=38;px[i+2]=34}else{px[i]=236;px[i+1]=244;px[i+2]=228} px[i+3]=Math.round(o*255)}
   g.putImageData(d,0,0); ORGINK[k]=c; return c;
 }
 const ORGS=[['brain','BRAIN',-90],['heart','HEART',-45],['lung','LUNG',0],['liver','LIVER',45],['kidney','KIDNEY',90],['pancreas','PANCREAS',135],['spleen','SPLEEN',180],['bone','BONE',225]];
@@ -1210,7 +1232,7 @@ function drawPlatform(t){
   const {ctx,w,h}=pf; ctx.clearRect(0,0,w,h);
   const cx=w/2, cy=h/2+4, R=Math.min((h/2-30)/1.84,w<520?w*.25:(w/2-10)/2.3), tt=reduce?0:t*.001;
   const shown=reduce?1:clamp(pfState.p*1.5+.1), orgA=reduce?1:sm(.25,.6,pfState.p);
-  const INK='#102622', rad=a=>a*Math.PI/180;
+  const INK='#EEF4E6', PBG='#102622', rad=a=>a*Math.PI/180;
   const head=((tt*.4)%1)*6.2832;
   ctx.textAlign='center'; ctx.textBaseline='middle';
   // outer ring: where delivery goes (organs). The brain is the target.
@@ -1225,7 +1247,7 @@ function drawPlatform(t){
       const pul=reduce?0:.5+.5*Math.sin(tt*1.6), hr=box*(.78+.05*pul), gr=ctx.createRadialGradient(x,y-4,hr*.15,x,y-4,hr);
       gr.addColorStop(0,'rgba(205,235,165,.95)'); gr.addColorStop(.62,'rgba(205,235,165,.55)'); gr.addColorStop(1,'rgba(205,235,165,0)');
       ctx.globalAlpha=orgA; ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(x,y-4,hr,0,6.2832); ctx.fill();
-      ctx.globalAlpha=.9*orgA; ctx.strokeStyle='#102622'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y-4,hr*.9,0,6.2832); ctx.setLineDash([2,6]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.globalAlpha=.9*orgA; ctx.strokeStyle='#CDEBA5'; ctx.lineWidth=1; ctx.beginPath(); ctx.arc(x,y-4,hr*.9,0,6.2832); ctx.setLineDash([2,6]); ctx.stroke(); ctx.setLineDash([]);
     }
     const ink=inkOf(k);
     if(ink){const sc=Math.min(box/ink.width,box/ink.height); const iw=ink.width*sc, ih=ink.height*sc; ctx.globalAlpha=(brain?1:.5)*orgA; ctx.drawImage(ink,x-iw/2,y-ih/2-4,iw,ih)}
@@ -1246,7 +1268,7 @@ function drawPlatform(t){
   [['DELIVERY',-90],['BIOLOGY',180],['DATA',90],['AI',0]].forEach(([lab,deg])=>{
     const a=rad(deg), x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R;
     let dd=((a+1.5708-head+9.4248)%6.2832); dd=Math.min(dd,6.2832-dd); const k=Math.max(0,1-dd/.6);
-    ctx.fillStyle='#fff'; ctx.beginPath(); ctx.arc(x,y,12,0,6.2832); ctx.fill();
+    ctx.fillStyle=PBG; ctx.beginPath(); ctx.arc(x,y,12,0,6.2832); ctx.fill();
     ctx.strokeStyle=INK; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(x,y,7+4*k,0,6.2832); ctx.stroke();
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(x,y,2.8,0,6.2832); ctx.fill();
     ctx.font='500 10px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
