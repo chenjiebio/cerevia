@@ -163,7 +163,7 @@ section{position:relative}
 .tab b{display:block;font-weight:400;letter-spacing:-.035em;font-size:clamp(1.3rem,2vw,2rem);margin-top:.5rem;line-height:1.05}
 .rna-stage{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(1.5rem,3vw,3.5rem);margin-top:1.4rem;align-items:center}
 #rc{width:100%;height:clamp(300px,48vh,520px);display:block}
-.rna-stage.idle{grid-template-columns:1fr}.rna-stage.idle .rna-copy{display:none}
+.rna-stage.idle{display:none}
 .rna-copy h3{margin-bottom:1rem;font-size:clamp(1.8rem,2.8vw,3rem)}
 .rna-copy p{max-width:none;font-size:clamp(.95rem,1.1vw,1.15rem)}
 @media(min-width:861px){.rna-copy p{white-space:nowrap}}
@@ -1012,44 +1012,7 @@ function drawRNA(t){
   const seqAt=(i,o)=>{ const L=(typeof MECP2==='string'?MECP2:'ACGU')[(i+o)%800]; return L==='T'?'U':L };
   ctx.textAlign='center'; ctx.textBaseline='middle';
   if(rmode<0){
-    // abstract overview: one delivery lane, interchangeable modalities, one brain cell
-    const n=9, tt=0, ai=-1, pp=0, narrow=w<460;
-    const cs=narrow?Math.min(34,(w*.9)/(n*1.45)):Math.min(54,w*.062), gap=cs*.45, rowW=n*cs+(n-1)*gap, rx0=w*.5-rowW/2, cxOf=i=>rx0+cs/2+i*(cs+gap), ry=baseY;
-    const laneY=narrow?baseY-66*k:baseY, laneA=narrow?w*.08:w*.05, laneB=narrow?w*.92:rx0-cs*.8;
-    const cellR=narrow?21:Math.min(46,h*.27), cellX=narrow?w/2:w*.9, cellY=narrow?baseY+66*k:baseY;
-    const pal=['#4c8dff','#ff9f43','#8e6bff','#ff6b6b','#f7c948','#37c58a'];
-    const hex=(x,y,r,col,a)=>{ ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=col; ctx.strokeStyle='rgba(255,255,255,.85)'; ctx.lineWidth=1; ctx.beginPath(); for(let q=0;q<6;q++){ const an=q/6*6.2832+.5236; q?ctx.lineTo(x+Math.cos(an)*r,y+Math.sin(an)*r):ctx.moveTo(x+Math.cos(an)*r,y+Math.sin(an)*r) } ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore() };
-    // delivery lane with capsids
-    ctx.save(); ctx.globalAlpha=.3; ctx.strokeStyle='#fff'; ctx.lineWidth=1.2; ctx.beginPath(); ctx.moveTo(laneA,laneY); ctx.lineTo(laneB,laneY); ctx.stroke(); ctx.restore();
-    for(let j=0;j<4;j++){ hex(lerp(laneA,laneB,(j+.5)/4),laneY,narrow?6:8,pal[j%pal.length],.95) }
-    // the modality chips: same delivery, interchangeable cargo
-    for(let i=0;i<n;i++){
-      const act=i===ai, cx=cxOf(i), s=cs*.5, A=act?1:.42, gc=act?'#ffffff':'rgba(255,255,255,.75)';
-      ctx.save(); ctx.globalAlpha=1; ctx.fillStyle=act?'rgba(205,235,165,.14)':'rgba(255,255,255,.03)'; ctx.strokeStyle=act?RG:'rgba(255,255,255,.28)'; ctx.lineWidth=act?1.6:1; ctx.beginPath(); ctx.arc(cx,ry,s,0,6.2832); ctx.fill(); ctx.stroke();
-      ctx.globalAlpha=A; ctx.strokeStyle=gc; ctx.fillStyle=gc; ctx.lineWidth=1.5; ctx.lineCap='round'; const u2=s*.55;
-      if(i===0){ for(let q=-2;q<=2;q++){ ctx.fillStyle=(q===0&&act&&pp>.5)?RG:gc; ctx.beginPath(); ctx.arc(cx+q*u2*.45,ry,1.8,0,6.2832); ctx.fill() } }
-      else if(i===1){ const am=u2*.45*(act?1-pp:1); ctx.beginPath(); for(let q=0;q<=20;q++){ const x=cx-u2+q/20*2*u2, y=ry+Math.sin(q/20*6.2832*1.5)*am; q?ctx.lineTo(x,y):ctx.moveTo(x,y) } ctx.stroke() }
-      else if(i===2){ for(let q=-1;q<=1;q++){ ctx.globalAlpha=A*(q===0?.35:1); ctx.strokeRect(cx+q*u2*.75-u2*.22,ry+u2*.2,u2*.44,u2*.34) } ctx.globalAlpha=A; ctx.beginPath(); ctx.moveTo(cx-u2*.75,ry+u2*.2); ctx.quadraticCurveTo(cx,ry-u2*.9,cx+u2*.75,ry+u2*.2); ctx.stroke() }
-      else if(i===3){ ctx.beginPath(); ctx.arc(cx,ry,u2*.7,0,6.2832); ctx.stroke(); ctx.fillStyle=act?RG:gc; ctx.beginPath(); ctx.arc(cx+u2*.7,ry,2,0,6.2832); ctx.fill() }
-      else if(i===4){ const gp=act&&pp>.2&&pp<.6?u2*.25:0; for(const yy of [-u2*.28,u2*.28]){ ctx.beginPath(); ctx.moveTo(cx-u2,ry+yy); ctx.lineTo(cx-gp,ry+yy); ctx.moveTo(cx+gp,ry+yy); ctx.lineTo(cx+u2,ry+yy); ctx.stroke() } }
-      else if(i===5){ ctx.beginPath(); ctx.moveTo(cx-u2,ry); ctx.lineTo(cx+u2,ry); ctx.stroke(); const kx=cx+(act?Math.sin(pp*6.2832)*u2*.7:0); ctx.fillStyle=act?RG:gc; ctx.beginPath(); ctx.arc(kx,ry,2.6,0,6.2832); ctx.fill() }
-      else if(i===7){ ctx.beginPath(); ctx.arc(cx,ry,u2*.85,0,6.2832); ctx.stroke(); ctx.beginPath(); ctx.moveTo(cx,ry+u2*.4); ctx.lineTo(cx,ry); ctx.moveTo(cx,ry); ctx.lineTo(cx-u2*.35,ry-u2*.35); ctx.moveTo(cx,ry); ctx.lineTo(cx+u2*.35,ry-u2*.35); ctx.stroke() }
-      else if(i===8){ ctx.beginPath(); ctx.moveTo(cx-u2,ry+u2*.3); ctx.lineTo(cx-u2*.55,ry+u2*.3); ctx.lineTo(cx-u2*.55,ry-u2*.5); ctx.lineTo(cx-u2*.1,ry-u2*.5); ctx.lineTo(cx-u2*.1,ry+u2*.3); ctx.lineTo(cx+u2*.35,ry+u2*.3); ctx.lineTo(cx+u2*.35,ry-u2*.5); ctx.lineTo(cx+u2*.8,ry-u2*.5); ctx.lineTo(cx+u2*.8,ry+u2*.3); ctx.stroke() }
-      else { ctx.beginPath(); ctx.moveTo(cx,ry+u2*.8); ctx.lineTo(cx,ry); ctx.moveTo(cx,ry); ctx.lineTo(cx-u2*.7,ry-u2*.7); ctx.moveTo(cx,ry); ctx.lineTo(cx+u2*.7,ry-u2*.7); ctx.stroke() }
-      ctx.restore();
-    }
-    // static connectors: delivery -> modalities -> brain cell
-    ctx.save(); ctx.globalAlpha=.4; ctx.strokeStyle=RG; ctx.lineWidth=1.3; ctx.beginPath();
-    if(narrow){ ctx.moveTo(w*.5,laneY); ctx.lineTo(w*.5,ry-cs*.5); ctx.moveTo(w*.5,ry+cs*.5); ctx.lineTo(cellX,cellY-cellR) } else { ctx.moveTo(laneB,laneY); ctx.lineTo(cxOf(0)-cs*.5,ry); ctx.moveTo(cxOf(n-1)+cs*.5,ry); ctx.lineTo(cellX-cellR,cellY) }
-    ctx.stroke(); ctx.restore();
-    // the brain cell responds
-    const resp=.7;
-    ctx.save(); ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=1.5; ctx.beginPath(); ctx.arc(cellX,cellY,cellR,0,6.2832); ctx.stroke();
-    ctx.fillStyle='rgba(205,235,165,'+(.18+.62*resp).toFixed(3)+')'; ctx.beginPath(); ctx.arc(cellX,cellY,cellR*.4,0,6.2832); ctx.fill(); ctx.strokeStyle=RG; ctx.globalAlpha=.7; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(cellX,cellY,cellR*.4,0,6.2832); ctx.stroke(); ctx.restore();
-    // three short labels
-    rlabel(ctx,'Delivery',narrow?8:(laneA+laneB)/2,narrow?laneY-16*k:baseY+28*k,.9,narrow?'left':'center');
-    rlabel(ctx,'Modalities',narrow?w-8:w*.5,ry+cs*.5+22*k,.9,narrow?'right':'center');
-    rlabel(ctx,'Brain cell',narrow?cellX+cellR+10:cellX,narrow?cellY:cellY+cellR+18*k,.9,narrow?'left':'center');
+    // nothing is drawn until a modality is chosen
   }else if(rmode===0){
     // RNA editing: guide RNA pairs with the message, ADAR flips the target base out of the helix and edits it
     const yT=baseY+30*k, yG=baseY-22*k, gE=rE(sm(.08,.3,u)), gOut=1-sm(.78,.95,u), ga=gE*gOut, f=sm(.52,.62,u);
