@@ -415,7 +415,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 #rna{position:relative;overflow:hidden}
 #rbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
 #rna>*:not(#rbg){position:relative;z-index:1}
-.rcode{position:absolute;z-index:1;right:0;top:0;margin:0;font-family:var(--mono);font-size:var(--cf);line-height:1.55;color:rgba(255,255,255,.78);white-space:pre;pointer-events:none;display:none;min-width:21em}
+.rcode{position:absolute;z-index:1;right:clamp(2rem,6vw,8rem);top:-1.6rem;margin:0;font-family:var(--mono);font-size:var(--cf);line-height:1.55;color:rgba(255,255,255,.78);white-space:pre;pointer-events:none;display:none;min-width:21em}
 .rcode .c{color:rgba(255,255,255,.4)}.rcode .k{color:#CDEBA5}.rcode .s{color:#fff}.rcode .cur{display:inline-block;width:.55em;height:1.05em;background:#CDEBA5;vertical-align:-.18em;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media(min-width:1240px){#rna{--cf:clamp(1rem,1.32vw,1.5rem)}.rcode{display:block}#rna .head{min-height:calc(var(--cf)*1.55*7 + 4.6rem);align-content:start}}
