@@ -472,14 +472,16 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 #ov-partnering{position:fixed}
 #pbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
 #ov-partnering .ovin{position:relative;z-index:1;max-width:none}
-.pduo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:clamp(2rem,5.5vh,3.4rem)}
+.pduo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);margin-top:clamp(2rem,5.5vh,3.4rem)}
 .pcard{display:grid;gap:.5rem;align-content:start;padding:clamp(1rem,2vw,1.6rem);border:1px solid rgba(205,235,165,.28);border-radius:14px;background:rgba(8,26,22,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff}
 .pcard .t-cap{color:var(--botanical);margin-top:.6rem}
-.pcard .t-title{font-size:clamp(1.5rem,2.4vw,2.4rem)}
+.pcard .t-title{font-size:clamp(1.25rem,1.9vw,2rem);line-height:1.08}
 .pcard .t-body{opacity:.85;font-size:clamp(.95rem,1.1vw,1.15rem)}
 .pv{width:100%;height:auto;display:block;color:#fff;overflow:visible}
 .pv text{fill:currentColor;font:500 10px Geist,Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
 .pv .aav{animation:aavflow 7s linear infinite;animation-delay:var(--d)}
+@keyframes mtaflow{0%{transform:translateX(70px);opacity:0}12%{opacity:1}88%{opacity:1}100%{transform:translateX(330px);opacity:0}}
+.pv .mtaflow{animation:mtaflow 4.5s ease-in-out infinite}
 @keyframes aavflow{0%{transform:translateX(24px);opacity:0}10%{opacity:1}78%{transform:translateX(284px);opacity:1}88%{transform:translateX(300px);opacity:0}100%{transform:translateX(300px);opacity:0}}
 .pv .nuc{transform-origin:340px 65px;animation:nucpulse 1.75s ease-in-out infinite;opacity:.8}
 @keyframes nucpulse{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.05);opacity:1}}
@@ -538,6 +540,16 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
         <text x="45" y="86" text-anchor="middle">Discovery</text><text x="148" y="86" text-anchor="middle">Preclinical</text><text x="252" y="86" text-anchor="middle">IND</text><text x="355" y="86" text-anchor="middle">Phase I</text>
       </svg>
         <span class="t-cap">Co-develop</span><h3 class="t-title">Build a program with us</h3><p class="t-body">Stage by stage, shared by contribution.</p>
+      </div>
+      <div class="pcard">
+        <svg viewBox="0 0 400 130" aria-hidden="true" class="pv">
+          <line x1="70" y1="65" x2="330" y2="65" stroke="rgba(205,235,165,.4)" stroke-width="1" stroke-dasharray="3 5"/>
+          <circle cx="50" cy="65" r="26" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><circle cx="50" cy="65" r="8" fill="#CDEBA5"/>
+          <circle cx="350" cy="65" r="26" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><circle cx="350" cy="65" r="8" fill="#CDEBA5" opacity=".6"/>
+          <g transform="translate(0,65)"><g class="mtaflow"><polygon points="13,0 6.5,11.3 -6.5,11.3 -13,0 -6.5,-11.3 6.5,-11.3" fill="#4c8dff" stroke="rgba(255,255,255,.85)" stroke-width="1"/></g></g>
+          <rect x="168" y="48" width="64" height="34" rx="17" fill="#0b211b" stroke="#CDEBA5" stroke-width="1.4"/><text x="200" y="69" text-anchor="middle" style="opacity:1;font-size:12px;letter-spacing:.14em">MTA</text>
+        </svg>
+        <span class="t-cap">Academic</span><h3 class="t-title">Collaborate with our team</h3><p class="t-body">Free for academic research, under a material transfer agreement.</p>
       </div>
     </div>
     <p class="pcta t-title">To start a conversation, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
