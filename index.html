@@ -1681,7 +1681,7 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
   function place(){ const head=el.parentElement; if(!head||getComputedStyle(el).display==='none') return;
     el.style.minWidth=''; el.style.minHeight=''; render(total); const cw2=el.offsetWidth, ch2=el.offsetHeight; el.style.minWidth=cw2+'px'; el.style.minHeight=ch2+'px'; if(!started) render(0);
     const hr=head.getBoundingClientRect(); let tr=0; head.querySelectorAll('h2,p').forEach(n=>{ const g=document.createRange(); g.selectNodeContents(n); const b=g.getBoundingClientRect(); if(b.width) tr=Math.max(tr,b.right-hr.left) });
-    const x0=tr+24, x1=hr.width, left=Math.max(x0,(x0+x1-cw2)/2), top=Math.max(0,(hr.height-ch2)/2);
+    const x0=tr+24, x1=hr.width, left=Math.max(x0,(x0+x1-cw2)/2-Math.min(64,hr.width*.045)), top=(hr.height-ch2)/2-26;
     el.style.left=Math.min(left,hr.width-cw2)+'px'; el.style.top=top+'px' }
   addEventListener('resize',()=>place()); (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>place()); setTimeout(place,300);
   render(0); new IntersectionObserver(e=>{ inView=e[0].isIntersecting; if(inView){ place(); type() } },{threshold:.3}).observe(sec);
