@@ -1668,7 +1668,7 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
   // typed code: the cell stays the same, the modality changes
   const el=$('#rcode'); if(!el) return;
   const MODS=[['gene replacement','gene_replacement','functional_gene','restore'],['RNA editing','rna_editing','guide_RNA + ADAR2','repair'],['RNA silencing','rna_silencing','miRNA + RISC','silence'],['RNA splicing modulation','rna_splicing','antisense_oligo','skip_exon'],['genome editing','genome_editing','editor + guide','correct'],['gene regulation','gene_regulation','regulator','tune'],['secreted proteins','secreted_protein','therapeutic_protein','secrete'],['intrabodies','intrabody','nanobody','bind'],['neuromodulation','neuromodulation','engineered_receptor','modulate']];
-  const build=m=>[[['c','// program a therapeutic function']],[['','medicine = '],['k','design'],['','(']],[['','  target: '],['s','"neuron"'],['','"'.slice(1)+',']],[['','  modality: '],['s','"'+m[1]+'"'],['',',']],[['','  payload: '],['s','"'+m[2]+'"'],['',',']],[['','  function: '],['s','"'+m[3]+'"']],[['',');']],[['k','deliver'],['','(medicine);']]];
+  const build=m=>[[['c','// program a therapeutic function']],[['','medicine = '],['k','design'],['','(']],[['','  target: '],['s','"cell_type_X"'],['','"'.slice(1)+',']],[['','  modality: '],['s','"'+m[1]+'"'],['',',']],[['','  payload: '],['s','"'+m[2]+'"'],['',',']],[['','  function: '],['s','"'+m[3]+'"']],[['',');']],[['k','deliver'],['','(medicine);']]];
   const lenOf=ls=>ls.reduce((a,l)=>a+l.reduce((b,sg)=>b+sg[1].length,0)+1,0)-1;
   let lines=build(MODS[0]), total=lenOf(lines), started=false, mi=0;
   const keep=lenOf(build(MODS[0]).slice(0,3))+1;   // header and the unchanged cell line stay while the modality is edited
