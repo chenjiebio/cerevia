@@ -446,6 +446,7 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .rcode{background:#fff;color:#102622;border:1px solid rgba(16,38,34,.14);box-shadow:0 18px 50px rgba(0,0,0,.28)}
 .rcode::before{color:rgba(16,38,34,.5);border-bottom-color:rgba(16,38,34,.1);background:radial-gradient(circle at 1.5em 50%,#ff6b6b 0 .32em,transparent .34em),radial-gradient(circle at 2.6em 50%,#f7c948 0 .32em,transparent .34em),radial-gradient(circle at 3.7em 50%,#37c58a 0 .32em,transparent .34em),#f3f5f0}
 .rcode .c{color:rgba(16,38,34,.45)}.rcode .k{color:#2f7a3d}.rcode .s{color:#102622}.rcode .cur{background:#2f7a3d}
+#rna.sel .head h2{cursor:pointer;transition:opacity .3s}#rna.sel .head h2:hover{opacity:.7}#rna .head h2:focus-visible{outline:1px dashed rgba(205,235,165,.7);outline-offset:6px}
 </style>
 </head>
 <body>
@@ -1242,6 +1243,11 @@ function fitRC(){
   sec.style.setProperty('--rch',Math.max(220,Math.min(560,Math.floor(innerHeight-top-28)))+'px');
 }
 addEventListener('resize',()=>fitRC());
+(function(){ const h=$('#rna h2'); if(!h) return; h.setAttribute('role','button'); h.setAttribute('tabindex','0'); h.setAttribute('aria-label','Back to all modalities');
+  const back=()=>{ if(rmode<0) return; setMode(-1,true); if(innerWidth>=861) setTimeout(()=>$('#rna').scrollIntoView({behavior:'smooth',block:'start'}),30) };
+  h.addEventListener('click',back); h.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); back() } });
+  addEventListener('keydown',e=>{ if(e.key==='Escape') back() });
+})();
 function setMode(i,manual){
   rmode=i;rstart=performance.now();
   $$('.tab').forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=(i<0?k===0:on)?0:-1});
