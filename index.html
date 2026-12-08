@@ -583,6 +583,14 @@ footer .cform{text-shadow:none}
 .mods ul{list-style:none;margin:0;padding:0;display:grid;gap:.9rem}
 .mods li{font-weight:300;font-size:clamp(1.1rem,1.55vw,1.6rem);letter-spacing:-.02em;line-height:1.15;color:#fff}
 @media(max-width:860px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* modalities: the code window feeds the four groups */
+#rna>canvas#rflow{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;display:block}
+@media(min-width:1240px){
+  #rna .head{display:flex;flex-direction:column;justify-content:center;min-height:calc(var(--cf)*1.55*8 + 4.6rem + 2.2rem)}
+  #rna .head h2,#rna .head p{max-width:46rem}
+}
+@media(max-width:1239px){#rna>canvas#rflow{display:none}}
 </style>
 </head>
 <body>
@@ -702,6 +710,7 @@ footer .cform{text-shadow:none}
 <!-- 04 RNA -->
 <section id="rna" class="solid-dark">
   <canvas id="rbg" aria-hidden="true"></canvas>
+  <canvas id="rflow" aria-hidden="true"></canvas>
   <div class="head">
     <pre class="rcode" id="rcode" aria-hidden="true"></pre>
     <div>
@@ -1789,6 +1798,7 @@ function frame(now){
   if(window.__aiDraw)window.__aiDraw(now);
   if(window.__rbgDraw)window.__rbgDraw(now);
   if(window.__pbgDraw)window.__pbgDraw(now);
+  if(window.__rflowDraw)window.__rflowDraw(now);
   navState();
   if(!hasGSAP||!lenis)requestAnimationFrame(frame);
 }
@@ -1891,6 +1901,28 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
     if(!/^\S+@\S+\.\S+$/.test(m.value.trim())){ m.classList.add('invalid'); note.textContent='Please enter a valid email address.'; return }
     note.textContent='Your email app should open with the request ready. If it does not, write to '+TO+'.';
     location.href='mailto:'+TO+'?subject='+encodeURIComponent('Subscribe to Cerevia news')+'&body='+encodeURIComponent('Please add me to the Cerevia news list.\n\n'+m.value.trim()) });
+})();
+/* ---------- Modalities: flow from the code window into the four groups ---------- */
+(function(){
+  const sec=$('#rna'), cv=$('#rflow'); if(!sec||!cv) return; const ctx=cv.getContext('2d'); let w=0,h=0,dpr=1,vis=false;
+  function size(){ const r=sec.getBoundingClientRect(); w=r.width; h=r.height; dpr=Math.min(devicePixelRatio||1,2); cv.width=Math.round(w*dpr); cv.height=Math.round(h*dpr); ctx.setTransform(dpr,0,0,dpr,0,0) }
+  new ResizeObserver(size).observe(sec); size();
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting},{rootMargin:'50px'}).observe(sec);
+  const poly=(pts)=>{ const L=[0]; for(let i=1;i<pts.length;i++) L.push(L[i-1]+Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1])); return {pts,L,total:L[L.length-1]} };
+  const at=(P,d)=>{ d=Math.max(0,Math.min(P.total,d)); let i=1; while(i<P.L.length-1&&P.L[i]<d) i++; const f=(d-P.L[i-1])/Math.max(1e-6,P.L[i]-P.L[i-1]); return [P.pts[i-1][0]+(P.pts[i][0]-P.pts[i-1][0])*f,P.pts[i-1][1]+(P.pts[i][1]-P.pts[i-1][1])*f] };
+  window.__rflowDraw=function(now){
+    if(!vis||getComputedStyle(cv).display==='none'){return} const code=$('#rcode'); if(!code||getComputedStyle(code).display==='none') return;
+    ctx.clearRect(0,0,w,h); const sr=sec.getBoundingClientRect(), cr=code.getBoundingClientRect(); const heads=$$('.mods h4'); if(!heads.length) return;
+    const sx=cr.left+cr.width/2-sr.left, sy=cr.bottom-sr.top, tops=heads.map(e=>{const r=e.getBoundingClientRect();return [r.left-sr.left+3,r.top-sr.top-10]});
+    const busY=sy+(tops[0][1]-sy)*.5; const paths=tops.map(t=>poly([[sx,sy],[sx,busY],[t[0],busY],[t[0],t[1]]]));
+    ctx.strokeStyle='rgba(205,235,165,.3)'; ctx.lineWidth=1.2; ctx.lineJoin='round'; ctx.beginPath(); paths.forEach(P=>{ P.pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])) }); ctx.stroke();
+    const tt=reduce?0:now*.00028;
+    paths.forEach((P,pi)=>{ for(let j=0;j<4;j++){ const ph=((tt+j/4+pi*.07)%1), d=ph*P.total, [x,y]=at(P,d); const a=Math.sin(Math.PI*ph);
+        ctx.globalAlpha=.25+.75*a; ctx.fillStyle='#CDEBA5'; ctx.beginPath(); ctx.arc(x,y,2.6,0,6.2832); ctx.fill() }
+      const end=P.pts[P.pts.length-1], pulse=reduce?.6:.5+.5*Math.sin(now*.003+pi); ctx.globalAlpha=.9; ctx.fillStyle='#CDEBA5'; ctx.beginPath(); ctx.arc(end[0],end[1],3.2,0,6.2832); ctx.fill();
+      ctx.globalAlpha=.25*pulse; ctx.beginPath(); ctx.arc(end[0],end[1],8+4*pulse,0,6.2832); ctx.fill() });
+    ctx.globalAlpha=1;
+  };
 })();
 /* ---------- Autoplay: delivery story and flywheel run by themselves while their page is on screen ---------- */
 const play={dv:null,pf:null}; const stepEls=$$('#steps li');
