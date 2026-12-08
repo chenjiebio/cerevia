@@ -1076,7 +1076,7 @@ function drawPlatform(t){
     const ink=inkOf(k);
     if(ink){const sc=Math.min(box/ink.width,box/ink.height); const iw=ink.width*sc, ih=ink.height*sc; ctx.globalAlpha=(brain?1:.5)*orgA; ctx.drawImage(ink,x-iw/2,y-ih/2-4,iw,ih)}
     ctx.globalAlpha=(brain?1:.5)*orgA; ctx.font='500 10px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
-    if(!brain) ctx.fillText(lab,x,y+box/2+8);
+    if(!brain&&w>=520) ctx.fillText(lab,x,y+box/2+8);
   });
   ctx.globalAlpha=1;
   // middle ring: the sequence, with four stations
