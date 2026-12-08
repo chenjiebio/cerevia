@@ -380,8 +380,11 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
   #science .dvh{grid-column:1/-1;grid-row:1;font-size:clamp(1.9rem,min(3.6vw,7.4vh),4.2rem);line-height:1.04;margin:0 0 clamp(.8rem,2vh,1.2rem)}
   #science .dvh em{display:block}
   #science .dvlede{grid-column:1/-1;grid-row:2;white-space:normal;max-width:none;font-size:clamp(1.05rem,1.3vw,1.3rem);margin:0 0 clamp(1.2rem,3vh,2rem);opacity:1}
-  #science .steps{grid-column:1;grid-row:3;align-self:start}
-  #science #dv{grid-column:2;grid-row:3;height:min(56vh,580px);align-self:start;margin-top:-1rem}
+  #science{--hc:min(56vh,580px)}
+  #science .steps{grid-column:1;grid-row:3;align-self:start;display:flex;flex-direction:column;height:calc(var(--hc)*.72);margin-top:calc(var(--hc)*.14)}
+  #science .steps li{flex:1;align-items:center;padding:0}
+  #science #dv{grid-column:2;grid-row:3;height:var(--hc);align-self:start}
+}
 }
 </style>
 </head>
