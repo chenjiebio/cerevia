@@ -419,6 +419,23 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .rcode .c{color:rgba(255,255,255,.4)}.rcode .k{color:#CDEBA5}.rcode .s{color:#fff}.rcode .cur{display:inline-block;width:.55em;height:1.05em;background:#CDEBA5;vertical-align:-.18em;animation:blink 1.1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 @media(min-width:1240px){#rna{--cf:clamp(1rem,1.32vw,1.5rem)}.rcode{display:block}#rna .head{min-height:calc(var(--cf)*1.55*7 + .5rem)}}
+
+/* modalities: once one is chosen the animation leads and must stay inside the visible screen */
+.rna-copy h3{display:none}
+.rna-copy p{opacity:.85}
+@media(min-width:861px){
+  #rna.sel{padding-top:76px;padding-bottom:20px;justify-content:flex-start}
+  #rna.sel .rcode{display:none}
+  #rna.sel .head{min-height:0;margin-bottom:.9rem}
+  #rna.sel .t-headline{font-size:clamp(1.7rem,min(3vw,5.6vh),3.2rem)}
+  #rna.sel .head p{margin-top:.2rem}
+  #rna.sel .tab{padding:.45rem .8rem .45rem 0}
+  #rna.sel .tab b{font-size:clamp(1rem,1.25vw,1.3rem);margin-top:.15rem}
+  #rna.sel .tab .t-cap{font-size:.62rem}
+  #rna.sel .rna-stage{grid-template-columns:minmax(0,2.5fr) minmax(0,1fr);margin-top:.6rem}
+  #rna.sel #rc{height:var(--rch,320px)}
+  #rna.sel .rna-copy p{white-space:normal;max-width:15rem}
+}
 </style>
 </head>
 <body>
@@ -1209,13 +1226,19 @@ function drawRNA(t){
   ctx.textAlign='left'; ctx.textBaseline='top'; ctx.restore();
 }
 
+function fitRC(){
+  const sec=$('#rna'), c=$('#rc'); if(!sec||!c) return; if(innerWidth<861||!sec.classList.contains('sel')){ sec.style.removeProperty('--rch'); return }
+  const top=c.getBoundingClientRect().top-sec.getBoundingClientRect().top;
+  sec.style.setProperty('--rch',Math.max(220,Math.min(560,Math.floor(innerHeight-top-28)))+'px');
+}
+addEventListener('resize',()=>fitRC());
 function setMode(i,manual){
   rmode=i;rstart=performance.now();
   $$('.tab').forEach((b,k)=>{const on=k===i;b.setAttribute('aria-selected',on);b.tabIndex=(i<0?k===0:on)?0:-1});
-  $('#rpanel').classList.toggle('idle',i<0);
+  $('#rpanel').classList.toggle('idle',i<0); $('#rna').classList.toggle('sel',i>=0); fitRC();
   if(i>=0){$('#rt').textContent=modes[i].t;$('#rd').textContent=modes[i].d;$('#rpanel').setAttribute('aria-labelledby','tab'+i)}
 }
-$$('.tab').forEach((b,k)=>{b.addEventListener('click',()=>setMode(k===rmode?-1:k,true));b.addEventListener('keydown',e=>{const n=$$('.tab').length;if(e.key==='ArrowRight'){setMode((k+1)%n);$('#tab'+((k+1)%n)).focus()}if(e.key==='ArrowLeft'){setMode((k+n-1)%n);$('#tab'+((k+n-1)%n)).focus()}})});
+$$('.tab').forEach((b,k)=>{b.addEventListener('click',()=>{ setMode(k===rmode?-1:k,true); if(innerWidth>=861&&rmode>=0){ setTimeout(()=>{ fitRC(); $('#rna').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(fitRC,700) },30) } });b.addEventListener('keydown',e=>{const n=$$('.tab').length;if(e.key==='ArrowRight'){setMode((k+1)%n);$('#tab'+((k+1)%n)).focus()}if(e.key==='ArrowLeft'){setMode((k+n-1)%n);$('#tab'+((k+n-1)%n)).focus()}})});
 
 /* ---------- Platform ---------- */
 const pf=setup2d($('#pf'));
