@@ -300,6 +300,8 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .light :focus-visible{outline-color:#102622}
 /* phones: never let a canvas or grid item stretch its column wider than the screen */
 @media(max-width:860px){
+  #fw{top:auto;bottom:34px;height:min(88vw,430px)}
+  footer .fgrid,footer .fbase{position:relative;z-index:2}
   #rna,#platform,#focus,#about{padding-top:76px;padding-bottom:56px}
   #rna .head,#focus .head{margin-bottom:1.6rem}
   #science .pin,.rna-stage,#rna .head,.fly,#about .vtop,.loop,.fgrid,#platform .pin{grid-template-columns:minmax(0,1fr)}
@@ -1095,7 +1097,7 @@ function drawPlatform(t){
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(x,y,2.8,0,6.2832); ctx.fill();
     ctx.font='500 10px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
     ctx.textAlign=deg===0?'right':deg===180?'left':'center';
-    if(w>=520) ctx.fillText(lab,x+(deg===0?-18:deg===180?18:0),y+(deg===90?-20:deg===-90?20:0)); ctx.textAlign='center';
+    if(w>=760) ctx.fillText(lab,x+(deg===0?-18:deg===180?18:0),y+(deg===90?-20:deg===-90?20:0)); ctx.textAlign='center';
   });
   // inner ring: how biology is encoded (DNA > RNA > protein)
   const RI=R*.5; ctx.strokeStyle=INK; ctx.globalAlpha=.25; ctx.setLineDash([2,5]); ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,RI,0,6.2832); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
@@ -1103,7 +1105,7 @@ function drawPlatform(t){
     const a=rad(deg), x=cx+Math.cos(a)*RI, y=cy+Math.sin(a)*RI;
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(x,y,3.2,0,6.2832); ctx.fill();
     ctx.font='500 10px Geist,Helvetica,Arial,sans-serif';
-    if(w>=520) ctx.fillText(lab,cx+Math.cos(a)*(RI+(deg===150?30:20)),cy+Math.sin(a)*(RI+(deg===150?30:20)));
+    if(w>=760) ctx.fillText(lab,cx+Math.cos(a)*(RI+(deg===150?30:20)),cy+Math.sin(a)*(RI+(deg===150?30:20)));
   });
   const ia=-1.5708+tt*.6; ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(cx+Math.cos(ia)*RI,cy+Math.sin(ia)*RI,2.2,0,6.2832); ctx.fill();
   ctx.font='300 '+Math.round(Math.min(26,R*.15))+'px "Geist",sans-serif'; ctx.fillStyle=INK;
