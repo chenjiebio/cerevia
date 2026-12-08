@@ -569,6 +569,13 @@ footer .cform{text-shadow:none}
 .subrow input:focus{outline:none;border-color:var(--botanical)}
 .subrow input.invalid{border-color:#ff8f7a}
 @media(min-width:861px){#focus .pl-row>div{padding:clamp(.8rem,2.2vh,1.4rem) 1.1rem}#focus .pl-band{padding:.5rem 1.1rem}}
+
+/* modalities: text only, no animations */
+#rc{display:none!important}
+#rna .rna-stage:not(.idle){display:block;margin-top:1.4rem}
+.rna-copy h3{display:block!important;font-size:clamp(1.8rem,3vw,3rem);margin-bottom:.6rem}
+#rna.sel .rna-copy p{max-width:44rem;font-size:clamp(1rem,1.3vw,1.3rem);white-space:normal}
+@media(min-width:861px){#rna .tab{padding:.9rem 1rem .9rem 0}}
 </style>
 </head>
 <body>
@@ -699,12 +706,15 @@ footer .cform{text-shadow:none}
     <button class="tab" role="tab" aria-selected="false" tabindex="0" data-i="0" id="tab0" aria-controls="rpanel"><span class="t-cap">I</span><b>RNA Editing</b></button>
     <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="1" id="tab1" aria-controls="rpanel"><span class="t-cap">II</span><b>RNA Silencing</b></button>
     <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="2" id="tab2" aria-controls="rpanel"><span class="t-cap">III</span><b>RNA Splicing Modulation</b></button>
-    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="3" id="tab3" aria-controls="rpanel"><span class="t-cap">IV</span><b>Gene Replacement</b></button>
-    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="4" id="tab4" aria-controls="rpanel"><span class="t-cap">V</span><b>Genome Editing</b></button>
-    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="5" id="tab5" aria-controls="rpanel"><span class="t-cap">VI</span><b>Gene Regulation</b></button>
-    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="6" id="tab6" aria-controls="rpanel"><span class="t-cap">VII</span><b>Secreted Proteins</b></button>
-    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="7" id="tab7" aria-controls="rpanel"><span class="t-cap">VIII</span><b>Intrabodies</b></button>
-    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="8" id="tab8" aria-controls="rpanel"><span class="t-cap">IX</span><b>Neuromodulation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="3" id="tab3" aria-controls="rpanel"><span class="t-cap">IV</span><b>RNA Replacement</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="4" id="tab4" aria-controls="rpanel"><span class="t-cap">V</span><b>RNA Translational Activation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="5" id="tab5" aria-controls="rpanel"><span class="t-cap">VI</span><b>Genome Editing</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="6" id="tab6" aria-controls="rpanel"><span class="t-cap">VII</span><b>Gene Replacement</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="7" id="tab7" aria-controls="rpanel"><span class="t-cap">VIII</span><b>Gene &amp; Epigenome Regulation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="8" id="tab8" aria-controls="rpanel"><span class="t-cap">IX</span><b>Targeted Protein Degradation</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="9" id="tab9" aria-controls="rpanel"><span class="t-cap">X</span><b>Encoded Biologics</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="10" id="tab10" aria-controls="rpanel"><span class="t-cap">XI</span><b>Cellular Reprogramming</b></button>
+    <button class="tab" role="tab" aria-selected="false" tabindex="-1" data-i="11" id="tab11" aria-controls="rpanel"><span class="t-cap">XII</span><b>Neuromodulation</b></button>
   </div>
   <div class="rna-stage idle" id="rpanel" role="tabpanel" aria-labelledby="tab0">
     <canvas id="rc" role="img" aria-label="Animated RNA molecule illustrating the selected modality"></canvas>
@@ -1153,11 +1163,14 @@ const modes=[
  {t:'RNA Editing',d:'Correct disease-associated RNA sequences.'},
  {t:'RNA Silencing',d:'Reduce harmful or excessive gene expression.'},
  {t:'RNA Splicing Modulation',d:'Exclude toxic exons to boost protein expression.'},
- {t:'Gene Replacement',d:'Deliver a working copy of a missing gene.'},
+ {t:'RNA Replacement',d:'Replace missing or faulty RNA with a working copy.'},
+ {t:'RNA Translational Activation',d:'Increase how much protein is made from an existing RNA.'},
  {t:'Genome Editing',d:'Correct disease-causing DNA sequences.'},
- {t:'Gene Regulation',d:'Turn gene expression up or down without changing the sequence.'},
- {t:'Secreted Proteins',d:'Make brain cells produce therapeutic proteins.'},
- {t:'Intrabodies',d:'Make brain cells produce antibodies that act inside the cell.'},
+ {t:'Gene Replacement',d:'Deliver a working copy of a missing gene.'},
+ {t:'Gene & Epigenome Regulation',d:'Turn gene expression up or down without changing the sequence.'},
+ {t:'Targeted Protein Degradation',d:'Clear a harmful protein from the cell.'},
+ {t:'Encoded Biologics',d:'Make brain cells produce therapeutic proteins and antibodies.'},
+ {t:'Cellular Reprogramming',d:'Convert one cell type into another.'},
  {t:'Neuromodulation',d:'Control the activity of chosen neurons with a drug or light.'}];
 let rmode=-1, rstart=performance.now(), rtimer=null;
 const LOOP=9000;
@@ -1824,7 +1837,7 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
   };
   // typed code: the cell stays the same, the modality changes
   const el=$('#rcode'); if(!el) return;
-  const MODS=[['gene replacement','gene_replacement','functional_gene','restore'],['RNA editing','rna_editing','guide_RNA + ADAR2','repair'],['RNA silencing','rna_silencing','miRNA + RISC','silence'],['RNA splicing modulation','rna_splicing','antisense_oligo','skip_exon'],['genome editing','genome_editing','editor + guide','correct'],['gene regulation','gene_regulation','regulator','tune'],['secreted proteins','secreted_protein','therapeutic_protein','secrete'],['intrabodies','intrabody','nanobody','bind'],['neuromodulation','neuromodulation','engineered_receptor','modulate']];
+  const MODS=[['RNA editing', 'rna_editing', 'guide_RNA + ADAR2', 'repair'], ['RNA silencing', 'rna_silencing', 'miRNA + RISC', 'silence'], ['RNA splicing modulation', 'rna_splicing', 'antisense_oligo', 'skip_exon'], ['RNA replacement', 'rna_replacement', 'replacement_RNA', 'replace'], ['RNA translational activation', 'translational_activation', 'activator_RNA', 'boost'], ['genome editing', 'genome_editing', 'editor + guide', 'correct'], ['gene replacement', 'gene_replacement', 'functional_gene', 'restore'], ['gene & epigenome regulation', 'gene_regulation', 'regulator', 'tune'], ['targeted protein degradation', 'protein_degradation', 'degrader', 'clear'], ['encoded biologics', 'encoded_biologic', 'antibody_or_enzyme', 'express'], ['cellular reprogramming', 'reprogramming', 'factor_set', 'convert'], ['neuromodulation', 'neuromodulation', 'engineered_receptor', 'modulate']];
   const build=m=>[[['c','// program a therapeutic function']],[['','medicine = '],['k','design'],['','(']],[['','  target: '],['s','"cell_type_X"'],['','"'.slice(1)+',']],[['','  modality: '],['s','"'+m[1]+'"'],['',',']],[['','  payload: '],['s','"'+m[2]+'"'],['',',']],[['','  function: '],['s','"'+m[3]+'"']],[['',');']],[['k','deliver'],['','(medicine);']]];
   const lenOf=ls=>ls.reduce((a,l)=>a+l.reduce((b,sg)=>b+sg[1].length,0)+1,0)-1;
   let lines=build(MODS[0]), total=lenOf(lines), started=false, mi=0;
