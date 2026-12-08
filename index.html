@@ -42,11 +42,11 @@ em{font:inherit;font-style:normal;letter-spacing:inherit;color:var(--botanical)}
 .light em{color:inherit}
 
 /* ---------- Nav ---------- */
-header.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:#fff;background:rgba(11,33,27,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid rgba(255,255,255,.16);transition:color .5s,background .5s,border-color .5s}
-.nav .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--botanical);transform:scaleX(0);transform-origin:left;pointer-events:none}
+header.nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);color:#fff;background:rgba(11,33,27,.9);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:0;transition:color .5s,background .5s}
+.nav .prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--botanical);transform:scaleX(0);transform-origin:left;pointer-events:none}
 header.nav.on-light .prog{background:#102622;height:1px}
 header.nav.hide{transform:translateY(-110%)}
-header.nav.on-light{color:var(--ink);background:rgba(255,255,255,.92);border-bottom-color:rgba(16,38,34,.14)}
+header.nav.on-light{color:var(--ink);background:rgba(255,255,255,.92)}
 .brand{display:flex;align-items:baseline;gap:.6rem}
 .brand b{font-family:var(--accent);font-weight:500;font-size:1.7rem;letter-spacing:-.05em;line-height:1}
 .brand span{font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.9}
