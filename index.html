@@ -2183,7 +2183,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   p.classList.add('hidebox'); p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
   const chars=[]; label.replace('de novo','de\u00A0novo').split(' ').forEach((w,wi,arr)=>{ const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap';
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
-    box.appendChild(wd); if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
+    box.appendChild(wd); if(w==='families.'&&arr[wi+1]==='We') box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
   const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120) } },16) },200) } },100);
 })();
