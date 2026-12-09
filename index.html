@@ -701,7 +701,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 
 /* hero: centre of gravity in the middle of the screen, with two calm calls to action */
 @media(min-width:861px){
-  #hero{justify-content:center;padding-top:calc(68px + 3vh);padding-bottom:clamp(40px,8vh,90px)}
+  #hero{justify-content:flex-end;padding-top:calc(68px + 4vh);padding-bottom:clamp(56px,11.5vh,110px)}
   #hero::after{background:radial-gradient(ellipse 60% 66% at 22% 52%,rgba(16,38,34,.94) 0%,rgba(16,38,34,.84) 45%,rgba(16,38,34,0) 100%)}
 }
 .hctas{display:flex;align-items:center;gap:clamp(1.4rem,2.4vw,2.4rem);margin-top:clamp(1.6rem,4vh,2.6rem);opacity:0;transform:translateY(8px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
@@ -713,6 +713,8 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 @media(max-width:860px){.hctas{margin-top:1.4rem}}
 
 @media(min-width:861px){#hero .lede{max-width:min(42.5em,92vw)!important;text-shadow:0 0 12px rgba(16,38,34,1),0 0 26px rgba(16,38,34,.95)}}
+
+#science .dvh .dvg{color:#C7E89F}
 </style>
 </head>
 <body>
@@ -817,7 +819,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 <section id="science" class="light">
   <div class="pin">
     <div>
-      <h2 class="t-headline dvh">Efficient and safe access <em>to the brain and the cells that matter</em></h2>
+      <h2 class="t-headline dvh"><span class="dvg">Efficient and safe access</span> <em>to the brain and the cells that matter</em></h2>
       <p class="t-body dc dvlede"><span class="ln">We have developed a proprietary brain delivery platform engineered for precise, efficient, and durable targeting of specific brain cells through a single intravenous administration.</span></p>
       <ol class="steps" id="steps">
         <li class="on"><span class="t-cap">01</span><b>Intravenous Administration</b></li>
