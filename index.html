@@ -2196,9 +2196,9 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   function draw(now){
     if(!vis||!mask)return;
     const t=(window.__seqT!=null?window.__seqT:(now-t0)/1000*2.4); ctx.clearRect(0,0,w,h);
-    if(window.__litT0&&mask){ const el0=(performance.now()-window.__litT0)/1000, bl=el0<.12?0:el0<.26?.85:el0<.34?.15:1, gx=(mask.cx+.5)*cw, gy=(mask.cy+.5)*ch, gr=Math.max(mask.rx*cw,mask.ry*ch)*1.05; const gg=ctx.createRadialGradient(gx,gy,0,gx,gy,gr); gg.addColorStop(0,'rgba(240,252,215,'+(.72*bl)+')'); gg.addColorStop(.6,'rgba(205,235,165,'+(.32*bl)+')'); gg.addColorStop(1,'rgba(205,235,165,0)'); ctx.fillStyle=gg; ctx.fillRect(gx-gr,gy-gr,gr*2,gr*2) }
 
-    const p=ease(clamp((t-.3)/4.2)); const shift=reduce?0:Math.floor(t*5);
+
+    const tf=Math.min(t,4.7); const p=ease(clamp((t-.3)/4.2)); const shift=reduce?0:Math.floor(tf*5);
     const fade=1-clamp(scrollY()/(innerHeight*.9)); cv.style.opacity=fade;
     if(fade<=0)return;
     { // sync headline strike + annotation with the edit state
@@ -2212,22 +2212,24 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
         const i=r*cols+c; const m=mask[i];
         const dx=(c-mask.cx)/mask.rx, dy=(r-mask.cy)/mask.ry, dd=Math.hypot(dx,dy);
         const hs=Math.abs(Math.sin(i*12.9898)*43758.5453)%1; const edge=m<.85?0:1; const delay=edge*.28+hs*.3+dd*.12; const rv=sm(delay,delay+.42,p); const inside=m*rv; const front=0;
-        const fast=reduce?0:(inside>.3?Math.floor(t*16):shift); let L=MECP2[((i+fast*((r&1)?1:-1))%N+N)%N];
-        const sweepX=((t*.18)%1.25)*(mask.cx*2)-mask.cx*.25, sw=Math.exp(-((c-sweepX-r*.25)*(c-sweepX-r*.25))/(2*7*7));
-        const wave=Math.min(1,(.5+.5*Math.sin(c*.2+r*.12-t*2.6))*.7+.4*(.5+.5*Math.sin(c*.07-r*.19+t*1.7))+sw*.9);
-        const flick=.5+.5*Math.sin(i*12.9898+t*(.6+(i%7)*.15));
+        const fast=reduce?0:(inside>.3?Math.floor(tf*16):shift); let L=MECP2[((i+fast*((r&1)?1:-1))%N+N)%N];
+        const sweepX=((tf*.18)%1.25)*(mask.cx*2)-mask.cx*.25, sw=Math.exp(-((c-sweepX-r*.25)*(c-sweepX-r*.25))/(2*7*7));
+        const wave=Math.min(1,(.5+.5*Math.sin(c*.2+r*.12-tf*2.6))*.7+.4*(.5+.5*Math.sin(c*.07-r*.19+tf*1.7))+sw*.9);
+        const flick=.5+.5*Math.sin(i*12.9898+tf*(.6+(i%7)*.15));
         let a=.045+.05*flick; let col='w';
         if(front>.02){a=Math.min(1,a+front*.7); if(front>.25)col='g'}
         if(inside>0){a=lerp(a,.42+.58*(.3+.7*wave)*(.75+.25*flick),inside); if(m>.15&&m<.85)a=Math.min(1,a+.3); if(L==='G'||L==='C')col='g'; else if(inside>.6&&wave>.8)col='g'}
         let frz=0;
         if(window.__litT0){ const el=(performance.now()-window.__litT0)/1000;
-          const bulb=el<.12?0:el<.26?.85:el<.34?.15:el<.46?1:1; // short flick, then steady
-          if(inside>0.05){ const ig=el-(dd*.28+hs*.25-.0), k=(ig>0?1:0)*inside*(bulb>0?1:0);
-            if(k>0){ frz=1; if(window.__litTf==null) window.__litTf=t; const ff=Math.floor(window.__litTf*16); L=MECP2[((i+ff*((r&1)?1:-1))%N+N)%N]; a=bulb; col='w'; if(hs<.2) col='g'; if(ig<.3){a=1;col='w'} } }
-          else { a*=1-.7*Math.min(1,el/.6) } }
+          if(inside>0.05){
+            const cxs=Math.round(mask.cx-1)+1, d2=Math.hypot(c-cxs,(r-Math.round(mask.cy))*(ch/cw)), ig=el-(.7+d2*.105+hs*1.1);
+            if(ig>0){ // a window switches on: a short blink, then it stays lit
+              a=ig<.07?.25:(ig<.15?1:(ig<.21?.45:1)); col=(hs<.18)?'g':'w'; if(ig>.21) a=1 }
+            else { a*=1-.62*Math.min(1,el/.7) } }
+          else { a*=1-.7*Math.min(1,el/.7) } }
         let px=c*cw+cw/2, py=r*ch+ch/2; const md=Math.hypot(px-mx,py-my); if(md<130){a=Math.min(1,a+(1-md/130)*.7)}
         let ox=0,oy=0,rw=0;
-        if(!reduce&&inside>.2&&!frz){oy+=Math.sin(c*.28+t*2.2)*2.4*inside;ox+=Math.cos(r*.3+t*1.8)*1.6*inside}
+        if(!reduce&&inside>.2){oy+=Math.sin(c*.28+tf*2.2)*2.4*inside;ox+=Math.cos(r*.3+tf*1.8)*1.6*inside}
         for(let k=0;k<rip.length;k++){const q=rip[k],age=t-q.t0,ddx=px-q.x,ddy=py-q.y,d=Math.hypot(ddx,ddy)+.001,diff=d-age*210;
           const env=Math.exp(-(diff*diff)/(2*85*85))*Math.exp(-age*.38)*q.a, wv=Math.sin(diff*.11)*env;
           rw+=wv; ox+=ddx/d*wv*6; oy+=ddy/d*wv*6}
@@ -2283,7 +2285,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
     box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that'&&!MOBILE)||false) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){ sb.style.transition='filter .35s ease-out'; sb.style.filter='brightness(1.75) contrast(1.1)' } },260+emp.children.length*70+150) } } },16) },200) } },100);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){ sb.style.transition='filter 5s ease'; sb.style.filter='brightness(1.35)' } },260+emp.children.length*70+150) } } },16) },200) } },100);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
