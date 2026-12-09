@@ -1770,20 +1770,17 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   new ResizeObserver(()=>build()).observe(cv);
   new IntersectionObserver(e=>{const v=e[0].isIntersecting; if(v&&!vis) t0=performance.now(); vis=v},{threshold:.3}).observe(cv);
   function draw(now){
-    if(!vis||!mask) return; if(now-lastD<45) return; lastD=now; const t=(now-t0)/1000, scan=reduce?2:clamp((t-.4)/4.6)*1.1;
+    if(!vis||!mask) return; if(now-lastD<45) return; lastD=now; const t=(now-t0)/1000, fade=reduce?1:clamp((t-.3)/2.6);
     ctx.clearRect(0,0,w,h); ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.font='600 '+(ch*.85)+'px Geist,Helvetica,Arial,sans-serif';
-    const ox=(w-cols*cw)/2, sx=scan*w;
+    const ox=(w-cols*cw)/2;
     for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
       const i=r*cols+c, px=ox+c*cw+cw/2, py=r*ch+ch/2, m=mask[i]>.5;
-      const found=m&&px<sx;
+      const found=m&&fade>0;
       let L, a;
-      if(found){ L=SEQ[(i*7)%N]; const age=clamp((sx-px)/(w*.1)); a=.4+.6*age }
+      if(found){ L=SEQ[(i*7)%N]; const dl=((i*2654435761)>>>0)%1000/1000*.35, f=clamp((fade-dl)/.65); a=.1+(.9-.1)*f*f*(3-2*f); if(f<=0) a=.1+.1*(.5+.5*Math.sin(i*12.9898+t*2)) }
       else { const tick=Math.floor(t*(2.2+(i%5)*.5)+i*.37); L=SEQ[(i*13+tick*29)%N]; a=.05+.1*(.5+.5*Math.sin(i*12.9898+t*(1.2+(i%7)*.2))) }
-      // noise gets suppressed behind the scan line, leaving the pattern to stand out
-      if(!found&&px<sx) a*=.45;
       ctx.fillStyle='rgba(16,38,34,'+a.toFixed(3)+')'; ctx.fillText(L,px,py);
     }
-    if(scan<1.1){ctx.fillStyle='rgba(16,38,34,.55)'; ctx.fillRect(sx-.5,0,1,h)}
   }
   window.__aiDraw=draw;
 })();
