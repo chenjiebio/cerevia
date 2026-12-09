@@ -625,6 +625,21 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 .cnote{opacity:1}
 
 @media(min-width:1100px){#about .vtop h2{margin-left:calc(min(20vw,340px) + 2.6rem)}}
+
+/* hero lede: two columns under a rule, key phrases light up once the text has decoded */
+@media(min-width:1100px){
+  #hero .copy{max-width:min(1240px,92vw)}
+  #hero .lede{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2.5rem,5vw,5rem);max-width:none;font-size:clamp(1.12rem,1.4vw,1.45rem);line-height:1.5;font-weight:300;margin-top:clamp(1.8rem,4vh,3rem);text-wrap:pretty}
+  #hero .lede>span{display:block;position:relative;border-top:1px solid rgba(255,255,255,.3);padding-top:1.3rem}
+  #hero .lede>span::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--botanical);box-shadow:0 0 12px rgba(205,235,165,.9)}
+  #hero .lede>span::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--botanical);transition:width 2.2s var(--ease)}
+  #hero .lede.lit>span::after{width:100%}
+  #hero .lede>span:nth-child(2){margin-bottom:0}
+}
+#hero .lede .kw{color:var(--botanical);transition:color 1.2s}
+
+@media(min-width:1100px){#hero .lede{text-shadow:0 0 10px rgba(16,38,34,1),0 0 22px rgba(16,38,34,.95),0 0 40px rgba(16,38,34,.9)}}
+#hero::before{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(16,38,34,.88),rgba(16,38,34,.6) 55%,rgba(16,38,34,0))}
 </style>
 </head>
 <body>
@@ -1687,6 +1702,9 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     // lock each word's width to its final width so scrambling never reflows the text
     groups.forEach(g=>g.sp.querySelectorAll(':scope>span').forEach(w=>{w.style.width=w.getBoundingClientRect().width+'px'}));
     groups.forEach(g=>g.chars.forEach(c=>{c.style.opacity='0'}));
+    const KW=[['precise','delivery'],['programmable','medicines'],['empower','brain','cells.'],['proprietary','knowledge','base'],['de','novo'],['next-generation','precision','medicines.']];
+    groups.forEach(g=>{const ws=[...g.sp.querySelectorAll(':scope>span')]; const tx=ws.map(w=>w.dataset.w||[...w.children].map(c=>c.dataset.f).join(''));
+      KW.forEach(ph=>{for(let i=0;i+ph.length<=tx.length;i++){ if(ph.every((x,k)=>tx[i+k]===x)){ for(let k=0;k<ph.length;k++) ws[i+k].dataset.kw='1' } }})});
   }
   function run(){
     const t0=performance.now()+4300; const DUR=[1900,2300], DELAY=[0,2000], WIN=7;
@@ -1696,7 +1714,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
           if(k<i){ if(c.style.opacity!=='0')c.style.opacity='0'; all=false }
           else if(k<i+WIN && /[A-Za-z]/.test(f)){ c.textContent=rnd(); c.style.color='#CDEBA5'; c.style.opacity=String(.35+.65*Math.min(1,(k-i)/WIN*1.4)*(Math.random()<.85?1:.5)); all=false }
           else { if(c.textContent!==f)c.textContent=f; c.style.color=''; c.style.opacity='1' } })});
-      if(all) clearInterval(iv)},45);
+      if(all){ clearInterval(iv); p.classList.add('lit'); groups.forEach(g=>g.sp.querySelectorAll(':scope>span[data-kw]').forEach((w,i)=>setTimeout(()=>w.classList.add('kw'),i*90))) } },45);
   }
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{build();run()},60));
 })();
