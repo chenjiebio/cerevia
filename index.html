@@ -1080,6 +1080,18 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 #hero .lede span.fire{color:#fff;text-shadow:0 0 14px rgba(205,235,165,.85),0 0 30px rgba(205,235,165,.45);transition:color .35s,text-shadow .5s}
 #hero .lede .glow span.fire{animation:empglow 3.2s ease-in-out infinite}
 @keyframes empglow{0%,100%{text-shadow:0 0 10px rgba(205,235,165,.75),0 0 24px rgba(205,235,165,.4)}50%{text-shadow:0 0 18px rgba(205,235,165,1),0 0 42px rgba(205,235,165,.75),0 0 70px rgba(205,235,165,.35)}}
+
+/* ---- phones, round 11: borrowed structure from BridgeBio (stage scale per programme, colour-blocked sections) ---- */
+@media(max-width:860px){
+  #focus .pl-h{display:none!important}
+  #focus .pl-row:not(.pl-h) .stg{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);margin-top:calc(var(--u)*14)}
+  #focus .stg span{font-size:max(9.5px,calc(var(--u)*10.5));letter-spacing:.05em;text-transform:uppercase;line-height:1.2;color:rgba(16,38,34,.45);padding-right:2px}
+  #focus .stg span.cur{color:#102622;font-weight:600}
+  #focus .pl-row:not(.pl-h) .ph{margin-top:calc(var(--u)*6)!important}
+  /* pale green block behind the pipeline, fading to white, like their lavender block */
+  #focus{background:linear-gradient(180deg,#E3F2CF 0,#F1F8E8 22%,#fff 48%)!important}
+  #focus .pgA .head{margin-bottom:calc(var(--u)*12)!important}
+}
 </style>
 </head>
 <body>
@@ -1352,7 +1364,9 @@ if(MOBILE){
     $$('#focus .pl-row .c1 br').forEach(br=>br.replaceWith(' '));
     { const ai=$('#aiv'), vt=$('#about .vtop'); if(ai&&vt) vt.prepend(ai) }
     /* pipeline: say which stage each programme is at, since the phase header is hidden on phones */
-    $$('#focus .pl-row:not(.pl-h) .ph').forEach(ph=>{ const bar=$('b',ph); const w=parseFloat((bar&&bar.getAttribute('style')||'').replace(/[^0-9.]/g,''))||0; const t=document.createElement('small'); t.className='pst'; t.textContent=w<=25?'Discovery':'Preclinical candidate'; ph.append(t) });
+    { const labs=$$('#focus .pl-h .phs i').map(i=>i.textContent);
+      $$('#focus .pl-row:not(.pl-h)').forEach(row=>{ const ph=$('.ph',row), bar=ph&&$('b',ph); const w=parseFloat((bar&&bar.getAttribute('style')||'').replace(/[^0-9.]/g,''))||0; const cur=Math.min(labs.length-1,Math.floor(w/25));
+        const g=document.createElement('div'); g.className='stg'; labs.forEach((l,i)=>{ const e=document.createElement('span'); e.textContent=l; if(i===cur) e.className='cur'; g.appendChild(e) }); row.insertBefore(g,ph) }) }
   })();
 }
 let lenis=null;
