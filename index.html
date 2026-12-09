@@ -1485,7 +1485,7 @@ function drawPlatform(t){
     }
     const ink=inkOf(k);
     if(ink){const sc=Math.min(box/ink.width,box/ink.height); const iw=ink.width*sc, ih=ink.height*sc; ctx.globalAlpha=(brain?1:.5)*orgA; ctx.drawImage(ink,x-iw/2,y-ih/2-4,iw,ih)}
-    ctx.globalAlpha=(brain?1:.5)*orgA; ctx.font='500 10px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
+    ctx.globalAlpha=(brain?1:.5)*orgA; ctx.font='500 13px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
     if(!brain&&w>=520) ctx.fillText(lab,x,y+box/2+8);
   });
   ctx.globalAlpha=1;
@@ -1505,20 +1505,20 @@ function drawPlatform(t){
     ctx.fillStyle=PBG; ctx.beginPath(); ctx.arc(x,y,12,0,6.2832); ctx.fill();
     ctx.strokeStyle=INK; ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(x,y,7+4*k,0,6.2832); ctx.stroke();
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(x,y,2.8,0,6.2832); ctx.fill();
-    ctx.font='500 10px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
+    ctx.font='500 14px Geist,Helvetica,Arial,sans-serif'; ctx.fillStyle=INK;
     ctx.textAlign=deg===0?'right':deg===180?'left':'center';
-    if(w>=760) ctx.fillText(lab,x+(deg===0?-18:deg===180?18:0),y+(deg===90?-20:deg===-90?20:0)); ctx.textAlign='center';
+    if(w>=760) ctx.fillText(lab,x+(deg===0?-20:deg===180?20:0),y+(deg===90?-22:deg===-90?24:0)); ctx.textAlign='center';
   });
   // inner ring: how biology is encoded (DNA > RNA > protein)
   const RI=R*.5; ctx.strokeStyle=INK; ctx.globalAlpha=.25; ctx.setLineDash([2,5]); ctx.lineWidth=1; ctx.beginPath(); ctx.arc(cx,cy,RI,0,6.2832); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha=1;
   [['DNA',-90],['RNA',30],['PROTEIN',150]].forEach(([lab,deg])=>{
     const a=rad(deg), x=cx+Math.cos(a)*RI, y=cy+Math.sin(a)*RI;
     ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(x,y,3.2,0,6.2832); ctx.fill();
-    ctx.font='500 10px Geist,Helvetica,Arial,sans-serif';
-    if(w>=760) ctx.fillText(lab,cx+Math.cos(a)*(RI+(deg===150?30:20)),cy+Math.sin(a)*(RI+(deg===150?30:20)));
+    ctx.font='500 14px Geist,Helvetica,Arial,sans-serif';
+    if(w>=760) ctx.fillText(lab,cx+Math.cos(a)*(RI+(deg===150?38:24)),cy+Math.sin(a)*(RI+(deg===150?38:24)));
   });
   const ia=-1.5708+tt*.6; ctx.fillStyle=INK; ctx.beginPath(); ctx.arc(cx+Math.cos(ia)*RI,cy+Math.sin(ia)*RI,2.2,0,6.2832); ctx.fill();
-  ctx.font='300 '+Math.round(Math.min(26,R*.15))+'px "Geist",sans-serif'; ctx.fillStyle=INK;
+  ctx.font='300 '+Math.round(Math.min(32,R*.17))+'px "Geist",sans-serif'; ctx.fillStyle=INK;
   ctx.fillText('Digital',cx,cy-R*.07); ctx.fillText('biology',cx,cy+R*.07);
 }
 
