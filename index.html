@@ -790,7 +790,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   /* ---- modalities ---- */
   #rna{overflow:hidden;justify-content:flex-start;padding-top:calc(62px + var(--u)*28)}
   #rna .head{display:block;margin:0 0 calc(var(--u)*22);min-height:0}
-  #rna .head .rcode,#rflow,.rna-stage{display:none!important}
+  #rflow,.rna-stage{display:none!important}
   #rna .head h2 .ln{display:inline!important}
   #rna .head h2 br{display:none}
   #rna .head h2 em.ln::before{content:"\00a0"}
@@ -1107,6 +1107,55 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #platform .pgB .flist li{display:grid!important;grid-template-columns:46% 1fr!important;gap:0!important;padding:0!important;border-bottom:1px solid rgba(255,255,255,.22)!important;align-items:stretch;min-height:calc(var(--u)*104)}
   #platform .pgB .flist .t-cap{display:flex;align-items:center;padding:0 calc(var(--u)*16) 0 var(--mx);margin:0!important;font-size:max(24px,calc(var(--u)*34))!important;letter-spacing:-.03em!important;text-transform:none!important;font-weight:300;color:#fff!important;opacity:1!important;border-right:1px solid rgba(255,255,255,.22);line-height:1.05}
   #platform .pgB .flist .t-body{display:flex;align-items:center;padding:calc(var(--u)*14) var(--mx) calc(var(--u)*14) calc(var(--u)*16);font-size:max(14px,calc(var(--u)*16))!important;line-height:1.35;color:rgba(255,255,255,.78)!important;font-weight:300}
+}
+
+/* ---- phones, round 13: same composition as the desktop: whole-phrase headlines, bigger brain, calmer type ---- */
+@media(max-width:860px){
+  :root{--tm:calc(var(--u)*30)}
+  /* hero: headline in three whole lines like the desktop, brain as the main picture */
+  #hero h1.t-display{font-size:min(calc(var(--u)*25),calc((100vw - var(--mx)*2)/14.2))!important;line-height:1.1!important;letter-spacing:-.045em}
+  #hero h1 .mask,#hero h1 .hl{white-space:nowrap}
+  #hero .lede{font-size:max(17px,calc(var(--u)*19))!important;line-height:1.34!important}
+  #seqbg{opacity:.9!important}
+  #hero::after{background:linear-gradient(to bottom,rgba(16,38,34,0) 0%,rgba(16,38,34,.15) 38%,rgba(16,38,34,.92) 62%,rgba(16,38,34,.97) 100%)!important}
+  /* section headlines: one notch smaller so phrases stay together */
+  .t-headline,.light .t-headline,#about h2,.fslogan{font-size:max(24px,calc(var(--u)*29))!important;line-height:1.1!important}
+  #rna .pgA .head h2,#science .pgA .dvh,#about .vtop h2{font-size:max(25px,calc(var(--u)*31))!important}
+  #rna .pgA .head h2 .ln,#science .pgA .dvh span,#about .vtop h2 .ln{display:inline}
+  .t-body,.dvlede,#about .t-body{font-size:max(14.5px,calc(var(--u)*16))!important}
+  /* modalities: bring back the code window from the desktop, smaller, above the heading */
+  #rna .pgA{position:relative}
+  #rna .pgA .head .rcode{display:block!important;position:relative!important;left:auto!important;top:auto!important;margin:0 0 calc(var(--u)*26)!important;min-width:0!important;width:100%;font-size:max(11.5px,calc(var(--u)*13))!important;padding:0 1.1em .9em!important;min-height:calc(var(--u)*118);white-space:pre-wrap}
+  #rna .pgA .head .rcode::before{margin:0 -1.1em .8em!important}
+  #rna .pgA .head h2{margin-top:0}
+}
+
+@media(max-width:860px){
+  #hero h1.t-display{font-size:min(calc(var(--u)*27),calc((100vw - var(--mx)*2)/13.4))!important}
+  #hero .lede{font-size:max(16.5px,calc(var(--u)*18))!important;text-wrap:pretty}
+  #rna .pgA .head .rcode{min-height:calc(var(--u)*92)!important;white-space:pre}
+  #rna .pgA .head .rcode::before{display:block}
+  #rna .pgA .head h2 .ln{display:inline}
+}
+
+@media(max-width:860px){
+  /* hero paragraph: shorter measure so it breaks into even lines */
+  #hero .lede{font-size:max(16px,calc(var(--u)*17.5))!important;max-width:none!important}
+  /* about: the AI mark spans the width so it reads as the picture of this block */
+  #about .vtop #aiv{height:calc(var(--u)*190)!important;margin-bottom:calc(var(--u)*10)!important}
+  /* delivery: tighten heading to animation */
+  #science .pgA{padding-bottom:calc(var(--u)*10)!important}
+  #science .pgB{padding-top:0!important}
+  #science{padding-bottom:calc(var(--u)*44)!important}
+}
+
+@media(max-width:860px){#hero .lede{text-wrap:wrap!important;max-width:calc(var(--u)*275)!important}}
+@media(max-width:380px){#hero .lede{max-width:calc(var(--u)*305)!important}}
+
+@media(max-width:860px){
+  #platform .pgA #pf{height:min(calc(100vw - var(--mx)*2),calc(var(--u)*340))!important;margin-bottom:calc(var(--u)*-30)!important}
+  #platform .pgA{padding-bottom:calc(var(--u)*26)!important}
+  #about .vtop #aiv{height:calc(var(--u)*230)!important}
 }
 </style>
 </head>
@@ -2224,7 +2273,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   p.classList.add('hidebox'); p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
   const chars=[]; label.replace('de novo','de\u00A0novo').split(' ').forEach((w,wi,arr)=>{ const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap';
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
-    box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that')) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
+    box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that'&&!MOBILE)||false) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
   const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>emp.classList.add('glow'),260+emp.children.length*70+150) } } },16) },200) } },100);
 })();
@@ -2301,11 +2350,11 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const r=cv.getBoundingClientRect(); w=r.width; h=r.height; if(!w||!h) return; dpr=Math.min(devicePixelRatio||1,2); cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     cols=Math.floor(w/cw); rows=Math.floor(h/ch);
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
-    const onPhone=cv.parentElement.classList.contains('vtop'), padL=onPhone?0:(parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60), boxW=onPhone?Math.min(w*.62,240):Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=onPhone?h*.9:Math.min(h*.28,220);
+    const onPhone=cv.parentElement.classList.contains('vtop'), padL=onPhone?0:(parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60), boxW=onPhone?w*.9:Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=onPhone?h*.9:Math.min(h*.28,220);
     let fs=boxH/.72; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; let tw=g.measureText('AI').width; if(tw>boxW){fs*=boxW/tw; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width}
     g.textAlign='left'; const hh=cv.parentElement.querySelector('h2'); let ay=onPhone?h-4:top+fs*.72; if(hh&&!onPhone){ const ll=hh.querySelectorAll('.ln'), L=ll[ll.length-1]||hh, vt=hh.offsetParent; ay=(vt?vt.offsetTop:0)+L.offsetTop+L.offsetHeight-L.offsetHeight*.16 }
     let asc=g.measureText('AI').actualBoundingBoxAscent||fs*.72; if(!onPhone&&ay-asc<92){ fs*=Math.max(.3,(ay-92)/asc); g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width }
-    const ax=padL; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
+    const ax=onPhone?(w-tw)/2:padL; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
     const d=g.getImageData(0,0,m.width,m.height).data; mask=new Float32Array(cols*rows);
     for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++){const px=Math.min(m.width-1,Math.floor((c+.5)*cw+(w-cols*cw)/2)), py=Math.min(m.height-1,Math.floor((r2+.5)*ch)); mask[r2*cols+c]=d[(py*m.width+px)*4+3]/255}
   }
