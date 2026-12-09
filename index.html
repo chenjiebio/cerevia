@@ -970,6 +970,74 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 @media(max-width:860px){#rbg{opacity:.5}}
 
 @media(max-width:860px){#platform .pgA{padding-top:calc(62px + calc(var(--u)*30))}#platform .pgA #pf{height:min(calc(var(--u)*412),calc(100svh - 62px - calc(var(--u)*330)))}}
+
+/* ===== phones, round 9: continuous scroll like the reference sites. Sections are as tall as their content. ===== */
+@media(max-width:860px){
+  html{scroll-snap-type:none!important}
+  .pdots{display:none!important}
+  :root{--sp:calc(var(--u)*64)}
+  #hero,#science .pgA,#science .pgB,#rna .pgA,#rna .pgB,#focus .pgA,#focus .pgB,#platform .pgA,#platform .pgB,#about .vtop,#about .loop,#contact .fa,#contact .fb{
+    scroll-snap-align:none!important;min-height:0!important;height:auto!important;justify-content:flex-start!important;padding:0 var(--mx)!important}
+  /* hero keeps one screen */
+  #hero{min-height:100svh!important;justify-content:flex-end!important;padding-bottom:calc(var(--u)*56)!important}
+  /* every other section: top and bottom breathing room only once, between sections */
+  #science{padding:calc(62px + var(--u)*40) 0 var(--sp)!important}
+  #rna{padding:var(--sp) 0!important}
+  #focus{padding:var(--sp) 0!important}
+  #platform{padding:var(--sp) 0!important}
+  #about{padding:var(--sp) 0!important}
+  #science .pgA{padding-bottom:calc(var(--u)*30)!important}
+  #rna .pgA{padding-bottom:calc(var(--u)*34)!important}
+  #focus .pgA .pl{flex:none!important}
+  #focus .pgB{padding-top:calc(var(--u)*30)!important}
+  #platform .pgA{padding-bottom:calc(var(--u)*34)!important;padding-top:0!important}
+  #platform .pgB{padding-top:0!important}
+  #about .vtop{padding-bottom:calc(var(--u)*40)!important}
+  #about .loop{padding-top:0!important}
+  #contact .fa{padding-top:calc(var(--u)*72)!important;padding-bottom:calc(var(--u)*40)!important;overflow:visible!important}
+  #contact .fb{padding-top:0!important;padding-bottom:calc(var(--u)*36)!important}
+  footer{padding:0!important}
+
+  /* delivery */
+  #science .pgB #dv{height:min(calc(var(--u)*380),52svh)!important}
+  /* modalities: two columns again, compact */
+  #rna .pgB .mods{display:grid!important;grid-template-columns:1fr 1fr!important;gap:calc(var(--u)*30) calc(var(--u)*16)!important;flex:none!important}
+  #rna .pgB .mods li{font-size:max(15px,calc(var(--u)*19))!important}
+  #rna .pgB .mods ul{gap:calc(var(--u)*9)!important}
+  /* pipeline */
+  #focus .pgA{padding-top:0!important}
+  #focus .pgA .pl{display:block!important}
+  #focus .pl-row:not(.pl-h){display:grid!important;margin-top:calc(var(--u)*34)!important}
+  #focus .pl-h{margin:calc(var(--u)*26) 0 0!important}
+  #focus .pgB .plx{font-size:max(19px,calc(var(--u)*26))!important}
+  /* platform */
+  #platform .pgA #pf{height:min(calc(100vw - var(--mx)*2),calc(var(--u)*380))!important}
+  #platform .pgB .flist{flex:none!important;display:block!important}
+  #platform .pgB .flist li{margin-top:calc(var(--u)*28)!important}
+  #platform .pgB .flist .t-body{font-size:max(18px,calc(var(--u)*24))!important}
+  /* about */
+  #about .vtop #aiv{height:calc(var(--u)*170)!important}
+  #about .loop li{margin-top:calc(var(--u)*30)!important;flex:none!important}
+  #about .loop li b{font-size:max(19px,calc(var(--u)*25))!important}
+  /* footer */
+  #contact .fa #fw{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;height:calc(var(--u)*210)!important;margin-top:calc(var(--u)*30);opacity:.85}
+  #contact .fa .fcols{margin-top:calc(var(--u)*10)}
+}
+@media(max-width:860px) and (orientation:landscape) and (max-height:540px){#hero{min-height:100vh!important}}
+
+@media(max-width:860px){
+  :root{--sp:calc(var(--u)*50)}
+  #science .pgB #dv{height:min(calc(var(--u)*330),46svh)!important}
+  #platform .pgA #pf{height:min(calc(100vw - var(--mx)*2),calc(var(--u)*340))!important}
+  #platform .pgA{gap:calc(var(--u)*6)!important}
+  #platform .pgB .flist li{margin-top:calc(var(--u)*22)!important}
+  #about .vtop #aiv{height:calc(var(--u)*150)!important}
+  #about .vtop{padding-bottom:calc(var(--u)*30)!important}
+  #about .loop li{margin-top:calc(var(--u)*24)!important}
+  #contact .fa{padding-top:calc(var(--u)*60)!important}
+  #contact .fa #fw{height:calc(var(--u)*170)!important}
+  #rna .pgB .mods{gap:calc(var(--u)*26) calc(var(--u)*16)!important}
+}
 </style>
 </head>
 <body>
