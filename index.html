@@ -232,7 +232,7 @@ section{position:relative}
 .loop li:not(:last-child) .t-cap::after{background:linear-gradient(90deg,rgba(16,38,34,.45),rgba(16,38,34,.45))}
 @media(max-width:860px){.loop .t-cap::after{display:none}}
 
-/* ---------- News / People pages (open from the nav, not part of the scroll) ---------- */
+/* ---------- News / Team pages (open from the nav, not part of the scroll) ---------- */
 .ov{position:fixed;inset:0;z-index:45;background:var(--emerald);color:#fff;overflow-y:auto;overscroll-behavior:contain;padding:clamp(96px,16vh,150px) var(--pad) 60px;opacity:0;transform:translateY(24px);transition:opacity .6s var(--ease),transform .8s var(--ease)}
 .ov[hidden]{display:none}
 .ov.show{opacity:1;transform:none}
@@ -653,11 +653,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 .flist .t-body,.loop p,.steps li p{font-size:var(--body)}
 .flist li{grid-template-columns:8.2rem minmax(0,1fr)}
 .steps li b,.mods li{font-size:var(--item)}
-.loop b,.pcard .t-title,.pcta,#ov-news .t-title,#ov-people .t-title{font-size:var(--sub)}
+.loop b,.pcard .t-title,.pcta,#ov-news .t-title,#ov-team .t-title{font-size:var(--sub)}
 .pcard .t-body,.pcard .ln2{font-size:clamp(1rem,1.15vw,1.12rem)}
 .ovlede,.t-body.ovlede{font-size:var(--body)}
 @media(min-width:861px){
-  #science h2.t-headline,#rna h2.t-headline,#focus h2.t-headline,#platform h2.t-headline,#about h2.t-headline,#ov-partnering .t-headline,#ov-news .t-headline,#ov-people .t-headline,#rna .t-headline .ln{font-size:var(--hd)!important}
+  #science h2.t-headline,#rna h2.t-headline,#focus h2.t-headline,#platform h2.t-headline,#about h2.t-headline,#ov-partnering .t-headline,#ov-news .t-headline,#ov-team .t-headline,#rna .t-headline .ln{font-size:var(--hd)!important}
   #about .vtop .t-body .ln{font-size:min(1.3rem,calc((100vw - 140px)/79))}
 }
 @media(max-width:860px){.t-cap,.pl-band,.mods h4{font-size:.8rem}.pl{font-size:.9rem}.pl-row .c2,.pl-row .c3{font-size:.95rem}.pl-row .c1{font-size:1.2rem}}
@@ -729,14 +729,14 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
     <li><a href="#about">About</a></li>
     <li><a href="#partnering" data-ov="partnering">Partnering</a></li>
     <li><a href="#news" data-ov="news">News</a></li>
-    <li><a href="#people" data-ov="people">People</a></li>
+    <li><a href="#team" data-ov="team">Team</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
   <button class="burger t-nav" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   <i class="prog" aria-hidden="true"></i>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="#science">Science</a><a href="#focus">Pipeline</a><a href="#platform">Platform</a><a href="#about">About</a><a href="#partnering" data-ov="partnering">Partnering</a><a href="#news" data-ov="news">News</a><a href="#people" data-ov="people">People</a><a href="#contact">Contact</a>
+  <a href="#science">Science</a><a href="#focus">Pipeline</a><a href="#platform">Platform</a><a href="#about">About</a><a href="#partnering" data-ov="partnering">Partnering</a><a href="#news" data-ov="news">News</a><a href="#team" data-ov="team">Team</a><a href="#contact">Contact</a>
 </div>
 
 <div class="ov" id="ov-partnering" role="dialog" aria-modal="true" aria-label="Partnering" hidden>
@@ -786,10 +786,10 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
     </form>
   </div>
 </div>
-<div class="ov" id="ov-people" role="dialog" aria-modal="true" aria-label="People" hidden>
-  <div class="ovin"><h2 class="t-headline">People</h2>
-    <p class="t-body ovlede">The team building Cerevia.</p>
-    <div class="empty"><span class="t-cap">Team</span><p class="t-title">We are building the team. To join us, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a>.</p></div>
+<div class="ov" id="ov-team" role="dialog" aria-modal="true" aria-label="Team" hidden>
+  <div class="ovin"><h2 class="t-headline">The Team</h2>
+    <p class="t-body ovlede">The people behind Cerevia.</p>
+    <div class="empty"><span class="t-cap">Join us</span><p class="t-title">We are building the team. To join us, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a>.</p></div>
   </div>
 </div>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -982,7 +982,7 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
 const menu=$('#menu'),burger=$('#burger'),nav=$('#nav');
 function closeMenu(){menu.classList.remove('open');burger.setAttribute('aria-expanded','false');burger.textContent='Menu';menu.setAttribute('aria-hidden','true')}
 
-/* ---------- News / People overlays ---------- */
+/* ---------- News / Team overlays ---------- */
 let openOv=null;
 function showOv(name){
   const el=$('#ov-'+name); if(!el) return; if(openOv&&openOv!==el) hideOv(true);
