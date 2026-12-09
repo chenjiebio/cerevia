@@ -630,12 +630,10 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 @media(min-width:1100px){
   #hero .copy{max-width:min(1240px,92vw)}
   #hero .lede{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(2.5rem,5vw,5rem);max-width:none;font-size:clamp(1.12rem,1.4vw,1.45rem);line-height:1.5;font-weight:300;margin-top:clamp(1.8rem,4vh,3rem);text-wrap:pretty}
-  #hero .lede>span{display:block;position:relative;border-top:1px solid rgba(255,255,255,.3);padding-top:1.3rem}
-  #hero .lede>span::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:var(--botanical);box-shadow:0 0 12px rgba(205,235,165,.9)}
-  #hero .lede>span::after{content:"";position:absolute;left:0;top:-1px;height:1px;width:0;background:var(--botanical);transition:width 2.2s var(--ease)}
-  #hero .lede.lit>span::after{width:100%}
+  #hero .lede>span{display:block;position:relative;z-index:1}
   #hero .lede>span:nth-child(2){margin-bottom:0}
 }
+#hero .lede{position:relative}
 #hero .lede .kw{color:var(--botanical);transition:color 1.2s}
 
 @media(min-width:1100px){#hero .lede{text-shadow:0 0 10px rgba(16,38,34,1),0 0 22px rgba(16,38,34,.95),0 0 40px rgba(16,38,34,.9)}}
@@ -1719,35 +1717,48 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   }
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(start,50));
 })();
-/* the two sentences decode out of the background nucleotides */
+/* the two sentences fall into place out of a matrix-style rain of nucleotides */
 (function(){
   const p=$('.lede'); if(!p) return; const sents=[...p.querySelectorAll(':scope>span')]; if(!sents.length) return;
   p.setAttribute('aria-label',p.textContent.replace(/\s+/g,' ').trim());
-  const NT='ATGC', rnd=()=>NT[Math.random()*4|0]; const groups=[];
+  const GL='ATGCATGCATGC01アイウエオカキクケコサシスセソタチツテトナニヌネノ'.split(''), rnd=()=>GL[Math.random()*GL.length|0], NT='ATGC'; const groups=[];
+  const cv=document.createElement('canvas'); cv.setAttribute('aria-hidden','true'); cv.className='lrain'; p.appendChild(cv); const ctx=cv.getContext('2d');
+  const KW=[['precise','delivery'],['programmable','medicines'],['empower','brain','cells.'],['proprietary','knowledge','base'],['de','novo'],['next-generation','precision','medicines.']];
+  const CW=13, RISE=200; let W=0,H=0,dpr=1,cols=[];
   function build(){
     sents.forEach(sp=>{const txt=sp.textContent.trim(); sp.textContent=''; sp.setAttribute('aria-hidden','true'); const chars=[];
       txt.split(' ').forEach((w,wi,arr)=>{const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap;text-align:left';
         [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.dataset.f=ch; wd.appendChild(c); chars.push(c)});
         sp.appendChild(wd); if(wi<arr.length-1) sp.appendChild(document.createTextNode(' '))});
       groups.push({sp,chars})});
-    // lock each word's width to its final width so scrambling never reflows the text
     groups.forEach(g=>g.sp.querySelectorAll(':scope>span').forEach(w=>{w.style.width=w.getBoundingClientRect().width+'px'}));
     groups.forEach(g=>g.chars.forEach(c=>{c.style.opacity='0'}));
-    const KW=[['precise','delivery'],['programmable','medicines'],['empower','brain','cells.'],['proprietary','knowledge','base'],['de','novo'],['next-generation','precision','medicines.']];
-    groups.forEach(g=>{const ws=[...g.sp.querySelectorAll(':scope>span')]; const tx=ws.map(w=>w.dataset.w||[...w.children].map(c=>c.dataset.f).join(''));
+    groups.forEach(g=>{const ws=[...g.sp.querySelectorAll(':scope>span')]; const tx=ws.map(w=>[...w.children].map(c=>c.dataset.f).join(''));
       KW.forEach(ph=>{for(let i=0;i+ph.length<=tx.length;i++){ if(ph.every((x,k)=>tx[i+k]===x)){ for(let k=0;k<ph.length;k++) ws[i+k].dataset.kw='1' } }})});
   }
-  function run(){
-    const t0=performance.now()+4300; const DUR=[1900,2300], DELAY=[0,2000], WIN=7;
-    const iv=setInterval(()=>{const now=performance.now(); let all=true;
-      groups.forEach((g,gi)=>{const n=g.chars.length, k=(now-t0-DELAY[gi])/DUR[gi]*(n+WIN);
-        g.chars.forEach((c,i)=>{const f=c.dataset.f;
-          if(k<i){ if(c.style.opacity!=='0')c.style.opacity='0'; all=false }
-          else if(k<i+WIN && /[A-Za-z]/.test(f)){ c.textContent=rnd(); c.style.color='#CDEBA5'; c.style.opacity=String(.35+.65*Math.min(1,(k-i)/WIN*1.4)*(Math.random()<.85?1:.5)); all=false }
-          else { if(c.textContent!==f)c.textContent=f; c.style.color=''; c.style.opacity='1' } })});
-      if(all){ clearInterval(iv); p.classList.add('lit'); groups.forEach(g=>g.sp.querySelectorAll(':scope>span[data-kw]').forEach((w,i)=>setTimeout(()=>w.classList.add('kw'),i*90))) } },45);
+  function layout(){
+    const r=p.getBoundingClientRect(); W=Math.ceil(r.width); H=Math.ceil(r.height+RISE+16); dpr=Math.min(devicePixelRatio||1,2);
+    cv.style.cssText='position:absolute;left:0;top:'+(-RISE)+'px;width:'+W+'px;height:'+H+'px;pointer-events:none;z-index:-1'; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+    const n=Math.floor(W/CW); cols=Array.from({length:n},(_,j)=>({x:j*CW+CW/2,d:Math.random()*1700,v:210+Math.random()*170}));
+    groups.forEach(g=>g.chars.forEach(c=>{const q=c.getBoundingClientRect(); c._x=q.left-r.left+q.width/2; c._y=q.top-r.top+q.height/2+RISE; c._col=Math.min(n-1,Math.max(0,Math.floor(c._x/CW)))}));
   }
-  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{build();run()},60));
+  function run(){
+    layout(); const t0=performance.now()+200; let done=false;
+    function frame(now){
+      const el=now-t0; ctx.clearRect(0,0,W,H); ctx.font='600 13px "Geist Mono",ui-monospace,Menlo,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+      let all=true;
+      cols.forEach(cl=>{ const head=(el-cl.d)/1000*cl.v; if(head<-20) {all=false;return} if(head>H+140) return; all=false;
+        const step=14, n=9; for(let k=0;k<n;k++){ const y=head-k*step; if(y<0||y>H) continue; const a=(1-k/n); ctx.globalAlpha=k===0?1:a*.7; ctx.fillStyle=k===0?'#ffffff':(k<3?'#CDEBA5':'#7fbf6a'); ctx.fillText(NT[(Math.floor(el/90)+k*7+((cl.x*3)|0))%4],cl.x,y) } });
+      ctx.globalAlpha=1;
+      groups.forEach(g=>g.chars.forEach(c=>{ const cl=cols[c._col]; const tr=cl.d+c._y/cl.v*1000; const f=c.dataset.f;
+        if(el<tr){ if(c.style.opacity!=='0') c.style.opacity='0'; all=false }
+        else if(el<tr+420 && /[A-Za-z]/.test(f)){ c.textContent=Math.random()<.6?rnd():f; c.style.color='#CDEBA5'; c.style.opacity='.95'; all=false }
+        else { if(c.textContent!==f) c.textContent=f; c.style.color=''; c.style.opacity='1' } }));
+      if(all){ cv.remove(); p.classList.add('lit'); groups.forEach(g=>g.sp.querySelectorAll(':scope>span[data-kw]').forEach((w,i)=>setTimeout(()=>w.classList.add('kw'),i*90))); return }
+      requestAnimationFrame(frame) }
+    requestAnimationFrame(frame);
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(()=>{build(); setTimeout(run,4000)},60));
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
