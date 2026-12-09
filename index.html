@@ -2204,7 +2204,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     if(fade<=0)return;
     { // sync headline strike + annotation with the edit state
       const eG=reduce?99:(t<4.2?-1:(t-4.2)); const red=false; const dz=document.querySelector('.dz'), an=document.getElementById('anno');
-      if(dz){const on=reduce||eG>=7.9; if(on!==dz.classList.contains('on')){dz.classList.toggle('on',on);dz.classList.toggle('off',!on)}}
+      if(dz){const on=reduce||eG>=7.9; if(on!==dz.classList.contains('on')){dz.classList.toggle('on',on);dz.classList.toggle('off',!on)}} if(!window.__litT0&&!reduce&&eG>=7.5){window.__litT0=performance.now(); const sb0=document.getElementById('seqbg'); if(sb0){sb0.style.transition='filter 10s ease'; sb0.style.filter='brightness(1.15)'}}
       if(an){const sc=Math.round(mask.cx-1); an.style.left=((sc+1.5)*cw)+'px'; an.style.top=((Math.round(mask.cy)+.5)*ch+10)+'px'; an.style.opacity=(t>5.2?fade:0);
         const L2=document.getElementById('annoL'); const key=red?'r':'g'; if(L2.dataset.k!==key){L2.dataset.k=key;L2.innerHTML=red?'<em class="r">TGA</em> premature stop':'<em class="g">CGA</em> arginine restored'}}
     }
@@ -2293,7 +2293,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
     box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that'&&!MOBILE)||false) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){ sb.style.transition='filter 10s ease'; sb.style.filter='brightness(1.15)' } },260+emp.children.length*70+150) } } },16) },200) } },100);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');if(!window.__litT0)window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){ sb.style.transition='filter 10s ease'; sb.style.filter='brightness(1.15)' } },260+emp.children.length*70+150) } } },16) },200) } },100);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
