@@ -689,6 +689,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 #hero .lede{text-align:justify;text-align-last:left;text-wrap:wrap}
 
 #hero .lede,#hero .lede *{font-style:italic}
+
+/* hero lede: a solid green block, dark text */
+#hero .lede{background:#CDEBA5;color:#102622!important;width:fit-content;max-width:min(62rem,92vw)!important;padding:clamp(1.1rem,2.2vh,1.7rem) clamp(1.3rem,2vw,2rem);text-shadow:none!important;transition:opacity .9s var(--ease)}
+#hero .lede.hidebox{opacity:0}
+#hero .lede *{color:inherit}
 </style>
 </head>
 <body>
@@ -1770,12 +1775,12 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   const p=$('.lede'); if(!p) return; const sents=[...p.querySelectorAll(':scope>span')]; if(!sents.length) return;
   const label=p.textContent.replace(/\s+/g,' ').trim(); p.setAttribute('aria-label',label);
   if(reduce) return;
-  p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
+  p.classList.add('hidebox'); p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
   const chars=[]; label.replace('de novo','de\u00A0novo').split(' ').forEach((w,wi,arr)=>{ const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap';
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
     box.appendChild(wd); if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ let i=0; const t=setInterval(()=>{ for(let k=0;k<2&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length) clearInterval(t) },16) },900) } },200);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<2&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length) clearInterval(t) },16) },900) } },200);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
