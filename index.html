@@ -773,11 +773,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #science .dvh{order:1;margin:0!important}
   #science .dvlede{order:2;margin:0!important;max-width:none!important;opacity:.9}
   #science .dvlede .ln{display:inline!important;white-space:normal!important}
-  #science #dv{order:3;width:100%;height:clamp(200px,calc(100svh - 470px),350px);margin:2px 0}
+  #science #dv{order:3;width:100%;height:clamp(190px,calc(100svh - 580px),300px);margin:2px 0}
   #science .steps{order:4;border:0;margin:0}
-  #science .steps li{display:none;padding:0;grid-template-columns:2.6rem 1fr;opacity:1}
-  #science .steps li.on{display:grid}
-  #science .steps li b{font-size:1.25rem}
+  #science .steps li{display:grid;padding:.12rem 0;grid-template-columns:2.4rem 1fr;opacity:.42;transition:opacity .5s}
+  #science .steps li.on{opacity:1}
+  #science .steps li b{font-size:1.1rem;line-height:1.25}
   #science .steps li p{display:none}
 
   /* ---- page 3: modalities ---- */
@@ -797,7 +797,12 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #focus .head{margin:0 0 1rem}
   #focus h2{white-space:normal!important}
   #focus .pl{font-size:1rem!important}
-  #focus .pl-h{display:none!important}
+  #focus .pl-h{display:block!important;border:0;background:none;padding:0;margin:0 0 .1rem}
+  #focus .pl-h>div:not(.ph){display:none}
+  #focus .pl-h .ph{display:block;padding:0}
+  #focus .pl-h .ph>span{display:none}
+  #focus .pl-h .phs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:0;opacity:1}
+  #focus .pl-h .phs i{font-style:normal;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;line-height:1.2;color:rgba(16,38,34,.62);padding:0 2px 0 0;border:0;text-align:left}
   #focus .pl-band{padding:.7rem 0 .15rem!important;color:#2f7a3d;letter-spacing:.14em;border:0;background:none}
   #focus .pl-row:not(.pl-h){display:grid!important;grid-template-columns:1fr 1fr;gap:2px 14px;padding:.55rem 0 .95rem!important;border-top:1px solid rgba(16,38,34,.18)}
   #focus .pl-row .c1{grid-column:1/-1;font-size:1.3rem!important;margin:0 0 .15rem}
@@ -867,6 +872,10 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #focus .plx{font-size:.92rem!important;margin-top:.7rem}
   #contact .fa #fw{display:none}
   #hero{padding-bottom:50px}
+  #science .steps{display:grid;grid-template-columns:1fr 1fr;gap:.1rem .6rem}
+  #science .steps li{grid-template-columns:1.8rem 1fr}
+  #science .steps li b{font-size:.98rem}
+  #science #dv{height:clamp(170px,calc(100svh - 520px),260px)}
 }
 
 /* phones: Partnering turns one card at a time */
@@ -880,6 +889,35 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #ov-partnering .pcard .t-title{font-size:1.7rem}
   #ov-partnering .pcard .t-body,#ov-partnering .pcard .ln2{font-size:1.06rem}
   #ov-partnering .pcta{min-height:calc(100svh - 186px);display:grid;align-content:center;margin:0;scroll-snap-align:start;font-size:1.5rem;line-height:1.3}
+}
+
+@media(max-width:860px){
+  #about .vtop #aiv{display:block!important;position:relative;left:auto;top:auto;width:100%;height:clamp(120px,22svh,200px);order:-1;margin:0 0 .4rem;pointer-events:none;flex:none}
+}
+
+@media(max-width:860px){#focus .pl-row .ph .pst{display:none!important}#focus .pl-row .ph{margin-bottom:.5rem!important}}
+
+@media(max-width:860px){
+  #focus .pl-h .ph{height:auto!important;min-height:0!important;background:none!important;border-radius:0!important;margin:0 0 .5rem!important}
+  #focus .pl-h{margin:.5rem 0 .3rem!important}
+  #focus .pl-h .phs i{font-size:.72rem}
+}
+
+@media(max-width:860px){
+  #focus .head{margin:0 0 .5rem!important}
+  #focus .pl-band{padding:.45rem 0 .1rem!important}
+  #focus .pl-row:not(.pl-h){padding:.4rem 0 .35rem!important}
+  #focus .pl-row .ph{margin-top:.55rem!important;margin-bottom:.15rem!important}
+  #focus .plx{margin-top:.7rem!important}
+}
+@media(max-width:860px) and (max-height:740px){
+  #focus{padding-top:66px!important;padding-bottom:22px!important}
+  #focus .t-headline{font-size:1.6rem!important}
+  #focus .pl-h .phs i{font-size:.66rem}
+  #focus .pl-band{padding:.3rem 0 .05rem!important}
+  #focus .pl-row .c1{font-size:1.1rem!important}
+  #focus .pl-row .c2,#focus .pl-row .c3{font-size:.88rem!important;line-height:1.25}
+  #focus .plx{font-size:.88rem!important;margin-top:.5rem!important}
 }
 </style>
 </head>
@@ -1145,6 +1183,7 @@ if(MOBILE){
     const ft=$('#contact'), sl=$('.fslogan',ft), fc=$('.fcols',ft), form=$('#cform'), fb=$('.fbase',ft), fw=$('#fw');
     if(ft&&sl&&fc&&form&&fb){ const a=document.createElement('div'), b=document.createElement('div'); a.className='fa'; b.className='fb'; a.append(sl,fc); if(fw) a.append(fw); b.append(form,fb); ft.textContent=''; ft.append(a,b) }
     $$('#focus .pl-row .c1 br').forEach(br=>br.replaceWith(' '));
+    { const ai=$('#aiv'), vt=$('#about .vtop'); if(ai&&vt) vt.prepend(ai) }
     /* pipeline: say which stage each programme is at, since the phase header is hidden on phones */
     $$('#focus .pl-row:not(.pl-h) .ph').forEach(ph=>{ const bar=$('b',ph); const w=parseFloat((bar&&bar.getAttribute('style')||'').replace(/[^0-9.]/g,''))||0; const t=document.createElement('small'); t.className='pst'; t.textContent=w<=25?'Discovery':'Preclinical candidate'; ph.append(t) });
   })();
@@ -2061,10 +2100,10 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const r=cv.getBoundingClientRect(); w=r.width; h=r.height; if(!w||!h) return; dpr=Math.min(devicePixelRatio||1,2); cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     cols=Math.floor(w/cw); rows=Math.floor(h/ch);
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
-    const padL=parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60, boxW=Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=Math.min(h*.28,220);
+    const onPhone=cv.parentElement.classList.contains('vtop'), padL=onPhone?0:(parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60), boxW=onPhone?Math.min(w*.62,240):Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=onPhone?h*.9:Math.min(h*.28,220);
     let fs=boxH/.72; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; let tw=g.measureText('AI').width; if(tw>boxW){fs*=boxW/tw; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width}
-    g.textAlign='left'; const hh=cv.parentElement.querySelector('h2'); let ay=top+fs*.72; if(hh){ const ll=hh.querySelectorAll('.ln'), L=ll[ll.length-1]||hh, vt=hh.offsetParent; ay=(vt?vt.offsetTop:0)+L.offsetTop+L.offsetHeight-L.offsetHeight*.16 }
-    let asc=g.measureText('AI').actualBoundingBoxAscent||fs*.72; if(ay-asc<92){ fs*=Math.max(.3,(ay-92)/asc); g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width }
+    g.textAlign='left'; const hh=cv.parentElement.querySelector('h2'); let ay=onPhone?h-4:top+fs*.72; if(hh&&!onPhone){ const ll=hh.querySelectorAll('.ln'), L=ll[ll.length-1]||hh, vt=hh.offsetParent; ay=(vt?vt.offsetTop:0)+L.offsetTop+L.offsetHeight-L.offsetHeight*.16 }
+    let asc=g.measureText('AI').actualBoundingBoxAscent||fs*.72; if(!onPhone&&ay-asc<92){ fs*=Math.max(.3,(ay-92)/asc); g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width }
     const ax=padL; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
     const d=g.getImageData(0,0,m.width,m.height).data; mask=new Float32Array(cols*rows);
     for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++){const px=Math.min(m.width-1,Math.floor((c+.5)*cw+(w-cols*cw)/2)), py=Math.min(m.height-1,Math.floor((r2+.5)*ch)); mask[r2*cols+c]=d[(py*m.width+px)*4+3]/255}
