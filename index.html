@@ -2231,7 +2231,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
               const pr=Math.max(0,Math.min(1,(el-(.2+3.6*f))/2.2)), pe=pr*pr*(3-2*pr);
               const nd=1-Math.min(1,d2/Rm), tone=.55*nd+.3*m+.15*hs; let ca,ha;
               if(tone>.7){col='g';ca=.7;ha=.14} else if(tone>.5){col='g';ca=.58;ha=.09} else if(tone>.32){col='s';ca=.5;ha=.05} else {col='d';ca=.4;ha=.03}
-              a=lerp(.1,ca,pe); haloA=ha*pe }
+              if(hs>.6){col='w';ca=Math.min(.85,ca*1.2)} a=lerp(.1,ca,pe); haloA=ha*pe }
             else { a=.05+.04*flick } } }
         else if(window.__litT0){ const el=(performance.now()-window.__litT0)/1000, dk=Math.min(1,el/1.8); a*=1-.85*dk*dk*(3-2*dk) }
         let px=c*cw+cw/2, py=r*ch+ch/2; const md=Math.hypot(px-mx,py-my); if(md<130){a=Math.min(1,a+(1-md/130)*.7)}
