@@ -591,6 +591,23 @@ footer .cform{text-shadow:none}
   #rna .head h2,#rna .head p{max-width:46rem}
 }
 @media(max-width:1239px){#rna>canvas#rflow{display:none}}
+
+/* nav: larger, boxed cells, active one highlighted */
+@media(min-width:861px){
+  header.nav{padding-top:0;padding-bottom:0;min-height:68px}
+  .brand b{font-size:2rem}
+  header.nav>nav{align-self:stretch;display:flex}
+  .nav ul{gap:0;align-self:stretch;align-items:stretch;margin-right:calc(var(--pad)*-1)}
+  .nav ul li{display:flex;border-left:1px solid rgba(255,255,255,.18)}
+  header.nav.on-light ul li{border-left-color:rgba(16,38,34,.2)}
+  .nav ul li:last-child{border-right:1px solid rgba(255,255,255,.18)}
+  header.nav.on-light ul li:last-child{border-right-color:rgba(16,38,34,.2)}
+  .nav ul a{display:flex;align-items:center;padding:0 clamp(.9rem,1.5vw,1.5rem);font-size:clamp(.82rem,1vw,.98rem);letter-spacing:.14em;opacity:1!important;transition:background .3s,color .3s}
+  .nav ul a::after{display:none}
+  .nav ul a:hover,.nav ul a:focus-visible{background:rgba(205,235,165,.22)}
+  header.nav.on-light ul a:hover{background:rgba(205,235,165,.5)}
+  .nav ul a.act{background:var(--botanical);color:#102622}
+}
 </style>
 </head>
 <body>
