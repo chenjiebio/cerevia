@@ -732,6 +732,14 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 @keyframes chev{0%,100%{opacity:.35;transform:translateY(-3px) rotate(45deg)}50%{opacity:1;transform:translateY(4px) rotate(45deg)}}
 .hctas{gap:.8rem}
 @media(min-width:861px){#hero::after{background:radial-gradient(ellipse 66% 74% at 24% 66%,rgba(16,38,34,.96) 0%,rgba(16,38,34,.9) 48%,rgba(16,38,34,.45) 76%,rgba(16,38,34,0) 100%)}}
+
+/* scroll cue: a small mouse with a travelling dot, beside the label */
+.hctas{flex-direction:row!important;align-items:center!important;gap:1.1rem!important}
+.shmouse{display:block;position:relative;width:24px;height:38px;border:1.6px solid rgba(255,255,255,.85);border-radius:13px;flex:none}
+.shmouse b{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:#CDEBA5;box-shadow:0 0 8px rgba(205,235,165,.9);animation:wheel 1.9s var(--ease) infinite}
+@keyframes wheel{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(13px);opacity:0}100%{transform:translateY(13px);opacity:0}}
+.shline,.shchev{display:none!important}
+.shint{letter-spacing:.3em}
 </style>
 </head>
 <body>
@@ -831,7 +839,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
       <span class="mask"><span class="hl">brain delivery and medicine</span></span>
       <span class="mask"><span class="hl">for treating <span class="dz">neurological disease</span></span></span></h1>
     <p class="lede t-body hl2"><span>Brain disease touches billions of patients and families. We pair precise delivery with programmable medicines that empower brain cells.</span> <span>Along the way, we build a proprietary knowledge base to enable the de novo development of next-generation precision medicines.</span></p>
-    <div class="hctas" aria-hidden="true"><span class="shint">Scroll to explore</span><i class="shline"></i><i class="shchev"></i></div>
+    <div class="hctas" aria-hidden="true"><i class="shmouse"><b></b></i><span class="shint">Scroll to explore</span></div>
   </div>
   </div>
 </section>
