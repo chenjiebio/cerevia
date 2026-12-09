@@ -919,6 +919,32 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #focus .pl-row .c2,#focus .pl-row .c3{font-size:.88rem!important;line-height:1.25}
   #focus .plx{font-size:.88rem!important;margin-top:.5rem!important}
 }
+
+/* phones, round 3: the Platform section must not be a scroll container (it broke the page-by-page stop), and every page should use its screen */
+@media(max-width:860px){
+  #platform{overflow:visible!important;overflow-x:clip!important}
+  /* modalities: spread the four groups over the whole page */
+  #rna{justify-content:flex-start;padding-top:84px}
+  #rna .mods{flex:1;align-content:space-evenly;margin:.4rem 0 0!important}
+  #rna .mods li{font-size:1.22rem!important}
+  #rna .mods h4{margin-bottom:.8rem}
+  /* platform: picture a bit larger, rows fill the second page */
+  #platform .pgA #pf{height:min(100vw,calc(100svh - 300px))}
+  #platform .pgB{justify-content:stretch;padding-top:84px}
+  #platform .pgB .flist{flex:1;display:flex;flex-direction:column}
+  #platform .pgB .flist li{flex:1;align-content:center}
+  #platform .pgB .flist .t-body{font-size:1.5rem!important}
+  /* about: larger mark, steps fill the page */
+  #about .vtop #aiv{height:clamp(130px,30svh,260px)}
+  #about .vtop h2{font-size:clamp(1.9rem,8.4vw,2.5rem)!important}
+  #about .vtop .t-body{font-size:1.15rem!important}
+  #about .loop{justify-content:stretch;padding-top:84px}
+  #about .loop li{flex:1;align-content:center;padding:.6rem 0}
+  #about .loop li b{font-size:1.6rem!important}
+  #about .loop li p{font-size:1.06rem!important}
+  /* footer: bigger wordmark */
+  #contact .fa #fw{height:clamp(120px,calc(100svh - 560px),380px)!important}
+}
 </style>
 </head>
 <body>
