@@ -1027,7 +1027,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 
 @media(max-width:860px){
   :root{--sp:calc(var(--u)*50)}
-  #science .pgB #dv{height:min(calc(var(--u)*330),46svh)!important}
+  #science .pgB #dv{height:calc(var(--u)*600)!important}
   #platform .pgA #pf{height:min(calc(100vw - var(--mx)*2),calc(var(--u)*340))!important}
   #platform .pgA{gap:calc(var(--u)*6)!important}
   #platform .pgB .flist li{margin-top:calc(var(--u)*22)!important}
@@ -1037,6 +1037,33 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #contact .fa{padding-top:calc(var(--u)*60)!important}
   #contact .fa #fw{height:calc(var(--u)*170)!important}
   #rna .pgB .mods{gap:calc(var(--u)*26) calc(var(--u)*16)!important}
+}
+
+@media(max-width:860px){
+  #science .pgB #dv{height:calc(var(--u)*600)!important;width:100%}
+}
+
+/* ---- phones, round 10: editorial tables, closing wordmark ---- */
+@media(max-width:860px){
+  /* modalities as a table: group label left, items right */
+  #rna .pgB .mods{display:block!important}
+  #rna .pgB .mods>div{display:grid!important;grid-template-columns:calc(var(--u)*92) 1fr;gap:0 calc(var(--u)*10);padding:calc(var(--u)*20) 0;border-top:1px solid rgba(255,255,255,.16)}
+  #rna .pgB .mods>div:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+  #rna .pgB .mods h4{margin:calc(var(--u)*5) 0 0!important;opacity:.85}
+  #rna .pgB .mods ul{gap:calc(var(--u)*9)!important}
+  #rna .pgB .mods li{font-size:max(15px,calc(var(--u)*19))!important}
+  /* platform rows the same way */
+  #platform .pgB .flist{border-top:1px solid rgba(255,255,255,.16)!important;margin-top:calc(var(--u)*8)!important}
+  #platform .pgB .flist li{display:grid!important;grid-template-columns:calc(var(--u)*92) 1fr!important;gap:0 calc(var(--u)*10)!important;margin:0!important;padding:calc(var(--u)*20) 0!important;border-bottom:1px solid rgba(255,255,255,.16)!important}
+  #platform .pgB .flist .t-cap{margin-top:calc(var(--u)*5)}
+  #platform .pgB .flist .t-body{font-size:max(17px,calc(var(--u)*21))!important}
+  /* about steps: hairlines between, like the tables above */
+  #about .loop li{border-top:1px solid rgba(16,38,34,.16)!important;padding-top:calc(var(--u)*20)!important;margin-top:calc(var(--u)*20)!important}
+  #about .loop li:first-child{margin-top:0}
+  /* pipeline: hairline between programmes */
+  #focus .pl-row:not(.pl-h){border-top:1px solid rgba(16,38,34,.14)!important;padding-top:calc(var(--u)*22)!important;margin-top:calc(var(--u)*22)!important}
+  /* closing wordmark */
+  #contact .fa #fw{height:calc(var(--u)*300)!important;opacity:1!important;margin-top:calc(var(--u)*20)}
 }
 </style>
 </head>
@@ -1579,9 +1606,11 @@ function capsid(ctx,x,y,r,rot,alpha,filled,col){
   ctx.restore();
 }
 function drawDelivery(t){
-  const {ctx,w,h}=dv; ctx.clearRect(0,0,w,h);
+  const ctx=dv.ctx; let w=dv.w, h=dv.h; ctx.clearRect(0,0,w,h);
+  const portrait=h>w*1.08; // phones: the whole scene is turned so the blood vessel is on top and the brain below
+  if(portrait){ ctx.save(); ctx.translate(w,0); ctx.rotate(Math.PI/2); const _w=w; w=h; h=_w }
   const p=dvState.p, T=p*12, INK='#102622', BOT='#CDEBA5', tt=reduce?0:t*.001;
-  const pm=w<520?.06:.14, top=h*pm, bot=h*(1-pm), memX=w*.38, brainL=memX+58, brainW=w-brainL-10, brainH=bot-top;
+  const pm=(w<520||portrait)?.06:.14, top=h*pm, bot=h*(1-pm), memX=w*.38, brainL=memX+58, brainW=w-brainL-10, brainH=bot-top;
   const nC=6, cellH=(bot-top)/nC;
   // soft halo in brain tissue, grows as distribution completes
   // vessel walls
@@ -1597,8 +1626,9 @@ function drawDelivery(t){
     const im=CELLIMG[n.type];
     if(im){ const box=base*(n.type==='pyr'?.4:n.type==='glia'?.5:n.type==='micro'?.26:.3); const sc=Math.min(box/im.width,box/im.height); const iw=im.width*sc, ih=im.height*sc;
       const grey=cellTint(n.type,'#102622'), col=cellTint(n.type,CC);
-      ctx.globalAlpha=.3*(1-g); ctx.drawImage(grey,x-iw/2,y-ih/2,iw,ih);
-      ctx.globalAlpha=g; ctx.drawImage(col,x-iw/2,y-ih/2,iw,ih); ctx.globalAlpha=1;
+      ctx.save(); ctx.translate(x,y); if(portrait) ctx.rotate(-Math.PI/2);
+      ctx.globalAlpha=.3*(1-g); ctx.drawImage(grey,-iw/2,-ih/2,iw,ih);
+      ctx.globalAlpha=g; ctx.drawImage(col,-iw/2,-ih/2,iw,ih); ctx.globalAlpha=1; ctx.restore();
       n.ih=ih;
     }
     
@@ -1664,6 +1694,7 @@ function drawDelivery(t){
   ctx.globalAlpha=1;
   ctx.textAlign='left';
 
+  if(portrait) ctx.restore();
 }
 
 /* ---------- RNA ---------- */
@@ -2192,7 +2223,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const MW=m.width, MH=m.height; const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
     const lines=mob?['Cere','via']:['Cerevia']; let fs=h*.5; g.font='600 '+fs+'px Geist,Helvetica,Arial,sans-serif'; const widest=Math.max(...lines.map(L=>g.measureText(L).width)); const lim=mob?.86:.88; if(widest>w*lim){fs*=w*lim/widest}
     g.font='600 '+fs+'px Geist,Helvetica,Arial,sans-serif'; g.strokeStyle='#fff'; g.lineJoin='round'; g.lineWidth=fs*.1;
-    const lh=fs*.8, base=mob?h-92:h*.87; lines.forEach((L,i)=>{const y=base-(lines.length-1-i)*lh; g.strokeText(L,w/2,y); g.fillText(L,w/2,y)});
+    const lh=fs*.8, base=mob?h-Math.min(92,h*.07):h*.87; lines.forEach((L,i)=>{const y=base-(lines.length-1-i)*lh; g.strokeText(L,w/2,y); g.fillText(L,w/2,y)});
     const d=g.getImageData(0,0,MW,MH).data; mask=new Float32Array(cols*rows);
     for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++){const px=Math.min(MW-1,Math.floor((c+.5)*cw+(w-cols*cw)/2)), py=Math.min(MH-1,Math.floor((r2+.5)*ch)); mask[r2*cols+c]=d[(py*MW+px)*4+3]/255}
   }
