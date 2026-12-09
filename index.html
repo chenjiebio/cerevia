@@ -2195,7 +2195,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   function emit(x,y,t,amp){ rip.push({x,y,t0:t,a:amp||1}); if(rip.length>9)rip.shift(); }
   function draw(now){
     if(!vis||!mask)return;
-    const t=(now-t0)/1000*2.4; ctx.clearRect(0,0,w,h);
+    const t=(window.__seqT!=null?window.__seqT:(now-t0)/1000*2.4); ctx.clearRect(0,0,w,h);
     const p=ease(clamp((t-.3)/4.2)); const shift=reduce?0:Math.floor(t*5);
     const fade=1-clamp(scrollY()/(innerHeight*.9)); cv.style.opacity=fade;
     if(fade<=0)return;
