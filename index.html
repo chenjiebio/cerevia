@@ -698,6 +698,21 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 /* about headline: second line steps to the right and turns green */
 @media(min-width:1100px){#about h2 .ln:nth-child(2){margin-left:clamp(2rem,5vw,5.5rem)}}
 #about h2 .ln:nth-child(2),#about h2 .ln:nth-child(2) em{color:#2f7a3d}
+
+/* hero: centre of gravity in the middle of the screen, with two calm calls to action */
+@media(min-width:861px){
+  #hero{justify-content:center;padding-top:calc(68px + 3vh);padding-bottom:clamp(40px,8vh,90px)}
+  #hero::after{background:radial-gradient(ellipse 60% 66% at 22% 52%,rgba(16,38,34,.94) 0%,rgba(16,38,34,.84) 45%,rgba(16,38,34,0) 100%)}
+}
+.hctas{display:flex;align-items:center;gap:clamp(1.4rem,2.4vw,2.4rem);margin-top:clamp(1.6rem,4vh,2.6rem);opacity:0;transform:translateY(8px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.hctas.on{opacity:1;transform:none}
+.hbtn{background:#CDEBA5;color:#102622;padding:1rem 1.7rem;font-size:var(--cap);letter-spacing:.04em;font-weight:500;transition:background .3s}
+.hbtn:hover{background:#e3f6c4}
+.hlink{color:#fff;font-size:var(--cap);letter-spacing:.04em;border-bottom:1px solid transparent;padding-bottom:3px;transition:border-color .3s}
+.hlink:hover{border-bottom-color:#fff}
+@media(max-width:860px){.hctas{margin-top:1.4rem}}
+
+@media(min-width:861px){#hero .lede{max-width:min(38em,92vw)!important;text-shadow:0 0 12px rgba(16,38,34,1),0 0 26px rgba(16,38,34,.95)}}
 </style>
 </head>
 <body>
@@ -790,6 +805,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
       <span class="mask"><span class="hl">brain delivery and medicine</span></span>
       <span class="mask"><span class="hl">for treating <span class="dz">neurological disease</span></span></span></h1>
     <p class="lede t-body hl2"><span>Brain disease touches billions of patients and families. We pair precise delivery with programmable medicines that empower brain cells.</span> <span>Along the way, we build a proprietary knowledge base to enable the de novo development of next-generation precision medicines.</span></p>
+    <div class="hctas"><a class="hbtn" href="#science">Explore our science <span aria-hidden="true">&rarr;</span></a><a class="hlink" href="#focus">Our pipeline <span aria-hidden="true">&#8599;</span></a></div>
   </div>
   </div>
 </section>
@@ -1775,13 +1791,13 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
 (function(){
   const p=$('.lede'); if(!p) return; const sents=[...p.querySelectorAll(':scope>span')]; if(!sents.length) return;
   const label=p.textContent.replace(/\s+/g,' ').trim(); p.setAttribute('aria-label',label);
-  if(reduce) return;
+  if(reduce){ const c=document.querySelector('.hctas'); c&&c.classList.add('on'); return }
   p.classList.add('hidebox'); p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
   const chars=[]; label.replace('de novo','de\u00A0novo').split(' ').forEach((w,wi,arr)=>{ const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap';
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
     box.appendChild(wd); if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<2&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length) clearInterval(t) },16) },900) } },200);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<2&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},500) } },16) },900) } },200);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
