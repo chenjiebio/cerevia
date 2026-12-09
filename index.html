@@ -900,6 +900,57 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   .pdots{display:none}
 }
 
+
+/* ---- phones, round 7: split the two fullest pages, calm the hero, give every page room ---- */
+@media(max-width:860px){
+  #rna,#focus{display:block!important;padding:0!important;min-height:0!important;overflow:visible!important;overflow-x:clip!important;scroll-snap-align:none!important}
+  #rna .pgA,#rna .pgB,#focus .pgA,#focus .pgB{scroll-snap-align:start;scroll-snap-stop:always;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;min-height:100vh;min-height:100svh;padding:var(--mt) var(--mx) var(--mb);position:relative;margin:0}
+
+  /* modalities: a heading page, then the list in large type */
+  #rna .pgA .head{margin:0;display:block}
+  #rna .pgA .head h2{font-size:max(28px,calc(var(--u)*40))!important}
+  #rna .pgA .head .t-body{margin-top:calc(var(--u)*26);opacity:.78}
+  #rna .pgB{padding-top:calc(62px + var(--u)*26);justify-content:center}
+  #rna .pgB .mods{display:flex!important;flex-direction:column;gap:0!important;margin:0!important;flex:1;justify-content:space-evenly;align-content:normal}
+  #rna .pgB .mods>div{display:block}
+  #rna .pgB .mods h4{margin:0 0 calc(var(--u)*12);opacity:.7}
+  #rna .pgB .mods ul{gap:calc(var(--u)*7)}
+  #rna .pgB .mods li{font-size:max(16px,calc(var(--u)*25))!important;line-height:1.18;font-weight:300;letter-spacing:-.02em}
+
+  /* pipeline: the three programmes with room to breathe, then the platform extension as its own page */
+  #focus .pgA{justify-content:flex-start;padding-top:calc(62px + var(--u)*28)}
+  #focus .pgA .head{margin:0 0 calc(var(--u)*4)!important}
+  #focus .pgA .pl{flex:1;display:flex;flex-direction:column;justify-content:space-evenly;padding-bottom:calc(var(--u)*8)}
+  #focus .pl-band{display:none!important}
+  #focus .pl-h{margin:calc(var(--u)*18) 0 0!important}
+  #focus .pl-row:not(.pl-h){padding:0!important}
+  #focus .pl-row .c1{font-size:max(19px,calc(var(--u)*27))!important;margin:0 0 calc(var(--u)*6)}
+  #focus .pl-row .c2,#focus .pl-row .c3{font-size:max(14px,calc(var(--u)*16))!important}
+  #focus .pl-row:not(.pl-h) .ph{margin:calc(var(--u)*14) 0 0!important}
+  #focus .pgB{justify-content:center}
+  #focus .pgB .plx{margin:0!important;display:block;font-size:max(21px,calc(var(--u)*30))!important;line-height:1.2;font-weight:300;letter-spacing:-.025em;color:#102622;opacity:1}
+  #focus .pgB .plx .t-cap{display:block;margin-bottom:calc(var(--u)*22);color:#2f7a3d;letter-spacing:.18em}
+
+  /* hero: a quiet backdrop, the brain above and clean dark under the words */
+  #seqbg{opacity:.5}
+  #hero::after{background:linear-gradient(to bottom,rgba(16,38,34,.2) 0%,rgba(16,38,34,.45) 30%,rgba(16,38,34,.94) 54%,rgba(16,38,34,.97) 100%)!important}
+
+  /* about and footer: lighter */
+  #about .vtop h2{font-size:max(24px,calc(var(--u)*34))!important}
+  #about .vtop .t-body{font-size:max(14.5px,calc(var(--u)*16.5))!important}
+  #about .vtop #aiv{height:min(calc(var(--u)*190),24svh)}
+  #contact .fa #fw{opacity:.5}
+}
+
+@media(max-width:860px){
+  #seqbg{opacity:.42}
+  #hero::after{background:linear-gradient(to bottom,rgba(16,38,34,.1) 0%,rgba(16,38,34,.4) 24%,rgba(16,38,34,.93) 40%,rgba(16,38,34,.97) 100%)!important}
+  #focus .pgA .pl{justify-content:flex-start;padding-bottom:0}
+  #focus .pl-h{margin:calc(var(--u)*22) 0 calc(var(--u)*4)!important}
+  #focus .pl-row:not(.pl-h){flex:1;display:grid!important;align-content:center}
+  #platform .pgA #pf{height:min(calc(var(--u)*412),calc(100svh - 62px - calc(var(--u)*290)))}
+  #contact .fa #fw{opacity:.8}
+}
 </style>
 </head>
 <body>
@@ -1161,6 +1212,10 @@ if(MOBILE){
   (function(){
     { const pin=$('#science .pin'), cv=$('#dv'), steps=$('#steps'), h=$('#science .dvh'), lead=$('#science .dvlede');
       if(pin&&cv&&steps&&h&&lead){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append(h,lead); b.append(cv,steps); pin.textContent=''; pin.append(a,b) } }
+    { const rna=$('#rna'), hd=$('#rna .head'), mods=$('#rna .mods');
+      if(rna&&hd&&mods){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append(hd); b.append(mods); rna.append(a,b) } }
+    { const fo=$('#focus'), hd=$('#focus .head'), pl=$('#focus .pl'), px=$('#focus .plx');
+      if(fo&&hd&&pl&&px){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append(hd,pl); b.append(px); fo.append(a,b) } }
     const fly=$('#platform .fly'), pf=$('#pf'), fr=$('#platform .fr');
     if(fly&&pf&&fr){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append($('h2',fr),pf,$('p',fr)); b.append($('.flist',fr)); fly.textContent=''; fly.append(a,b) }
     const ft=$('#contact'), sl=$('.fslogan',ft), fc=$('.fcols',ft), form=$('#cform'), fb=$('.fbase',ft), fw=$('#fw');
@@ -1806,7 +1861,7 @@ function inkOf(k){
 const ORGS=[['brain','BRAIN',-90],['heart','HEART',-45],['lung','LUNG',0],['liver','LIVER',45],['kidney','KIDNEY',90],['pancreas','PANCREAS',135],['spleen','SPLEEN',180],['bone','BONE',225]];
 function drawPlatform(t){
   const {ctx,w,h}=pf; ctx.clearRect(0,0,w,h);
-  const cx=w/2, cy=h/2+4, R=Math.min((h/2-30)/1.84,w<520?w*.25:(w/2-10)/2.3), tt=reduce?0:t*.001;
+  const cx=w/2, cy=h/2+4, R=Math.min((h/2-30)/1.84,w<520?w*.285:(w/2-10)/2.3), tt=reduce?0:t*.001;
   const shown=reduce?1:clamp(pfState.p*1.5+.1), orgA=reduce?1:sm(.25,.6,pfState.p);
   const INK='#EEF4E6', PBG='#102622', rad=a=>a*Math.PI/180;
   const head=((tt*.4)%1)*6.2832;
@@ -2298,7 +2353,7 @@ function tickPlay(now){
 }
 /* ---------- Phones: one page per swipe, with a small page indicator ---------- */
 if(MOBILE){
-  const pages=['#hero','#science .pgA','#science .pgB','#rna','#focus','#platform .pgA','#platform .pgB','#about .vtop','#about .loop','#contact .fa','#contact .fb'].map(q=>$(q)).filter(Boolean);
+  const pages=['#hero','#science .pgA','#science .pgB','#rna .pgA','#rna .pgB','#focus .pgA','#focus .pgB','#platform .pgA','#platform .pgB','#about .vtop','#about .loop','#contact .fa','#contact .fb'].map(q=>$(q)).filter(Boolean);
   const nav=document.createElement('nav'); nav.className='pdots'; nav.setAttribute('aria-hidden','true'); pages.forEach(()=>nav.appendChild(document.createElement('i'))); document.body.appendChild(nav);
   const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting&&e.intersectionRatio>=.6){ [...nav.children].forEach((d,i)=>d.classList.toggle('on',pages[i]===e.target)); nav.classList.toggle('onlight',!!e.target.closest('.light')) } }) },{threshold:[.6,.9]});
   pages.forEach(p=>io.observe(p));
