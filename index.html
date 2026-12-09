@@ -1237,15 +1237,15 @@ function drawDelivery(t){
   if(keep>.01){
     // vessel wall: a double line that runs straight into the first and last endothelial cell
     ctx.save(); ctx.lineCap='round'; ctx.strokeStyle=INK; ctx.globalAlpha=.6*keep; ctx.lineWidth=1.6;
-    ctx.beginPath(); ctx.moveTo(0,top); ctx.lineTo(x0+14,top); ctx.moveTo(0,bot); ctx.lineTo(x0+14,bot); ctx.stroke();
-    ctx.globalAlpha=.22*keep; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,top-6); ctx.lineTo(x0+10,top-6); ctx.moveTo(0,bot+6); ctx.lineTo(x0+10,bot+6); ctx.stroke();
+    ctx.lineCap='butt'; ctx.lineWidth=1.3; ctx.globalAlpha=.72*keep; ctx.beginPath(); ctx.moveTo(0,top); ctx.lineTo(x0,top); ctx.moveTo(0,bot); ctx.lineTo(x0,bot); ctx.stroke();
     // basement membrane behind the endothelial cells
     ctx.globalAlpha=.2*keep; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(x1+9,top+4); ctx.lineTo(x1+9,bot-4); ctx.stroke(); ctx.restore();
   }
   for(let i=0;keep>.01&&i<nC;i++){
     const y0=top+i*cellH+(i?1.5:0), y1=top+(i+1)*cellH-(i<nC-1?1.5:0), hh=y1-y0, r=Math.min(13,hh/2), cy0=(y0+y1)/2;
     ctx.save(); ctx.globalAlpha=keep;
-    ctx.beginPath(); ctx.moveTo(x0+r,y0); ctx.arcTo(x1,y0,x1,y1,r); ctx.arcTo(x1,y1,x0,y1,r); ctx.arcTo(x0,y1,x0,y0,r); ctx.arcTo(x0,y0,x1,y0,r); ctx.closePath();
+    const rTL=i===0?0:r, rBL=i===nC-1?0:r; // the vessel wall runs straight into the first and last cell
+    ctx.beginPath(); ctx.moveTo(x0+rTL,y0); ctx.lineTo(x1-r,y0); ctx.arcTo(x1,y0,x1,y0+r,r); ctx.lineTo(x1,y1-r); ctx.arcTo(x1,y1,x1-r,y1,r); ctx.lineTo(x0+rBL,y1); if(rBL) ctx.arcTo(x0,y1,x0,y1-rBL,rBL); else ctx.lineTo(x0,y1); ctx.lineTo(x0,y0+rTL); if(rTL) ctx.arcTo(x0,y0,x0+rTL,y0,rTL); else ctx.lineTo(x0,y0); ctx.closePath();
     const cg=ctx.createLinearGradient(x0,0,x1,0); cg.addColorStop(0,'rgba(205,235,165,.14)'); cg.addColorStop(1,'rgba(205,235,165,.42)'); ctx.fillStyle=cg; ctx.fill();
     ctx.strokeStyle=INK; ctx.globalAlpha=.72*keep; ctx.lineWidth=1.3; ctx.stroke();
     // nucleus and a couple of organelles
