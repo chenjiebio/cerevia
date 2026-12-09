@@ -2221,7 +2221,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
         if(front>.02){a=Math.min(1,a+front*.7); if(front>.25)col='g'}
         if(inside>0){a=lerp(a,.42+.58*(.3+.7*wave)*(.75+.25*flick),inside); if(m>.15&&m<.85)a=Math.min(1,a+.3); if(L==='G'||L==='C')col='g'; else if(inside>.6&&wave>.8)col='g'}
         let frz=0, haloA=0;
-        if(!window.__litT0&&m>.02){ a=.05+.05*flick; col='w' }
+        if(!window.__litT0&&m>.02){ a=.06; col='w' }
         else if(inside>0.05){
           if(!window.__litT0){ a=.05+.05*flick; col='w' }   // the brain is not there yet: only the mutation is on stage
           else { const el=(performance.now()-window.__litT0)/1000;
