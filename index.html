@@ -1172,9 +1172,9 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 .cftfig figure{margin:0;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
 .cftfig img{width:100%;height:auto;display:block}
 .cftfig figcaption{display:flex;flex-direction:column;align-items:center;gap:.25rem;margin-top:.7rem;text-align:center}
-.cftfig figcaption b{font-weight:300;font-size:clamp(.8rem,1.1vw,1rem);color:#fff;letter-spacing:-.005em}
-.cftfig figcaption span{font-size:clamp(.5rem,.62vw,.62rem);letter-spacing:.16em;text-transform:uppercase;color:#8b9a93;white-space:nowrap}
-.cftfig .comp figcaption span{color:#e9a6e8}}
+.cftfig figcaption b{font-weight:400;font-size:clamp(.95rem,1.35vw,1.2rem);color:#fff;letter-spacing:-.005em}
+.cftfig figcaption span{font-size:clamp(.58rem,.74vw,.74rem);letter-spacing:.14em;text-transform:uppercase;color:#cfd9d3;white-space:nowrap}
+.cftfig .comp figcaption span{color:#f08cef}}
 @media(max-width:860px){.cftfig{display:none}}
 </style>
 </head>
@@ -2594,12 +2594,14 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
 /* ---------- Autoplay: delivery story and flywheel run by themselves while their page is on screen ---------- */
 const play={dv:null,pf:null}; const stepEls=$$('#steps li');
 function watch(sel,key,reset){const el=$(sel); if(!el) return; new IntersectionObserver(es=>{ if(es[0].isIntersecting){ play[key]=performance.now() } else { play[key]=null; reset() } },{threshold:.55}).observe(el)}
-watch(MOBILE?'#science .pgB':'#science','dv',()=>{dvState.p=0;(function(){const f=document.getElementById('cftfig'); f&&f.classList.remove('show')})();stepEls.forEach((li,i)=>li.classList.toggle('on',i===0))});
+let dvDone=false;
+function showCft(){ const cf=document.getElementById('cftfig'); if(!cf||cf.classList.contains('show')) return; const dv=document.getElementById('dv'),pin=cf.offsetParent; if(dv&&pin){ const a=dv.getBoundingClientRect(), b=pin.getBoundingClientRect(); cf.style.left=(b.width*.3)+'px'; cf.style.width=(b.width*.36)+'px'; cf.style.top=(a.top-b.top+(a.height-cf.offsetHeight)/2)+'px' } cf.classList.add('show') }
+(function(){ const el=$(MOBILE?'#science .pgB':'#science'); if(!el) return; new IntersectionObserver(es=>{ if(es[0].isIntersecting){ if(dvDone){ dvState.p=1; stepEls.forEach((li,k)=>li.classList.toggle('on',k===3)); showCft() } else play.dv=performance.now() } else { if(!dvDone){ play.dv=null; dvState.p=0; const f=document.getElementById('cftfig'); f&&f.classList.remove('show'); stepEls.forEach((li,k)=>li.classList.toggle('on',k===0)) } else play.dv=null } },{threshold:.55}).observe(el) })();
 watch(MOBILE?'#platform .pgA':'#platform','pf',()=>{pfState.p=0});
 dvState.p=0;
 function tickPlay(now){
   if(reduce){return}
-  if(play.dv!==null){const p=clamp((now-play.dv-300)/12000); dvState.p=p; const k=p<.25?0:p<.517?1:p<.767?2:3; stepEls.forEach((li,i)=>{const on=i===k; if(on!==li.classList.contains('on'))li.classList.toggle('on',on)}); const cf=document.getElementById('cftfig'); if(cf){ if(p>=.99&&!cf.classList.contains('show')){ const dv=document.getElementById('dv'),pin=cf.offsetParent; if(dv&&pin){ const a=dv.getBoundingClientRect(), b=pin.getBoundingClientRect(); cf.style.left=(b.width*.335)+'px'; cf.style.width=(b.width*.325)+'px'; cf.style.top=(a.top-b.top+(a.height-cf.offsetHeight)/2)+'px' } cf.classList.add('show') } } }
+  if(play.dv!==null){const p=clamp((now-play.dv-300)/12000); dvState.p=p; const k=p<.25?0:p<.517?1:p<.767?2:3; stepEls.forEach((li,i)=>{const on=i===k; if(on!==li.classList.contains('on'))li.classList.toggle('on',on)}); if(p>=.99){ dvDone=true; showCft() } }
   if(play.pf!==null){pfState.p=clamp((now-play.pf-300)/3200)}
 }
 /* ---------- Phones: one page per swipe, with a small page indicator ---------- */
