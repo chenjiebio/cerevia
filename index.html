@@ -623,6 +623,8 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 .cform label span{opacity:.9;font-size:.78rem;color:#fff}
 .cform .t-cap,.cform h3{opacity:1}
 .cnote{opacity:1}
+
+@media(min-width:1100px){#about .vtop h2{margin-left:calc(min(20vw,340px) + 2.6rem)}}
 </style>
 </head>
 <body>
@@ -1771,9 +1773,9 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const r=cv.getBoundingClientRect(); w=r.width; h=r.height; if(!w||!h) return; dpr=Math.min(devicePixelRatio||1,2); cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     cols=Math.floor(w/cw); rows=Math.floor(h/ch);
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
-    const padR=Math.min(w*.07,110), boxW=Math.min(w*.235,340), top=Math.max(92,h*.115), boxH=Math.min(h*.28,220);
+    const padL=parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60, boxW=Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=Math.min(h*.28,220);
     let fs=boxH/.72; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; let tw=g.measureText('AI').width; if(tw>boxW){fs*=boxW/tw; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width}
-    g.textAlign='left'; const ax=w-padR-tw, ay=top+fs*.72; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
+    g.textAlign='left'; const ax=padL, ay=top+fs*.72; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
     const d=g.getImageData(0,0,m.width,m.height).data; mask=new Float32Array(cols*rows);
     for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++){const px=Math.min(m.width-1,Math.floor((c+.5)*cw+(w-cols*cw)/2)), py=Math.min(m.height-1,Math.floor((r2+.5)*ch)); mask[r2*cols+c]=d[(py*m.width+px)*4+3]/255}
   }
