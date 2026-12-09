@@ -608,6 +608,10 @@ footer .cform{text-shadow:none}
   header.nav.on-light ul a:hover{background:rgba(205,235,165,.5)}
   .nav ul a.act{background:var(--botanical);color:#102622}
 }
+
+/* nav: a full-width hairline; the thicker line on top shows how far down the page you are */
+header.nav::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(255,255,255,.28);pointer-events:none}
+header.nav.on-light::after{background:rgba(16,38,34,.35)}
 </style>
 </head>
 <body>
