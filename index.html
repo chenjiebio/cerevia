@@ -676,6 +676,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 
 /* the modalities headline must never be narrower than its own text (the reveal clips to the box) */
 @media(min-width:861px){#rna .head h2,#rna .head h2.t-headline{max-width:none;width:max-content}}
+
+/* hero lede: quiet, muted grey so the headline stays the only thing that speaks */
+#hero .lede{color:rgba(255,255,255,.58);font-weight:300;letter-spacing:.005em}
+#hero .lede.lit .kwd{color:inherit}
+@media(min-width:1100px){#hero .lede{font-size:clamp(1rem,1.08vw,1.15rem);line-height:1.6}}
 </style>
 </head>
 <body>
