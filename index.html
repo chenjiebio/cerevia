@@ -1173,9 +1173,9 @@ const DV=(function(){
     const type=TYPES[si], br=[];
     neurons.push({x,y,br,type,ph:R()*6.28,glow:0})});
   const TYPECOL={pyr:'#4B8CF0',astro:'#F6A03C',oligo:'#9068E6',neu:'#F0605D',glia:'#54C28A',micro:'#F2CB45'}, TYPENAME={pyr:'PYRAMIDAL NEURON',astro:'ASTROCYTE',oligo:'OLIGODENDROCYTE',neu:'NEURON',glia:'BIPOLAR NEURON',micro:'MICROGLIA'};
-  const TG=[0,1,3]; const P=[]; const N=18;
+  const TG=[0,1,3]; const P=[]; const N=12;
   for(let i=0;i<N;i++) P.push({L:'ATGC'[Math.floor(R()*4)],lane:R(),v:.6+R()*.8,ph:R(),c:(R()<.2?9:.3+R()*.34),gap:Math.floor(R()*9),nn:Math.floor(R()*5),q:R(),wob:R()*6.28,sz:11+R()*3});
-  P.forEach((q,i)=>{q.ci=i%6; q.rank=Math.floor(i/6); q.s=-1+q.rank*.75+q.ci*.1; q.d1=4.1+R()*.08; q.d2=2.2+R()*.2; q.d3=1.8+R()*.4});
+  P.forEach((q,i)=>{q.ci=i%6; q.rank=Math.floor(i/6); q.s=-1+q.rank*1.3+q.ci*.1; q.d1=4.1+R()*.08; q.d2=2.2+R()*.2; q.d3=1.8+R()*.4});
   const PAL=['#4B8CF0','#F6A03C','#9068E6','#F0605D','#F2CB45','#54C28A']; const TARGET=[3,0,1,2,5,4]; P.forEach((q,i)=>{q.col=PAL[i%6]; q.nn=TARGET[i%6]; q.gap=i%6}); const EXPRESS=['pyr','astro','oligo','neu','glia','micro'];
   return {neurons,P,TYPECOL,TYPENAME,EXPRESS};
 })();
@@ -1191,14 +1191,16 @@ function cellTint(k,col){
   g.putImageData(d,0,0); CELLTINT[key]=c; return c;
 }
 function capsid(ctx,x,y,r,rot,alpha,filled,col){
-  // AAV capsid: a smooth icosahedral particle seen along a symmetry axis, shaded in its own colour
-  ctx.save(); ctx.translate(x,y); ctx.globalAlpha=alpha; const c=col||'#8aa'; 
-  const g=ctx.createRadialGradient(-r*.35,-r*.4,r*.1,0,0,r*1.15); g.addColorStop(0,'#fff'); g.addColorStop(.28,c); g.addColorStop(1,c);
-  ctx.rotate(rot); const v=[]; for(let k=0;k<6;k++){const a=k*Math.PI/3+Math.PI/6; v.push([Math.cos(a)*r,Math.sin(a)*r])}
-  ctx.beginPath(); for(let i=0;i<6;i++){ const p=v[i], q=v[(i+1)%6], m=[(p[0]+q[0])/2,(p[1]+q[1])/2]; if(i===0) ctx.moveTo(m[0],m[1]); const n=v[(i+1)%6], n2=v[(i+2)%6], m2=[(n[0]+n2[0])/2,(n[1]+n2[1])/2]; ctx.quadraticCurveTo(n[0]*.98,n[1]*.98,m2[0],m2[1]) } ctx.closePath();
-  ctx.fillStyle=g; ctx.fill(); ctx.strokeStyle='rgba(16,38,34,.38)'; ctx.lineWidth=Math.max(.8,r*.07); ctx.lineJoin='round'; ctx.stroke();
-  ctx.strokeStyle='rgba(255,255,255,.55)'; ctx.lineWidth=Math.max(.6,r*.05); ctx.beginPath();
-  for(let k=0;k<6;k+=2){ctx.moveTo(0,0);ctx.lineTo(v[k][0]*.9,v[k][1]*.9)} ctx.stroke();
+  // AAV capsid: an icosahedron seen down a three-fold axis, so a hexagonal outline made of three shaded faces
+  const c=col||'#8aa', rgb=[parseInt(c.slice(1,3),16),parseInt(c.slice(3,5),16),parseInt(c.slice(5,7),16)];
+  const sh=k=>'rgb('+rgb.map(v=>Math.max(0,Math.min(255,Math.round(k>=0?v+(255-v)*k:v*(1+k))))).join(',')+')';
+  ctx.save(); ctx.translate(x,y); ctx.rotate(rot); ctx.globalAlpha=alpha; ctx.lineJoin='round';
+  const v=[]; for(let k=0;k<6;k++){const a=k*Math.PI/3-Math.PI/2; v.push([Math.cos(a)*r,Math.sin(a)*r])}
+  const faces=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,0]], tone=[.34,-.04,.2,-.18,.28,-.1];
+  faces.forEach((f,i)=>{ ctx.beginPath(); ctx.moveTo(0,0); f.forEach(j=>ctx.lineTo(v[j][0],v[j][1])); ctx.closePath(); ctx.fillStyle=sh(tone[i]); ctx.fill() });
+  ctx.strokeStyle='rgba(255,255,255,.6)'; ctx.lineWidth=Math.max(.6,r*.06); ctx.beginPath(); for(let k=0;k<6;k++){ctx.moveTo(0,0);ctx.lineTo(v[k][0],v[k][1])} ctx.stroke();
+  ctx.beginPath(); for(let k=0;k<6;k+=2){const p=v[k]; k?ctx.lineTo(p[0]*.55,p[1]*.55):ctx.moveTo(p[0]*.55,p[1]*.55)} ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); v.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])); ctx.closePath(); ctx.strokeStyle=sh(-.55); ctx.lineWidth=Math.max(1,r*.12); ctx.stroke();
   ctx.restore();
 }
 function drawDelivery(t){
@@ -1209,8 +1211,6 @@ function drawDelivery(t){
   // soft halo in brain tissue, grows as distribution completes
   // vessel walls
   const clr=reduce?0:sm(9.4,10.6,T), keep=1-clr; // once the cells are lit, the vessel and capsids fade and only the neurons remain
-  ctx.strokeStyle=INK; ctx.lineWidth=1.2; ctx.globalAlpha=.55*keep;
-  if(keep>.01){ctx.beginPath(); ctx.moveTo(0,top); ctx.lineTo(memX-24,top); ctx.moveTo(0,bot); ctx.lineTo(memX-24,bot); ctx.stroke();} ctx.globalAlpha=1;
   // neurons (dendrites + soma)
   const base=Math.min(brainW,brainH);
   DV.neurons.forEach((n,i)=>{
@@ -1229,47 +1229,64 @@ function drawDelivery(t){
     
     ctx.globalAlpha=1;
   });
-  // blood-brain barrier: endothelial cells joined by tight junctions, receptors on the blood-facing membrane
-  const ww=Math.min(64,w*.11), x0=memX-ww/2, x1=memX+ww/2, RC='#2f7a3d';
-  const receptor=(x,y,col,a)=>{ ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle=col; ctx.lineWidth=2.3; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(x,y); ctx.lineTo(x-7,y); ctx.moveTo(x-7,y-5.5); ctx.arc(x-7,y,5.5,-Math.PI/2,Math.PI/2,true); ctx.stroke(); ctx.restore() };
-  for(let i=0;keep>.01&&i<nC;i++){
-    ctx.globalAlpha=keep;
-    const y0=top+i*cellH+3, hh=cellH-6, r=14;
-    ctx.beginPath(); ctx.moveTo(x0+r,y0); ctx.arcTo(x1,y0,x1,y0+hh,r); ctx.arcTo(x1,y0+hh,x0,y0+hh,r); ctx.arcTo(x0,y0+hh,x0,y0,r); ctx.arcTo(x0,y0,x1,y0,r); ctx.closePath();
-    ctx.fillStyle='rgba(205,235,165,.32)'; ctx.fill(); ctx.strokeStyle=INK; ctx.globalAlpha=.7*keep; ctx.lineWidth=1.2; ctx.stroke();
-    ctx.globalAlpha=.22*keep; ctx.beginPath(); ctx.ellipse(memX+ww*.12,y0+hh*.78,ww*.16,Math.min(8,hh*.09),0,0,6.2832); ctx.fillStyle=INK; ctx.fill();
-    const cy0=y0+hh/2; [-.28,.28].forEach(f=>receptor(x0,cy0+f*hh,RC,.9*keep)); receptor(x0,cy0,RC,.9*keep);
-    ctx.globalAlpha=1;
+  // blood-brain barrier: endothelial cells (tight junctions, nucleus) with receptors on the blood-facing membrane
+  const ww=Math.min(76,w*.13), x0=memX-ww/2, x1=memX+ww/2, PUR='#5b2d7e';
+  const U=Math.min(1,(cellH-8)/40)*(w<520?.92:1), VR=20*U, LS=9*U, CR=5.4*U, LIG=3.7*U, LW=Math.max(1.9,2.9*U);
+  const rrOf=q=>(6.2+q.lane*2.6)*U, Dof=rr=>LS+CR-.5+rr+LIG*.6; // capsid centre sits Dof to the left of the membrane it is bound to
+  const receptor=(bx,y,a)=>{ ctx.save(); ctx.globalAlpha=a; ctx.strokeStyle=PUR; ctx.lineWidth=LW; ctx.lineCap='round'; ctx.beginPath(); ctx.moveTo(bx,y); ctx.lineTo(bx-LS,y); ctx.stroke(); ctx.beginPath(); ctx.arc(bx-LS-CR,y,CR,-Math.PI/2,Math.PI/2,false); ctx.stroke(); ctx.restore() };
+  if(keep>.01){
+    // vessel wall: a double line that runs straight into the first and last endothelial cell
+    ctx.save(); ctx.lineCap='round'; ctx.strokeStyle=INK; ctx.globalAlpha=.6*keep; ctx.lineWidth=1.6;
+    ctx.beginPath(); ctx.moveTo(0,top); ctx.lineTo(x0+14,top); ctx.moveTo(0,bot); ctx.lineTo(x0+14,bot); ctx.stroke();
+    ctx.globalAlpha=.22*keep; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(0,top-6); ctx.lineTo(x0+10,top-6); ctx.moveTo(0,bot+6); ctx.lineTo(x0+10,bot+6); ctx.stroke();
+    // basement membrane behind the endothelial cells
+    ctx.globalAlpha=.2*keep; ctx.lineWidth=5; ctx.beginPath(); ctx.moveTo(x1+9,top+4); ctx.lineTo(x1+9,bot-4); ctx.stroke(); ctx.restore();
   }
-  // letters: flow in the vessel, gather at the barrier, cross through the junctions, spread to neurons
+  for(let i=0;keep>.01&&i<nC;i++){
+    const y0=top+i*cellH+(i?1.5:0), y1=top+(i+1)*cellH-(i<nC-1?1.5:0), hh=y1-y0, r=Math.min(13,hh/2), cy0=(y0+y1)/2;
+    ctx.save(); ctx.globalAlpha=keep;
+    ctx.beginPath(); ctx.moveTo(x0+r,y0); ctx.arcTo(x1,y0,x1,y1,r); ctx.arcTo(x1,y1,x0,y1,r); ctx.arcTo(x0,y1,x0,y0,r); ctx.arcTo(x0,y0,x1,y0,r); ctx.closePath();
+    const cg=ctx.createLinearGradient(x0,0,x1,0); cg.addColorStop(0,'rgba(205,235,165,.14)'); cg.addColorStop(1,'rgba(205,235,165,.42)'); ctx.fillStyle=cg; ctx.fill();
+    ctx.strokeStyle=INK; ctx.globalAlpha=.72*keep; ctx.lineWidth=1.3; ctx.stroke();
+    // nucleus and a couple of organelles
+    ctx.globalAlpha=keep; ctx.beginPath(); ctx.ellipse(memX+ww*.16,cy0+hh*.2,ww*.17,hh*.14,0,0,6.2832); ctx.fillStyle='rgba(16,38,34,.12)'; ctx.fill(); ctx.strokeStyle='rgba(16,38,34,.45)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle='rgba(16,38,34,.3)'; ctx.beginPath(); ctx.ellipse(memX+ww*.2,cy0-hh*.28,ww*.06,hh*.04,.4,0,6.2832); ctx.ellipse(memX+ww*.3,cy0-hh*.18,ww*.05,hh*.035,-.3,0,6.2832); ctx.fill();
+    // tight junction between this cell and the next
+    if(i<nC-1){ ctx.fillStyle=INK; ctx.globalAlpha=.75*keep; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x0+ww*.22,y1-1.6,ww*.56,3.2,1.6):ctx.rect(x0+ww*.22,y1-1.6,ww*.56,3.2); ctx.fill() }
+    ctx.restore();
+    [-.3,0,.3].forEach(f=>receptor(x0,cy0+f*hh,.95*keep));
+  }
+  // capsids: flow in the vessel, bind a receptor, are taken up in a vesicle, cross the cell, are released, and spread to their neurons
   ctx.textAlign='center'; ctx.textBaseline='middle';
-  const vessL=memX-22-18;
   DV.P.forEach(q=>{
     const dt=T-q.s; if(dt<0) return;
-    const rr0=(9+q.lane*4)*(w<520?.62:1);
-    const laneY=top+16+q.lane*(bot-top-32), k=q.gap%nC, cy=top+(k+.5)*cellH, xIn=x0-rr0-14-q.rank*26, xOut=x1+rr0+10;
+    const rr0=rrOf(q), D=Dof(rr0);
+    const laneY=top+16+q.lane*(bot-top-32), k=q.gap%nC, cy=top+(k+.5)*cellH, xBind=x0-D, xIn=xBind-14-q.rank*26, xOut=x1+rr0+12;
     const nu=DV.neurons[q.nn], nx=brainL+nu.x*brainW, ny=top+nu.y*brainH;
     const u1=clamp(dt/q.d1), u2=clamp((dt-q.d1)/q.d2), u3=clamp((dt-q.d1-q.d2)/q.d3);
-    let x,y,a=1,sc=1,vr=0,vx=0,bound=false;
+    let x,y,a=1,sc=1,rcur=0,vc=0;
     const eio=v=>.5-.5*Math.cos(Math.PI*v);
     if(u2<=0){ // flowing along the vessel, then lining up in front of its receptor
       x=lerp(-18-q.rank*8,xIn,u1<1?(.35*u1+.65*eio(u1)):1);
       const settle=sm(.45,1,u1); y=lerp(laneY+Math.sin(T*1.6+q.wob)*5*(1-settle),cy,settle);
-    } else if(u3<=0){ // receptor-mediated transcytosis: bind, invaginate, ride a vesicle across, release
-      const e=u2, tB=sm(0,.2,e), tM=sm(.22,.76,e), tO=sm(.8,1,e);
-      y=cy; bound=e<.8;
-      if(e<.22) x=lerp(xIn,x0-rr0-3,eio(tB)); else if(e<.8) x=lerp(x0-rr0-3,x1-3,eio(tM)); else x=lerp(x1-3,xOut,eio(tO));
-      vx=e<.8?x:x1-3; vr=(rr0+7)*sm(.12,.34,e)*(1-sm(.82,.99,e));
+    } else if(u3<=0){ // receptor-mediated transcytosis
+      const e=u2; y=cy;
+      if(e<.18){ x=lerp(xIn,xBind,eio(e/.18)) }                               // approach and bind
+      else if(e<.42){ rcur=VR*eio(sm(.18,.42,e)); x=x0+2*rcur-D; vc=x0+rcur } // membrane folds in around the capsid
+      else if(e<.78){ rcur=VR; vc=lerp(x0+VR,x1-VR,eio(sm(.42,.78,e))); x=vc+VR-D } // vesicle crosses the cell
+      else { const t2=eio(sm(.78,1,e)); rcur=VR*(1-sm(.84,1,e)); vc=x1-VR; x=lerp(x1-D,xOut,t2) } // fuses with the far membrane and lets go
     } else { // out in the brain tissue, drifting to its cell
       const e=eio(u3); x=lerp(xOut,nx,e)+Math.sin(u3*9+q.wob)*6*(1-e); y=lerp(cy,ny,e)+Math.cos(u3*7+q.wob)*8*Math.sin(u3*3.14);
       a=1-sm(.78,1,u3); sc=1-.45*sm(.78,1,u3);
     }
     a*=keep; if(a<=.01) return;
     const rr=rr0*sc;
-    if(vr>.5){ // the vesicle pinched off the membrane
-      const va=Math.min(1,vr/(rr0*.8))*keep; ctx.save(); ctx.globalAlpha=va; ctx.beginPath(); ctx.arc(vx,y,vr,0,6.2832); ctx.fillStyle='rgba(255,255,255,.96)'; ctx.fill(); ctx.strokeStyle='#102622'; ctx.lineWidth=1.3; ctx.stroke(); ctx.restore();
+    if(rcur>.8){ // the vesicle, with the receptor on its inner wall
+      ctx.save(); ctx.globalAlpha=Math.min(1,rcur/(VR*.5))*keep; ctx.beginPath(); ctx.arc(vc,y,rcur,0,6.2832); ctx.fillStyle='rgba(255,255,255,.97)'; ctx.fill(); ctx.strokeStyle=INK; ctx.lineWidth=1.4; ctx.stroke(); ctx.restore();
+      if(rcur>VR*.5) receptor(vc+rcur,y,Math.min(1,(rcur/VR-.5)*2)*keep);
     }
-    if(bound){ receptor(x-rr-0,y,RC,keep) }
+    // ligand on the capsid surface (it is what the receptor grips)
+    { const lx=x+rr+LIG*.6*sc, g2=ctx.createRadialGradient(lx-LIG*.3,y-LIG*.3,LIG*.1,lx,y,LIG*1.1); g2.addColorStop(0,'#8fa5b8'); g2.addColorStop(1,'#3f566a'); ctx.save(); ctx.globalAlpha=a; ctx.fillStyle=g2; ctx.beginPath(); ctx.arc(lx,y,LIG*sc,0,6.2832); ctx.fill(); ctx.strokeStyle='rgba(16,38,34,.5)'; ctx.lineWidth=.8; ctx.stroke(); ctx.restore() }
     capsid(ctx,x,y,rr,q.wob+tt*(.4+q.v*.3),a,true,q.col);
   });
   ctx.globalAlpha=1;
