@@ -653,11 +653,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 .flist .t-body,.loop p,.steps li p{font-size:var(--body)}
 .flist li{grid-template-columns:8.2rem minmax(0,1fr)}
 .steps li b,.mods li{font-size:var(--item)}
-.loop b,.pcard .t-title,.pcta,#ov-news .t-title,#ov-team .t-title{font-size:var(--sub)}
+.loop b,.pcard .t-title,.pcta,#ov-news .t-title,#ov-team .t-title,#ov-careers .t-title{font-size:var(--sub)}
 .pcard .t-body,.pcard .ln2{font-size:clamp(1rem,1.15vw,1.12rem)}
 .ovlede,.t-body.ovlede{font-size:var(--body)}
 @media(min-width:861px){
-  #science h2.t-headline,#rna h2.t-headline,#focus h2.t-headline,#platform h2.t-headline,#about h2.t-headline,#ov-partnering .t-headline,#ov-news .t-headline,#ov-team .t-headline,#rna .t-headline .ln{font-size:var(--hd)!important}
+  #science h2.t-headline,#rna h2.t-headline,#focus h2.t-headline,#platform h2.t-headline,#about h2.t-headline,#ov-partnering .t-headline,#ov-news .t-headline,#ov-team .t-headline,#ov-careers .t-headline,#rna .t-headline .ln{font-size:var(--hd)!important}
   #about .vtop .t-body .ln{font-size:min(1.3rem,calc((100vw - 140px)/79))}
 }
 @media(max-width:860px){.t-cap,.pl-band,.mods h4{font-size:.8rem}.pl{font-size:.9rem}.pl-row .c2,.pl-row .c3{font-size:.95rem}.pl-row .c1{font-size:1.2rem}}
@@ -715,6 +715,8 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 @media(min-width:861px){#hero .lede{max-width:min(42.5em,92vw)!important;text-shadow:0 0 12px rgba(16,38,34,1),0 0 26px rgba(16,38,34,.95)}}
 
 #science .dvh .dvg{color:#2f7a3d}
+
+@media(max-width:1040px){.nav ul{display:none}.burger{display:block}.brand span{display:none}}
 </style>
 </head>
 <body>
@@ -730,13 +732,14 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
     <li><a href="#partnering" data-ov="partnering">Partnering</a></li>
     <li><a href="#news" data-ov="news">News</a></li>
     <li><a href="#team" data-ov="team">Team</a></li>
+    <li><a href="#careers" data-ov="careers">Careers</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul></nav>
   <button class="burger t-nav" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
   <i class="prog" aria-hidden="true"></i>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="#science">Science</a><a href="#focus">Pipeline</a><a href="#platform">Platform</a><a href="#about">About</a><a href="#partnering" data-ov="partnering">Partnering</a><a href="#news" data-ov="news">News</a><a href="#team" data-ov="team">Team</a><a href="#contact">Contact</a>
+  <a href="#science">Science</a><a href="#focus">Pipeline</a><a href="#platform">Platform</a><a href="#about">About</a><a href="#partnering" data-ov="partnering">Partnering</a><a href="#news" data-ov="news">News</a><a href="#team" data-ov="team">Team</a><a href="#careers" data-ov="careers">Careers</a><a href="#contact">Contact</a>
 </div>
 
 <div class="ov" id="ov-partnering" role="dialog" aria-modal="true" aria-label="Partnering" hidden>
@@ -790,6 +793,12 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   <div class="ovin"><h2 class="t-headline">The Team</h2>
     <p class="t-body ovlede">The people behind Cerevia.</p>
     <div class="empty"><span class="t-cap">Join us</span><p class="t-title">We are building the team. To join us, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a>.</p></div>
+  </div>
+</div>
+<div class="ov" id="ov-careers" role="dialog" aria-modal="true" aria-label="Careers" hidden>
+  <div class="ovin"><h2 class="t-headline">Careers</h2>
+    <p class="t-body ovlede">Join us in building the next generation of brain medicines.</p>
+    <div class="empty"><span class="t-cap">Open positions</span><p class="t-title">No roles are listed yet. To introduce yourself, send your CV to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a>.</p></div>
   </div>
 </div>
 <canvas id="gl" aria-hidden="true"></canvas>
