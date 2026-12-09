@@ -681,6 +681,10 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 #hero .lede{color:rgba(255,255,255,.64);font-weight:300;letter-spacing:.005em}
 #hero .lede.lit .kwd{color:inherit}
 @media(min-width:1100px){#hero .lede{font-size:clamp(1.12rem,1.4vw,1.45rem);line-height:1.5}}
+
+/* hero lede: one paragraph */
+#hero .lede{display:block!important;max-width:min(62rem,92vw)!important;text-wrap:pretty}
+#hero .lede>span{display:inline!important}
 </style>
 </head>
 <body>
@@ -1729,18 +1733,17 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   }
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(start,50));
 })();
-/* the two sentences fade in quietly once the headline's strike-through has played */
+/* the paragraph types itself out once the headline's strike-through has played */
 (function(){
   const p=$('.lede'); if(!p) return; const sents=[...p.querySelectorAll(':scope>span')]; if(!sents.length) return;
-  const KW=[['precise','delivery'],['programmable','medicines'],['empower','brain','cells.'],['proprietary','knowledge','base'],['de','novo'],['next-generation','precision','medicines.']];
-  // wrap key phrases
-  sents.forEach(sp=>{ const words=sp.textContent.trim().split(' '); const out=[]; let i=0;
-    while(i<words.length){ const ph=KW.find(k=>k.every((x,j)=>words[i+j]===x)); if(ph){ out.push('<span class="kwd">'+ph.join(' ')+'</span>'); i+=ph.length } else { out.push(words[i]); i++ } }
-    sp.innerHTML=out.join(' ') });
-  if(reduce){ p.classList.add('go','lit'); return }
-  p.classList.add('pre');
+  const label=p.textContent.replace(/\s+/g,' ').trim(); p.setAttribute('aria-label',label);
+  if(reduce) return;
+  p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
+  const chars=[]; label.replace('de novo','de\u00A0novo').split(' ').forEach((w,wi,arr)=>{ const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap';
+    [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
+    box.appendChild(wd); if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.add('go'); setTimeout(()=>p.classList.add('lit'),1900) },900) } },200);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ let i=0; const t=setInterval(()=>{ for(let k=0;k<2&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length) clearInterval(t) },16) },900) } },200);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
