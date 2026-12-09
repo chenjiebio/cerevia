@@ -1092,6 +1092,22 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #focus{background:linear-gradient(180deg,#E3F2CF 0,#F1F8E8 22%,#fff 48%)!important}
   #focus .pgA .head{margin-bottom:calc(var(--u)*12)!important}
 }
+
+/* ---- phones, round 12: colour-blocked sections and stat-tile platform (structure borrowed from BridgeBio) ---- */
+@media(max-width:860px){
+  /* each section is its own colour block, edge to edge */
+  #science{background:#F3F0E6!important}
+  #science .t-headline .dvg{color:#2f7a3d}
+  #rna{background:#10241f!important}
+  #platform{background:#08130f!important}
+  #about{background:#fff!important}
+  /* platform: four tiles, big word left, caption right, drawn with thin lines */
+  #platform .pgB{padding-left:0!important;padding-right:0!important;padding-top:calc(62px + var(--u)*30)!important}
+  #platform .pgB .flist{margin:0!important;border-top:1px solid rgba(255,255,255,.22)!important}
+  #platform .pgB .flist li{display:grid!important;grid-template-columns:46% 1fr!important;gap:0!important;padding:0!important;border-bottom:1px solid rgba(255,255,255,.22)!important;align-items:stretch;min-height:calc(var(--u)*104)}
+  #platform .pgB .flist .t-cap{display:flex;align-items:center;padding:0 calc(var(--u)*16) 0 var(--mx);margin:0!important;font-size:max(24px,calc(var(--u)*34))!important;letter-spacing:-.03em!important;text-transform:none!important;font-weight:300;color:#fff!important;opacity:1!important;border-right:1px solid rgba(255,255,255,.22);line-height:1.05}
+  #platform .pgB .flist .t-body{display:flex;align-items:center;padding:calc(var(--u)*14) var(--mx) calc(var(--u)*14) calc(var(--u)*16);font-size:max(14px,calc(var(--u)*16))!important;line-height:1.35;color:rgba(255,255,255,.78)!important;font-weight:300}
+}
 </style>
 </head>
 <body>
