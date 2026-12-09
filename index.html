@@ -1075,6 +1075,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 #hero .lede *{font-family:inherit!important}
 @media(min-width:861px){#hero .lede{max-width:none!important}}
 @media(max-width:860px){#hero .lede{font-size:max(19px,calc(var(--u)*21.5))!important;line-height:1.32!important}}
+
+/* "empower": its letters fire one after another like a neuron, then a soft glow breathes */
+#hero .lede span.fire{color:#fff;text-shadow:0 0 14px rgba(205,235,165,.85),0 0 30px rgba(205,235,165,.45);transition:color .35s,text-shadow .5s}
+#hero .lede .glow span.fire{animation:empglow 3.2s ease-in-out infinite}
+@keyframes empglow{0%,100%{text-shadow:0 0 10px rgba(205,235,165,.75),0 0 24px rgba(205,235,165,.4)}50%{text-shadow:0 0 18px rgba(205,235,165,1),0 0 42px rgba(205,235,165,.75),0 0 70px rgba(205,235,165,.35)}}
 </style>
 </head>
 <body>
@@ -2191,7 +2196,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
     box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that')) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120) } },16) },200) } },100);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>emp.classList.add('glow'),260+emp.children.length*70+150) } } },16) },200) } },100);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
