@@ -673,6 +673,9 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #focus .pl-row>div{padding:.4rem 1rem}#focus .pl-band{padding:.3rem 1rem}#focus .pl-h .ph>span{padding:.35rem}#focus h2.t-headline{margin-bottom:.4rem}#focus .plx{margin-top:.5rem}
   .mods{margin-top:.9rem}.mods ul{gap:.55rem}.mods h4{margin-bottom:.7rem}
 }
+
+/* the modalities headline must never be narrower than its own text (the reveal clips to the box) */
+@media(min-width:861px){#rna .head h2,#rna .head h2.t-headline{max-width:none;width:max-content}}
 </style>
 </head>
 <body>
