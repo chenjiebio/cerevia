@@ -951,6 +951,25 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #platform .pgA #pf{height:min(calc(var(--u)*412),calc(100svh - 62px - calc(var(--u)*290)))}
   #contact .fa #fw{opacity:.8}
 }
+
+/* ---- phones, round 8: designer pass ---- */
+@media(max-width:860px){
+  :root{--mx:max(var(--pad),calc((100vw - var(--u)*440)/2))}
+  .t-headline,.light .t-headline,#about h2,.fslogan,#hero h1{text-wrap:balance}
+  .t-body,#hero .lede{text-wrap:pretty}
+  #focus .pl-h .phs i{font-size:max(9.5px,calc(var(--u)*10.6));letter-spacing:.03em}
+  #about .vtop #aiv{height:min(calc(var(--u)*235),28svh)}
+}
+
+@media(max-width:860px){
+  :root{--mb:calc(var(--u)*40 + env(safe-area-inset-bottom,0px))}
+  #focus .pl-row:not(.pl-h) .ph{height:calc(var(--u)*8)!important;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(16,38,34,.32) calc(25% - 1px),rgba(16,38,34,.32) 25%),rgba(16,38,34,.08)!important}
+  #focus .pl-row:not(.pl-h) .ph b{border-radius:4px}
+}
+
+@media(max-width:860px){#rbg{opacity:.5}}
+
+@media(max-width:860px){#platform .pgA{padding-top:calc(62px + calc(var(--u)*30))}#platform .pgA #pf{height:min(calc(var(--u)*412),calc(100svh - 62px - calc(var(--u)*330)))}}
 </style>
 </head>
 <body>
@@ -1494,7 +1513,7 @@ function capsid(ctx,x,y,r,rot,alpha,filled,col){
 function drawDelivery(t){
   const {ctx,w,h}=dv; ctx.clearRect(0,0,w,h);
   const p=dvState.p, T=p*12, INK='#102622', BOT='#CDEBA5', tt=reduce?0:t*.001;
-  const top=h*.14, bot=h*.86, memX=w*.38, brainL=memX+58, brainW=w-brainL-10, brainH=bot-top;
+  const pm=w<520?.06:.14, top=h*pm, bot=h*(1-pm), memX=w*.38, brainL=memX+58, brainW=w-brainL-10, brainH=bot-top;
   const nC=6, cellH=(bot-top)/nC;
   // soft halo in brain tissue, grows as distribution completes
   // vessel walls
