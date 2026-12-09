@@ -86,7 +86,7 @@ section{position:relative}
 /* ---------- Hero ---------- */
 /* disease strike-through, synced with the TGA/CGA edit in the brain */
 .dz{position:relative;display:inline-block}
-.dz::after{content:"";position:absolute;left:-1%;right:-1%;top:56%;height:max(3px,.055em);background:#ff3b3b;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
+.dz::after{display:none;content:"";position:absolute;left:-1%;right:-1%;top:56%;height:max(3px,.055em);background:#ff3b3b;transform:scaleX(0);transform-origin:left;transition:transform .9s var(--ease)}
 .dz.on::after{transform:scaleX(1)}
 .dz.off::after{transform-origin:right}
 .anno{position:absolute;z-index:2;left:0;top:0;opacity:0;pointer-events:none;transition:opacity 1.2s;font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
