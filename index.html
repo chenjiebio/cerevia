@@ -2178,7 +2178,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const r=cv.getBoundingClientRect();w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
     const mob=w<860;cw=mob?10:13;ch=mob?15:19;cols=Math.ceil(w/cw);rows=Math.ceil(h/ch);
     sprites={};
-    for(const col of [['w','#ffffff'],['g','#CDEBA5'],['r','#ff3030']]){for(const L of 'ATGC'){const c=document.createElement('canvas');c.width=Math.ceil(cw*dpr)+2;c.height=Math.ceil(ch*dpr)+2;const g=c.getContext('2d');g.fillStyle=col[1];g.font='500 '+Math.round(ch*.74*dpr)+'px Geist,Helvetica,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(L,c.width/2,c.height/2+1);sprites[col[0]+L]=c}}
+    for(const col of [['w','#ffffff'],['g','#CDEBA5'],['r','#ff3030'],['s','#8FD1B0'],['k','#F1F8D2'],['d','#5FA88A']]){for(const L of 'ATGC'){const c=document.createElement('canvas');c.width=Math.ceil(cw*dpr)+2;c.height=Math.ceil(ch*dpr)+2;const g=c.getContext('2d');g.fillStyle=col[1];g.font='500 '+Math.round(ch*.74*dpr)+'px Geist,Helvetica,Arial,sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(L,c.width/2,c.height/2+1);sprites[col[0]+L]=c}}
     const RA=1.186441; const bw=mob?Math.min(w*.86,h*.4*RA):h*.84*RA, bh=bw/RA, bx=mob?(w-bw)/2:w*.74-bw/2, by=mob?h*.12:h*.07;
     const big=brainImg||brainMask(800,600);const mc=document.createElement('canvas');mc.width=cols;mc.height=rows;const mg=mc.getContext('2d');
     mg.drawImage(big,bx/cw,by/ch,bw/cw,bh/ch);
@@ -2193,7 +2193,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   const SEG='TGA', TI=0;
   const N=MECP2.length; const rip=[]; let intro=0, introDone=false; let lastEmit=-9, lastPx=-999, lastPy=-999, lastAuto=-9;
   function emit(x,y,t,amp){ rip.push({x,y,t0:t,a:amp||1}); if(rip.length>9)rip.shift(); }
-  const HALOS=[]; const HALO=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(255,246,214,.85)');gr.addColorStop(.35,'rgba(255,240,190,.32)');gr.addColorStop(1,'rgba(255,236,170,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return c})();
+  const HALOS=[]; const HALO=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),gr=g.createRadialGradient(32,32,0,32,32,32);gr.addColorStop(0,'rgba(222,246,176,.85)');gr.addColorStop(.35,'rgba(205,235,165,.32)');gr.addColorStop(1,'rgba(190,230,150,0)');g.fillStyle=gr;g.fillRect(0,0,64,64);return c})();
   function draw(now){
     if(!vis||!mask)return;
     const t=(window.__seqT!=null?window.__seqT:(now-t0)/1000*2.4); ctx.clearRect(0,0,w,h);
@@ -2213,7 +2213,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
         const i=r*cols+c; const m=mask[i];
         const dx=(c-mask.cx)/mask.rx, dy=(r-mask.cy)/mask.ry, dd=Math.hypot(dx,dy);
         const hs=Math.abs(Math.sin(i*12.9898)*43758.5453)%1; const edge=m<.85?0:1; const delay=edge*.28+hs*.3+dd*.12; const rv=sm(delay,delay+.42,p); const inside=m*rv; const front=0;
-        const fast=reduce?0:(inside>.3?Math.floor(tf*16):shift); let L=MECP2[((i+fast*((r&1)?1:-1))%N+N)%N];
+        const fast=reduce?0:(inside>.3&&window.__litT0?Math.floor(tf*16):shift); let L=MECP2[((i+fast*((r&1)?1:-1))%N+N)%N];
         const sweepX=((tf*.18)%1.25)*(mask.cx*2)-mask.cx*.25, sw=Math.exp(-((c-sweepX-r*.25)*(c-sweepX-r*.25))/(2*7*7));
         const wave=Math.min(1,(.5+.5*Math.sin(c*.2+r*.12-tf*2.6))*.7+.4*(.5+.5*Math.sin(c*.07-r*.19+tf*1.7))+sw*.9);
         const flick=.5+.5*Math.sin(i*12.9898+tf*(.6+(i%7)*.15));
@@ -2221,15 +2221,17 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
         if(front>.02){a=Math.min(1,a+front*.7); if(front>.25)col='g'}
         if(inside>0){a=lerp(a,.42+.58*(.3+.7*wave)*(.75+.25*flick),inside); if(m>.15&&m<.85)a=Math.min(1,a+.3); if(L==='G'||L==='C')col='g'; else if(inside>.6&&wave>.8)col='g'}
         let frz=0, haloA=0;
-        if(window.__litT0){ const el=(performance.now()-window.__litT0)/1000;
-          const dimK=Math.min(1,el/1.8), dimS=dimK*dimK*(3-2*dimK);
-          if(inside>0.05){
+        if(inside>0.05){
+          if(!window.__litT0){ a=.05+.05*flick; col='w' }   // the brain is not there yet: only the mutation is on stage
+          else { const el=(performance.now()-window.__litT0)/1000;
             const cxs=Math.round(mask.cx-1)+1, d2=Math.hypot(c-cxs,(r-Math.round(mask.cy))*(ch/cw)), Rm=Math.max(mask.rx,mask.ry)*1.15;
-            const f=Math.min(1,(d2/Rm)*.78+hs*.3), ig=el-(1.5+7*Math.pow(f,.72));
-            if(ig>0){ // one window switches on: flick, then it stays lit with its own halo
-              a=ig<.07?1:(ig<.15?.28:(ig<.23?1:1)); col=(hs<.14)?'g':'w'; haloA=ig<.07?.9:(ig<.15?.15:.38); if(ig<.07) a=1 }
-            else { a*=1-.9*dimS } }
-          else { a*=1-.85*dimS } }
+            const f=Math.min(1,(d2/Rm)*.78+hs*.3), ig=el-(.5+7*Math.pow(f,.72));
+            if(ig>0){ // a window switches on: flick, then it stays lit in its own tone
+              const nd=1-Math.min(1,d2/Rm), tone=.55*nd+.3*m+.15*hs; let ca,ha;
+              if(tone>.7){col='k';ca=1;ha=.5} else if(tone>.5){col='g';ca=.96;ha=.36} else if(tone>.32){col='s';ca=.86;ha=.24} else {col='d';ca=.66;ha=.12}
+              a=ig<.07?1:(ig<.15?.25:ca); if(ig<.07) col='k'; haloA=ig<.07?.8:(ig<.15?.1:ha) }
+            else { a=.05+.04*flick } } }
+        else if(window.__litT0){ const el=(performance.now()-window.__litT0)/1000, dk=Math.min(1,el/1.8); a*=1-.85*dk*dk*(3-2*dk) }
         let px=c*cw+cw/2, py=r*ch+ch/2; const md=Math.hypot(px-mx,py-my); if(md<130){a=Math.min(1,a+(1-md/130)*.7)}
         let ox=0,oy=0,rw=0;
         if(!reduce&&inside>.2){oy+=Math.sin(c*.28+tf*2.2)*2.4*inside;ox+=Math.cos(r*.3+tf*1.8)*1.6*inside}
@@ -2290,7 +2292,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
     box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that'&&!MOBILE)||false) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
-  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){ sb.style.transition='filter 10s ease'; sb.style.filter='brightness(1.25)' } },260+emp.children.length*70+150) } } },16) },200) } },100);
+  const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){ sb.style.transition='filter 10s ease'; sb.style.filter='brightness(1.15)' } },260+emp.children.length*70+150) } } },16) },200) } },100);
 })();
 /* generic decode-in for paragraphs marked .dc (plays once when they scroll into view) */
 (function(){
