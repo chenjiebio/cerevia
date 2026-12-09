@@ -1157,6 +1157,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #platform .pgA{padding-bottom:calc(var(--u)*26)!important}
   #about .vtop #aiv{height:calc(var(--u)*230)!important}
 }
+#hero .lede{display:block!important;max-width:min(40rem,92vw)!important;margin-top:clamp(2.6rem,8vh,5rem)!important}#hero .lede>span{display:inline!important}
 </style>
 </head>
 <body>
@@ -2292,7 +2293,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
   p.classList.add('hidebox'); p.innerHTML=''; const box=document.createElement('span'); box.setAttribute('aria-hidden','true'); p.appendChild(box);
   const chars=[]; label.replace('de novo','de\u00A0novo').split(' ').forEach((w,wi,arr)=>{ const wd=document.createElement('span'); wd.style.cssText='display:inline-block;white-space:nowrap';
     [...w].forEach(ch=>{const c=document.createElement('span'); c.textContent=ch; c.style.opacity='0'; wd.appendChild(c); chars.push(c)});
-    box.appendChild(wd); if((w==='families.'&&arr[wi+1]==='We')||(w==='medicines'&&arr[wi+1]==='that'&&!MOBILE)||false) box.appendChild(document.createElement('br')); else if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
+    box.appendChild(wd); if(wi<arr.length-1) box.appendChild(document.createTextNode(' ')) });
   const dz=document.querySelector('.dz'); let tries=0;
   const iv=setInterval(()=>{ tries++; if((dz&&dz.classList.contains('on'))||tries>200){ clearInterval(iv); setTimeout(()=>{ p.classList.remove('hidebox'); let i=0; const t=setInterval(()=>{ for(let k=0;k<3&&i<chars.length;k++) chars[i++].style.opacity='1'; if(i>=chars.length){ clearInterval(t); setTimeout(()=>{const c=document.querySelector('.hctas'); c&&c.classList.add('on')},120); const emp=[...box.querySelectorAll('span[style*=inline-block]')].find(w=>w.textContent==='empower'); if(emp){ [...emp.children].forEach((c,j)=>setTimeout(()=>c.classList.add('fire'),260+j*70)); setTimeout(()=>{emp.classList.add('glow');if(!window.__litT0)window.__litT0=performance.now(); const sb=document.getElementById('seqbg'); if(sb){  } },260+emp.children.length*70+150) } } },16) },200) } },100);
 })();
