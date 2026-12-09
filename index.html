@@ -1203,8 +1203,9 @@ function drawDelivery(t){
   const nC=6, cellH=(bot-top)/nC;
   // soft halo in brain tissue, grows as distribution completes
   // vessel walls
-  ctx.strokeStyle=INK; ctx.lineWidth=1.2; ctx.globalAlpha=.55;
-  ctx.beginPath(); ctx.moveTo(0,top); ctx.lineTo(memX-24,top); ctx.moveTo(0,bot); ctx.lineTo(memX-24,bot); ctx.stroke(); ctx.globalAlpha=1;
+  const clr=reduce?0:sm(9.4,10.6,T), keep=1-clr; // once the cells are lit, the vessel and capsids fade and only the neurons remain
+  ctx.strokeStyle=INK; ctx.lineWidth=1.2; ctx.globalAlpha=.55*keep;
+  if(keep>.01){ctx.beginPath(); ctx.moveTo(0,top); ctx.lineTo(memX-24,top); ctx.moveTo(0,bot); ctx.lineTo(memX-24,bot); ctx.stroke();} ctx.globalAlpha=1;
   // neurons (dendrites + soma)
   const base=Math.min(brainW,brainH);
   DV.neurons.forEach((n,i)=>{
@@ -1224,11 +1225,12 @@ function drawDelivery(t){
     ctx.globalAlpha=1;
   });
   // blood-brain barrier: a column of endothelial cells with narrow junctions
-  for(let i=0;i<nC;i++){
+  for(let i=0;keep>.01&&i<nC;i++){
+    ctx.globalAlpha=keep;
     const y0=top+i*cellH+4, hh=cellH-8, x0=memX-22, ww=44, r=22;
     ctx.beginPath(); ctx.moveTo(x0+r,y0); ctx.arcTo(x0+ww,y0,x0+ww,y0+hh,r); ctx.arcTo(x0+ww,y0+hh,x0,y0+hh,r); ctx.arcTo(x0,y0+hh,x0,y0,r); ctx.arcTo(x0,y0,x0+ww,y0,r); ctx.closePath();
-    ctx.fillStyle='rgba(16,38,34,.035)'; ctx.fill(); ctx.strokeStyle=INK; ctx.globalAlpha=.8; ctx.lineWidth=1.3; ctx.stroke();
-    ctx.globalAlpha=.3; ctx.beginPath(); ctx.ellipse(memX,y0+hh-14,6,Math.min(9,hh*.1),0,0,6.2832); ctx.fillStyle=INK; ctx.fill(); ctx.globalAlpha=1;
+    ctx.fillStyle='rgba(16,38,34,.035)'; ctx.fill(); ctx.strokeStyle=INK; ctx.globalAlpha=.8*keep; ctx.lineWidth=1.3; ctx.stroke();
+    ctx.globalAlpha=.3*keep; ctx.beginPath(); ctx.ellipse(memX,y0+hh-14,6,Math.min(9,hh*.1),0,0,6.2832); ctx.fillStyle=INK; ctx.fill(); ctx.globalAlpha=1;
   }
   // letters: flow in the vessel, gather at the barrier, cross through the junctions, spread to neurons
   ctx.textAlign='center'; ctx.textBaseline='middle';
@@ -1249,7 +1251,7 @@ function drawDelivery(t){
       const e=eio(u3); x=lerp(xOut,nx,e)+Math.sin(u3*9+q.wob)*6*(1-e); y=lerp(cy,ny,e)+Math.cos(u3*7+q.wob)*8*Math.sin(u3*3.14);
       a=1-sm(.78,1,u3); sc=1-.45*sm(.78,1,u3);
     }
-    if(a<=.01) return;
+    a*=keep; if(a<=.01) return;
     const rr=(9+q.lane*4)*sc*(w<520?.62:1);
     if(inCell){const pul=.5+.5*Math.sin(T*8+q.wob); ctx.globalAlpha=.9; ctx.strokeStyle='#102622'; ctx.lineWidth=1; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.arc(x,y,rr+5+pul,0,6.2832); ctx.stroke(); ctx.setLineDash([]); ctx.fillStyle='rgba(205,235,165,.55)'; ctx.fill()}
     capsid(ctx,x,y,rr,q.wob+tt*(.4+q.v*.3),a,true,q.col);
