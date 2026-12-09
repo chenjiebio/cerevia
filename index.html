@@ -1250,9 +1250,6 @@ function drawDelivery(t){
     ctx.beginPath(); ctx.moveTo(x0+rTL,y0); ctx.lineTo(x1-r,y0); ctx.arcTo(x1,y0,x1,y0+r,r); ctx.lineTo(x1,y1-r); ctx.arcTo(x1,y1,x1-r,y1,r); ctx.lineTo(x0+rBL,y1); if(rBL) ctx.arcTo(x0,y1,x0,y1-rBL,rBL); else ctx.lineTo(x0,y1); ctx.lineTo(x0,y0+rTL); if(rTL) ctx.arcTo(x0,y0,x0+rTL,y0,rTL); else ctx.lineTo(x0,y0); ctx.closePath();
     const cg=ctx.createLinearGradient(x0,0,x1,0); cg.addColorStop(0,'rgba(205,235,165,.14)'); cg.addColorStop(1,'rgba(205,235,165,.42)'); ctx.fillStyle=cg; ctx.fill();
     ctx.strokeStyle=INK; ctx.globalAlpha=.72*keep; ctx.lineWidth=1.3; ctx.stroke();
-    // nucleus and a couple of organelles
-    ctx.globalAlpha=keep; ctx.beginPath(); ctx.ellipse(memX+ww*.16,cy0+hh*.2,ww*.17,hh*.14,0,0,6.2832); ctx.fillStyle='rgba(16,38,34,.12)'; ctx.fill(); ctx.strokeStyle='rgba(16,38,34,.45)'; ctx.lineWidth=1; ctx.stroke();
-    ctx.fillStyle='rgba(16,38,34,.3)'; ctx.beginPath(); ctx.ellipse(memX+ww*.2,cy0-hh*.28,ww*.06,hh*.04,.4,0,6.2832); ctx.ellipse(memX+ww*.3,cy0-hh*.18,ww*.05,hh*.035,-.3,0,6.2832); ctx.fill();
     // tight junction between this cell and the next
     if(i<nC-1){ ctx.fillStyle=INK; ctx.globalAlpha=.75*keep; ctx.beginPath(); ctx.roundRect?ctx.roundRect(x0+ww*.22,y1-1.6,ww*.56,3.2,1.6):ctx.rect(x0+ww*.22,y1-1.6,ww*.56,3.2); ctx.fill() }
     ctx.restore();
