@@ -1775,7 +1775,9 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
     const padL=parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60, boxW=Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=Math.min(h*.28,220);
     let fs=boxH/.72; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; let tw=g.measureText('AI').width; if(tw>boxW){fs*=boxW/tw; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width}
-    g.textAlign='left'; const ax=padL, ay=top+fs*.72; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
+    g.textAlign='left'; const hh=cv.parentElement.querySelector('h2'); let ay=top+fs*.72; if(hh){ const ll=hh.querySelectorAll('.ln'), L=ll[ll.length-1]||hh, vt=hh.offsetParent; ay=(vt?vt.offsetTop:0)+L.offsetTop+L.offsetHeight-L.offsetHeight*.16 }
+    let asc=g.measureText('AI').actualBoundingBoxAscent||fs*.72; if(ay-asc<92){ fs*=Math.max(.3,(ay-92)/asc); g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width }
+    const ax=padL; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
     const d=g.getImageData(0,0,m.width,m.height).data; mask=new Float32Array(cols*rows);
     for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++){const px=Math.min(m.width-1,Math.floor((c+.5)*cw+(w-cols*cw)/2)), py=Math.min(m.height-1,Math.floor((r2+.5)*ch)); mask[r2*cols+c]=d[(py*m.width+px)*4+3]/255}
   }
@@ -1790,8 +1792,8 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
       const i=r*cols+c, px=ox+c*cw+cw/2, py=r*ch+ch/2, m=mask[i]>.5;
       const found=m&&fade>0;
       let L, a;
-      if(found){ L=SEQ[(i*7)%N]; const dl=((i*2654435761)>>>0)%1000/1000*.35, f=clamp((fade-dl)/.65); a=.1+(.9-.1)*f*f*(3-2*f); if(f<=0) a=.1+.1*(.5+.5*Math.sin(i*12.9898+t*2)) }
-      else { const tick=Math.floor(t*(2.2+(i%5)*.5)+i*.37); L=SEQ[(i*13+tick*29)%N]; a=.05+.1*(.5+.5*Math.sin(i*12.9898+t*(1.2+(i%7)*.2))) }
+      if(found){ L=SEQ[(i*7)%N]; const dl=((i*2654435761)>>>0)%1000/1000*.35, f=clamp((fade-dl)/.65); a=.1+(.9-.1)*f*f*(3-2*f); if(f<=0) continue }
+      else continue;
       ctx.fillStyle='rgba(16,38,34,'+a.toFixed(3)+')'; ctx.fillText(L,px,py);
     }
   }
