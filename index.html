@@ -699,6 +699,18 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 @media(min-width:1100px){#about h2 .ln:nth-child(2){margin-left:clamp(2rem,5vw,5.5rem)}}
 #about h2 .ln:nth-child(2),#about h2 .ln:nth-child(2) em{color:#2f7a3d}
 @media(min-width:861px){#about{padding-top:clamp(150px,22vh,260px);padding-bottom:clamp(16px,2vh,32px)}}
+/* short laptop screens: fit the whole footer in one screen */
+@media(min-width:861px) and (max-height:880px){
+  footer{min-height:100vh;min-height:100svh;padding-top:80px;padding-bottom:14px}
+  footer .cform{gap:.5rem;padding-top:0}
+  footer .crow{gap:.6rem}
+  footer .cform label{gap:.2rem}
+  footer .cform input,footer .cform textarea{padding:.5rem .7rem;font-size:.92rem}
+  footer .cform textarea{min-height:0;height:3.6rem}
+  footer .cbtn{padding:.65rem 1.3rem}
+  footer .fbase{padding-top:.7rem}
+  footer .fgrid .fcols{padding-top:.8rem}
+}
 
 /* hero: centre of gravity in the middle of the screen, with two calm calls to action */
 @media(min-width:861px){
@@ -2346,7 +2358,7 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     const r=cv.getBoundingClientRect(); w=r.width; h=r.height; if(!w||!h){mask=null;return} dpr=Math.min(devicePixelRatio||1,2); cv.width=w*dpr; cv.height=h*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     const mob=w<860; cw=mob?6:10; ch=mob?9:14; cols=Math.floor(w/cw); rows=Math.floor(h/ch);
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const MW=m.width, MH=m.height; const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
-    const lines=mob?['Cere','via']:['Cerevia']; let fs=h*.5; g.font='600 '+fs+'px Geist,Helvetica,Arial,sans-serif'; const widest=Math.max(...lines.map(L=>g.measureText(L).width)); const lim=mob?.86:.88; if(widest>w*lim){fs*=w*lim/widest}
+    const lines=mob?['Cere','via']:['Cerevia']; let fs=h<720?h*.4:h*.5; g.font='600 '+fs+'px Geist,Helvetica,Arial,sans-serif'; const widest=Math.max(...lines.map(L=>g.measureText(L).width)); const lim=mob?.86:.88; if(widest>w*lim){fs*=w*lim/widest}
     g.font='600 '+fs+'px Geist,Helvetica,Arial,sans-serif'; g.strokeStyle='#fff'; g.lineJoin='round'; g.lineWidth=fs*.1;
     const lh=fs*.8, base=mob?h-Math.min(92,h*.07):h*.87; lines.forEach((L,i)=>{const y=base-(lines.length-1-i)*lh; g.strokeText(L,w/2,y); g.fillText(L,w/2,y)});
     const d=g.getImageData(0,0,MW,MH).data; mask=new Float32Array(cols*rows);
