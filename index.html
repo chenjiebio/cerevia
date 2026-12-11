@@ -2606,7 +2606,7 @@ if(MOBILE){
   if(!lenis) return; let busy=false;
   const pages=()=>['#hero','#science','#rna','#focus','#platform','#about','footer'].map(q=>$(q)).filter(Boolean);
   const maxY=()=>document.documentElement.scrollHeight-innerHeight;
-  const yOf=el=>Math.min(Math.round(el.getBoundingClientRect().top+scrollY()),maxY());
+  const yOf=el=>el.id==='contact'?maxY():Math.min(Math.round(el.getBoundingClientRect().top+scrollY()),maxY());
   const desktop=()=>matchMedia('(min-width:861px) and (hover:hover)').matches;
   function go(dir){
     const ps=pages(), ys=ps.map(yOf), y=scrollY(); let idx=0,best=1e9; ys.forEach((v,i)=>{const d=Math.abs(v-y); if(d<best){best=d;idx=i}});
