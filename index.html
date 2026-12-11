@@ -1350,15 +1350,15 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 <!-- 05 PLATFORM -->
 <section id="platform" class="solid-dark">
   <div class="fly">
-    <canvas id="pf" role="img" aria-label="A data flywheel. Outer ring: organs that delivery reaches, with the brain as the target. Middle ring: a sequence of nucleotides linking delivery, biology, data and AI. Inner ring: DNA, RNA and protein."></canvas>
+    <canvas id="pf" role="img" aria-label="A data flywheel. Outer ring: organs that delivery reaches, with the brain as the target. Middle ring: a sequence of nucleotides linking delivery, biology, data and continuous learning. Inner ring: DNA, RNA and protein."></canvas>
     <div class="fr">
       <h2 class="t-headline one">Data-driven <em>learning loop</em></h2>
-      <p class="t-body dc" style="margin-top:1.4rem">From initial screening to clinical outcomes, every data point builds a structured knowledge base for future medicine design.</p>
+      <p class="t-body dc" style="margin-top:1.4rem">Focused on the CNS, we structure every program’s data end to end, from first screen to clinical outcome, and keep learning.</p>
       <ul class="flist">
         <li><span class="t-cap">Delivery</span><span class="t-body">Where medicines go across the body</span></li>
         <li><span class="t-cap">Biology</span><span class="t-body">How DNA, RNA and protein respond</span></li>
         <li><span class="t-cap">Data</span><span class="t-body">Every result, captured as structured data</span></li>
-        <li><span class="t-cap">AI</span><span class="t-body">Patterns learned from every turn</span></li>
+        <li><span class="t-cap">Learning</span><span class="t-body">Each program informs the next</span></li>
       </ul>
     </div>
   </div>
@@ -2119,7 +2119,7 @@ function drawPlatform(t){
     ctx.globalAlpha=.4+.6*k; ctx.fillStyle=INK;
     ctx.fillText(MECP2[(300+i)%MECP2.length],cx+Math.cos(a)*R,cy+Math.sin(a)*R)}
   ctx.globalAlpha=1;
-  [['DELIVERY',-90],['BIOLOGY',180],['DATA',90],['AI',0]].forEach(([lab,deg])=>{
+  [['DELIVERY',-90],['BIOLOGY',180],['DATA',90],['LEARNING',0]].forEach(([lab,deg])=>{
     const a=rad(deg), x=cx+Math.cos(a)*R, y=cy+Math.sin(a)*R;
     let dd=((a+1.5708-head+9.4248)%6.2832); dd=Math.min(dd,6.2832-dd); const k=Math.max(0,1-dd/.6);
     ctx.fillStyle=PBG; ctx.beginPath(); ctx.arc(x,y,12,0,6.2832); ctx.fill();
@@ -2381,10 +2381,10 @@ const MECP2="GCGCGCGCTCCCTCCTCTCGGAGAGAGGGCTGTGGTAAAAGCCGTCCGGAAAATGGCCGCCGCCGCC
     cols=Math.floor(w/cw); rows=Math.floor(h/ch);
     const m=document.createElement('canvas'); m.width=Math.floor(w); m.height=Math.floor(h); const g=m.getContext('2d'); g.fillStyle='#fff'; g.textAlign='center'; g.textBaseline='alphabetic';
     const onPhone=cv.parentElement.classList.contains('vtop'), padL=onPhone?0:(parseFloat(getComputedStyle(cv.parentElement).paddingLeft)||60), boxW=onPhone?w*.9:Math.min(w*.2,340), top=Math.max(92,h*.115), boxH=onPhone?h*.9:Math.min(h*.28,220);
-    let fs=boxH/.72; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; let tw=g.measureText('AI').width; if(tw>boxW){fs*=boxW/tw; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width}
+    let fs=boxH/.72; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; let tw=g.measureText('CNS').width; if(tw>boxW){fs*=boxW/tw; g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('CNS').width}
     g.textAlign='left'; const hh=cv.parentElement.querySelector('h2'); let ay=onPhone?h-4:top+fs*.72; if(hh&&!onPhone){ const ll=hh.querySelectorAll('.ln'), L=ll[ll.length-1]||hh, vt=hh.offsetParent; ay=(vt?vt.offsetTop:0)+L.offsetTop+L.offsetHeight-L.offsetHeight*.16 }
-    let asc=g.measureText('AI').actualBoundingBoxAscent||fs*.72; if(!onPhone&&ay-asc<92){ fs*=Math.max(.3,(ay-92)/asc); g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('AI').width }
-    const ax=onPhone?(w-tw)/2:padL; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('AI',ax,ay); g.fillText('AI',ax,ay);
+    let asc=g.measureText('CNS').actualBoundingBoxAscent||fs*.72; if(!onPhone&&ay-asc<92){ fs*=Math.max(.3,(ay-92)/asc); g.font='700 '+fs+'px Geist,Helvetica,Arial,sans-serif'; tw=g.measureText('CNS').width }
+    const ax=onPhone?(w-tw)/2:padL; g.strokeStyle='#fff'; g.lineWidth=fs*.04; g.lineJoin='round'; g.strokeText('CNS',ax,ay); g.fillText('CNS',ax,ay);
     const d=g.getImageData(0,0,m.width,m.height).data; mask=new Float32Array(cols*rows);
     for(let r2=0;r2<rows;r2++)for(let c=0;c<cols;c++){const px=Math.min(m.width-1,Math.floor((c+.5)*cw+(w-cols*cw)/2)), py=Math.min(m.height-1,Math.floor((r2+.5)*ch)); mask[r2*cols+c]=d[(py*m.width+px)*4+3]/255}
   }
