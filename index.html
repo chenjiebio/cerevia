@@ -1357,7 +1357,6 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
       <div class="ph"><b style="--w:14%"></b></div>
     </div>
   </div>
-  <p class="plx"><span class="t-cap">Platform extension</span>Brain as a bioreactor: precise brain delivery can let brain cells produce therapeutic proteins, such as anti-tau nanobodies and lysosomal enzymes.</p>
 </section>
 
 <!-- 05 PLATFORM -->
@@ -1445,7 +1444,7 @@ if(MOBILE){
     { const rna=$('#rna'), hd=$('#rna .head'), mods=$('#rna .mods');
       if(rna&&hd&&mods){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append(hd); b.append(mods); rna.append(a,b) } }
     { const fo=$('#focus'), hd=$('#focus .head'), pl=$('#focus .pl'), px=$('#focus .plx');
-      if(fo&&hd&&pl&&px){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append(hd,pl); b.append(px); fo.append(a,b) } }
+      if(fo&&hd&&pl){ const a=document.createElement('div'); a.className='pgA'; a.append(hd,pl); fo.append(a) } }
     const fly=$('#platform .fly'), pf=$('#pf'), fr=$('#platform .fr');
     if(fly&&pf&&fr){ const a=document.createElement('div'), b=document.createElement('div'); a.className='pgA'; b.className='pgB'; a.append($('h2',fr),pf,$('p',fr)); b.append($('.flist',fr)); fly.textContent=''; fly.append(a,b) }
     const ft=$('#contact'), sl=$('.fslogan',ft), fc=$('.fcols',ft), form=$('#cform'), fb=$('.fbase',ft), fw=$('#fw');
