@@ -469,39 +469,31 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 }
 
 
-/* engine: pod architecture on a shared AI core */
+/* engine: choose what you bring, see what we do together */
 #ov-engine .ovlede{max-width:none}
-#ov-engine .arch{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(1.2rem,3vw,3rem);margin-top:clamp(.9rem,3vh,2rem);align-items:stretch}
-#ov-engine .astack{display:grid;gap:clamp(.5rem,1.4vh,.9rem)}
-#ov-engine .aus{display:flex;gap:.6rem}
-#ov-engine .aus span{font:500 .78rem/1 Geist,Helvetica,Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:.5rem 1rem;border:1px solid rgba(255,255,255,.55);border-radius:999px}
-#ov-engine .pods{display:grid;grid-template-columns:1fr 1fr;gap:clamp(.6rem,1.4vw,1.1rem)}
-#ov-engine .pod,#ov-engine .cb{border:1px solid rgba(205,235,165,.5);border-radius:12px;padding:clamp(.7rem,1.6vh,1.1rem) clamp(.8rem,1.4vw,1.2rem);display:grid;gap:.3rem;align-content:start}
-#ov-engine .pod .t-cap,#ov-engine .cb .t-cap{color:var(--botanical)}
-#ov-engine .t-title{font-size:clamp(1.1rem,1.5vw,1.55rem);line-height:1.1}
-#ov-engine .t-body{opacity:.85;font-size:clamp(.88rem,1vw,1.05rem);line-height:1.3}
-#ov-engine .aband{padding:.55rem 1rem;border-radius:10px;background:rgba(205,235,165,.14);font:500 .78rem/1.2 Geist,Helvetica,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-#ov-engine .aband em{font-style:normal;color:var(--botanical);letter-spacing:.08em}
-#ov-engine .acore{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(.6rem,1.4vw,1.1rem)}
-#ov-engine .cd{background:#CDEBA5;border-color:#CDEBA5;color:#0b211b}
-#ov-engine .cd .t-cap{color:#2f5a2a}
-#ov-engine .cd .t-title,#ov-engine .cd .t-body{color:#0b211b;opacity:1}
-#ov-engine .mdl{list-style:none;margin:.2rem 0 0;padding:0;display:grid;gap:.28rem}
-#ov-engine .mdl li{display:grid;grid-template-columns:6.4rem 1fr;gap:.6rem;font-size:clamp(.82rem,.95vw,1rem);line-height:1.2}
-#ov-engine .mdl li span{opacity:.6;font-size:.75em;letter-spacing:.1em;text-transform:uppercase;align-self:center}
-#ov-engine .mdl li b{font-weight:500}
-#ov-engine .mdots{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;max-width:14rem;margin:.1rem 0}
-#ov-engine .mdots i{aspect-ratio:1;border-radius:50%;background:rgba(11,33,27,.2);animation:mdd 6s ease-in-out infinite;animation-delay:var(--d)}
-@keyframes mdd{0%,8%{background:rgba(11,33,27,.2)}28%,88%{background:#2f7a3d}100%{background:rgba(11,33,27,.2)}}
-#ov-engine .afun{display:grid;gap:.5rem;align-content:start}
-#ov-engine .afun .t-cap{color:var(--botanical)}
-#ov-engine .fb{padding:clamp(.6rem,1.5vh,1rem) clamp(.8rem,1.2vw,1.1rem);border-radius:10px;background:linear-gradient(90deg,rgba(205,235,165,.35),rgba(205,235,165,.08));display:grid;gap:.2rem}
-#ov-engine .fb b{font-weight:500;font-size:clamp(1.05rem,1.4vw,1.4rem)}
-#ov-engine .fb span{font-size:clamp(.82rem,.95vw,1rem);opacity:.85;line-height:1.25}
-#ov-engine .f1{width:100%}#ov-engine .f2{width:86%}#ov-engine .f3{width:72%}#ov-engine .f4{width:58%}
-#ov-engine .pcta{margin-top:clamp(.8rem,2.4vh,1.6rem)}
-@media(min-width:861px){#ov-engine.ov{padding-top:clamp(84px,12vh,120px);padding-bottom:12px}#ov-engine .t-headline{font-size:clamp(2rem,min(4.2vw,8vh),4rem);line-height:1.02}}
-@media(max-width:860px){#ov-engine .arch{grid-template-columns:1fr}#ov-engine .pods,#ov-engine .acore{grid-template-columns:1fr}#ov-engine .f2,#ov-engine .f3,#ov-engine .f4{width:100%}#ov-engine .mdl li{grid-template-columns:5.6rem 1fr}#ov-engine .aus{flex-wrap:wrap}}
+#ov-engine .eng{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.7fr);gap:clamp(1.2rem,3.4vw,3.4rem);margin-top:clamp(1rem,3.5vh,2.4rem);align-items:stretch}
+#ov-engine .esel{display:grid;gap:.6rem;align-content:start}
+#ov-engine .esel .t-cap{color:var(--botanical);margin-bottom:.2rem}
+#ov-engine .esel button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:.25rem;padding:clamp(.8rem,2vh,1.3rem) clamp(1rem,1.6vw,1.5rem);border:1px solid rgba(205,235,165,.5);border-radius:12px;color:#fff;transition:background .35s,color .35s}
+#ov-engine .esel button b{font-weight:500;font-size:clamp(1.1rem,1.5vw,1.55rem);line-height:1.15;letter-spacing:-.01em}
+#ov-engine .esel button span{font-size:clamp(.85rem,.95vw,1rem);opacity:.75}
+#ov-engine .esel button:hover{background:rgba(205,235,165,.12)}
+#ov-engine .esel button:focus-visible{outline:2px solid #CDEBA5;outline-offset:2px}
+#ov-engine .esel button[aria-selected="true"]{background:#CDEBA5;border-color:#CDEBA5;color:#0b211b}
+#ov-engine .esel button[aria-selected="true"] span{opacity:.8}
+#ov-engine .epan{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.2rem,2.6vh,2.2rem) clamp(1.4rem,3vw,3rem);align-content:center;padding-top:.4rem}
+#ov-engine .eline{position:absolute;left:0;right:0;top:-.2rem;height:1px;background:rgba(205,235,165,.28)}
+#ov-engine .eline i{position:absolute;left:0;top:-1px;height:3px;width:0;background:#CDEBA5}
+#ov-engine .epan.go .eline i{animation:esweep 1.6s ease-out forwards}
+@keyframes esweep{to{width:100%}}
+#ov-engine .estep{display:grid;gap:.5rem;align-content:start;transition:opacity .4s,transform .4s}
+#ov-engine .estep .t-cap{color:var(--botanical)}
+#ov-engine .estep .t-title{font-size:clamp(1.15rem,1.7vw,1.75rem);line-height:1.2;font-weight:300;letter-spacing:-.015em}
+#ov-engine .epan.sw .estep{opacity:0;transform:translateY(8px)}
+#ov-engine .eback{margin-top:clamp(.8rem,2.4vh,1.6rem);opacity:.78;font-size:clamp(.9rem,1vw,1.05rem)}
+#ov-engine .pcta{margin-top:clamp(.6rem,1.8vh,1.2rem)}
+@media(min-width:861px){#ov-engine.ov{padding-top:clamp(84px,12vh,120px);padding-bottom:12px}#ov-engine .t-headline{font-size:clamp(2rem,min(4vw,8vh),3.8rem);line-height:1.04;max-width:22ch}}
+@media(max-width:860px){#ov-engine .eng{grid-template-columns:1fr}#ov-engine .epan{grid-template-columns:1fr}}
 /* partnering v2: two visual cards on a nucleotide field */
 #ov-partnering{position:fixed}
 #pbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -1242,31 +1234,25 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 </div>
 
 <div class="ov" id="ov-engine" role="dialog" aria-modal="true" aria-label="Engine" hidden>
-  <div class="ovin"><h2 class="t-headline">AI-native, from sequence to synapse.</h2>
-    <p class="t-body ovlede">One engine, built as pods. It serves our own pipeline and yours, and turns every run into structured data.</p>
-    <div class="arch">
-      <div class="astack">
-        <div class="aus"><span>Our pipeline</span><span>Partner programs</span></div>
-        <div class="pods">
-          <div class="pod"><span class="t-cap">Pod 01</span><h3 class="t-title">Medicine</h3><p class="t-body">miRNA, siRNA and splicing designs for a given gene.</p></div>
-          <div class="pod"><span class="t-cap">Pod 02</span><h3 class="t-title">Delivery</h3><p class="t-body">Capsids and payloads for specific brain cell types.</p></div>
-        </div>
-        <div class="aband">Immunogenicity screen on every design</div>
-        <div class="acore">
-          <div class="cb"><span class="t-cap">AI core</span><h3 class="t-title">Open foundation models</h3><ul class="mdl"><li><span>DNA</span><b>Evo 2</b></li><li><span>Regulation</span><b>Borzoi</b></li><li><span>Protein</span><b>ESM-2 &middot; ProteinMPNN</b></li><li><span>Structure</span><b>Boltz-2</b></li><li><span>RNA and splicing</span><b>open sequence models</b></li></ul></div>
-          <div class="cb cd"><span class="t-cap">Proprietary</span><h3 class="t-title">Our brain dataset</h3><div class="mdots" aria-hidden="true"><i style="--d:0.00s"></i><i style="--d:0.93s"></i><i style="--d:1.85s"></i><i style="--d:0.28s"></i><i style="--d:1.20s"></i><i style="--d:2.12s"></i><i style="--d:0.55s"></i><i style="--d:1.48s"></i><i style="--d:2.40s"></i><i style="--d:0.82s"></i><i style="--d:1.75s"></i><i style="--d:0.17s"></i><i style="--d:1.10s"></i><i style="--d:2.02s"></i><i style="--d:0.45s"></i><i style="--d:1.38s"></i><i style="--d:2.30s"></i><i style="--d:0.72s"></i><i style="--d:1.65s"></i><i style="--d:0.07s"></i><i style="--d:1.00s"></i><i style="--d:1.93s"></i><i style="--d:0.35s"></i><i style="--d:1.27s"></i><i style="--d:2.20s"></i><i style="--d:0.62s"></i><i style="--d:1.55s"></i><i style="--d:2.48s"></i><i style="--d:0.90s"></i><i style="--d:1.82s"></i></div><p class="t-body">Sequence &middot; capsid &middot; cell type &middot; dose &middot; immune response &middot; outcome</p></div>
-        </div>
-        <div class="aband wet">Wet lab in neurons and mouse brain<em>&#8635; structured data returns to the dataset</em></div>
+  <div class="ovin"><h2 class="t-headline">Bring a brain problem. We design the answer with you.</h2>
+    <p class="t-body ovlede">AI trained on our own brain data, closed by wet-lab testing, built to co-design with partners.</p>
+    <div class="eng">
+      <div class="esel" role="tablist" aria-label="What are you bringing?">
+        <span class="t-cap">What are you bringing?</span>
+        <button type="button" role="tab" aria-selected="true" data-k="0"><b>A gene or mutation</b><span>to replace, silence or correct</span></button>
+        <button type="button" role="tab" aria-selected="false" data-k="1"><b>A medicine that must reach the brain</b><span>any payload, any target cell type</span></button>
+        <button type="button" role="tab" aria-selected="false" data-k="2"><b>A candidate to de-risk</b><span>a vector or sequence you plan to advance</span></button>
       </div>
-      <div class="afun">
-        <span class="t-cap">How we screen</span>
-        <div class="fb f1"><b>Generate</b><span>Thousands of designs in silico</span></div>
-        <div class="fb f2"><b>Rank</b><span>Fine-tuned models score each in brain cells</span></div>
-        <div class="fb f3"><b>Test</b><span>Top designs in neurons</span></div>
-        <div class="fb f4"><b>Validate</b><span>A few in the mouse brain</span></div>
+      <div class="epan" aria-live="polite">
+        <div class="eline" aria-hidden="true"><i></i></div>
+        <div class="estep"><span class="t-cap">01 &middot; You bring</span><p class="t-title" data-s="0"></p></div>
+        <div class="estep"><span class="t-cap">02 &middot; We design</span><p class="t-title" data-s="1"></p></div>
+        <div class="estep"><span class="t-cap">03 &middot; We test</span><p class="t-title" data-s="2"></p></div>
+        <div class="estep"><span class="t-cap">04 &middot; You get</span><p class="t-title" data-s="3"></p></div>
       </div>
     </div>
-    <p class="pcta t-title">To bring us your program, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
+    <p class="eback t-body">Every project writes structured data back into our brain dataset, so the next design starts smarter.</p>
+    <p class="pcta t-title">To start a conversation, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
   </div>
 </div>
 <div class="ov" id="ov-partnering" role="dialog" aria-modal="true" aria-label="Partnering" hidden>
@@ -2719,6 +2705,32 @@ if(hasGSAP&&!reduce){
 }else{
   pfState.p=1;dvState.p=1;
 }
+})();
+</script>
+<script>
+(function(){
+  const ov=document.getElementById('ov-engine'); if(!ov) return;
+  const D=[
+    ["A gene or mutation, and the brain disease it causes.","RNA medicines and gene cassettes: miRNA, siRNA, splicing modulators and CpG-free gene replacement.","Ranked designs go into human neurons, then the mouse brain.","Validated candidates with measured brain data."],
+    ["Your payload, and the brain cell type it has to reach.","Capsids and payloads co-optimized for that cell type.","Brain against liver, cell type by cell type.","A delivery ranking and a biodistribution dataset."],
+    ["A vector or sequence you plan to take forward.","A redesign that cuts CpG and other immune triggers.","Innate immune readouts in neurons and liver.","An immunogenicity report and a cleaner design."]
+  ];
+  const btn=[...ov.querySelectorAll('.esel button')], pan=ov.querySelector('.epan'), st=[...ov.querySelectorAll('.estep .t-title')];
+  let cur=-1, timer=null, user=false;
+  function set(k,instant){
+    if(k===cur) return; cur=k;
+    btn.forEach((b,i)=>b.setAttribute('aria-selected',i===k?'true':'false'));
+    const fill=()=>{ st.forEach((el,i)=>el.textContent=D[k][i]); pan.classList.remove('sw'); pan.classList.remove('go'); void pan.offsetWidth; pan.classList.add('go'); };
+    if(instant){ fill(); return }
+    pan.classList.add('sw'); setTimeout(fill,260);
+  }
+  btn.forEach((b,i)=>b.addEventListener('click',()=>{ user=true; clearInterval(timer); set(i) }));
+  set(0,true);
+  new MutationObserver(()=>{
+    clearInterval(timer);
+    if(!ov.hidden && !user) timer=setInterval(()=>{ if(!ov.hidden && !user) set((cur+1)%3) },6500);
+    if(ov.hidden){ user=false; set(0,true) }
+  }).observe(ov,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
