@@ -1182,6 +1182,25 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 #hero .lede span.fire,#hero .lede .glow span.fire{color:inherit!important;text-shadow:none!important;animation:none!important}
 .pcard .ln2{display:inline!important;text-wrap:pretty}.pcard .t-body{text-wrap:pretty}
 .pcard .t-body{text-align:justify;text-justify:inter-word;hyphens:none;text-wrap:wrap}
+
+/* phone polish round 1 */
+@media(max-width:860px){
+  h1,h2,.t-headline{text-wrap:balance}
+  p,.t-body,.lede{text-wrap:pretty}
+  #platform .pgB .flist .t-body{font-size:max(16px,calc(var(--u)*18))!important;color:rgba(255,255,255,.92)!important}
+  .steps li{opacity:.62}
+  #focus .stg span{color:rgba(16,38,34,.6)}
+  #focus .stg span.cur{color:#102622}
+  #contact .fcols a{display:inline-block;padding:calc(var(--u)*9) 0}
+  #contact .cbtn{width:100%;min-height:52px}
+  #cform input,#cform textarea{font-size:max(16px,calc(var(--u)*17))}
+  #cform textarea{height:calc(var(--u)*86)!important;min-height:calc(var(--u)*86)!important}
+  #platform .pgB{justify-content:flex-start!important;padding-top:calc(var(--u)*8)!important;padding-bottom:calc(var(--u)*36)!important}
+  #contact .fb .fbase{text-transform:none!important;letter-spacing:.02em!important;font-size:max(12px,calc(var(--u)*12.5))!important;color:rgba(255,255,255,.58)}
+  #contact .fb .fbase a{text-transform:none!important;letter-spacing:.02em!important;padding:calc(var(--u)*8) 0}
+  #platform .pgB .flist{margin-top:calc(var(--u)*10)!important}
+  #platform .pgA{padding-bottom:calc(var(--u)*26)!important}
+}
 </style>
 </head>
 <body>
@@ -1368,7 +1387,7 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
       <h2 class="t-headline one">Data-driven <em>learning loop</em></h2>
       <p class="t-body dc" style="margin-top:1.4rem">CNS-focused, with structured data across every program, from first screen to clinical, enabling continuous learning in loop.</p>
       <ul class="flist">
-        <li><span class="t-cap">Delivery</span><span class="t-body">Biodistribution and cell-type targeting</span></li>
+        <li><span class="t-cap">Delivery</span><span class="t-body"><span>Biodistribution and <span style="white-space:nowrap">cell-type</span> targeting</span></span></li>
         <li><span class="t-cap">Biology</span><span class="t-body">Response at the DNA, RNA and protein level</span></li>
         <li><span class="t-cap">Data</span><span class="t-body">Every result captured in structured form</span></li>
         <li><span class="t-cap">Learning</span><span class="t-body">Insights compound across programs</span></li>
@@ -1453,7 +1472,7 @@ if(MOBILE){
     $$('#focus .pl-row .c1 br').forEach(br=>br.replaceWith(' '));
     { const ai=$('#aiv'), vt=$('#about .vtop'); if(ai&&vt) vt.prepend(ai) }
     /* pipeline: say which stage each programme is at, since the phase header is hidden on phones */
-    { const labs=$$('#focus .pl-h .phs i').map(i=>i.textContent);
+    { const labs=$$('#focus .pl-h .phs i').map(i=>i.textContent.replace(/\s*candidate/i,''));
       $$('#focus .pl-row:not(.pl-h)').forEach(row=>{ const ph=$('.ph',row), bar=ph&&$('b',ph); const w=parseFloat((bar&&bar.getAttribute('style')||'').replace(/[^0-9.]/g,''))||0; const cur=Math.min(labs.length-1,Math.floor(w/25));
         const g=document.createElement('div'); g.className='stg'; labs.forEach((l,i)=>{ const e=document.createElement('span'); e.textContent=l; if(i===cur) e.className='cur'; g.appendChild(e) }); row.insertBefore(g,ph) }) }
   })();
@@ -2502,10 +2521,10 @@ $$('p,.t-title,.loop b,.steps li b,.row h3,.eq h3,.tab b,#rt,#rd').forEach(el=>{
   const keep=lenOf(build(MODS[0]).slice(0,3))+1;   // header and the unchanged cell line stay while the modality is edited
   function render(n){ let out='',left=n; for(let li=0;li<lines.length;li++){ for(const [cls,t] of lines[li]){ if(left<=0) break; const part=t.slice(0,left); left-=part.length; const esc=part.replace(/&/g,'&amp;').replace(/</g,'&lt;'); out+=cls?'<span class="'+cls+'">'+esc+'</span>':esc }
       if(left<=0) break; left-=1; out+='\n' } el.innerHTML=out+'<span class="cur"></span>' }
-  let inView=false, token=0;
+  let inView=false, token=0; if(!reduce) render(lenOf(lines.slice(0,1)));
   const charAt=(n)=>{ let left=n; for(const l of lines){ const txt=l.map(sg=>sg[1]).join(''); if(left<=txt.length) return left===0?'\n':txt[left-1]; left-=txt.length+1; if(left===0) return '\n' } return '' };
   function type(){ if(started) return; started=true; if(reduce){ render(total); return }
-    const my=++token; let n=0, phase='type';
+    const my=++token; let n=lenOf(build(MODS[0]).slice(0,1)), phase='type';
     function step(){ if(my!==token) return; if(!inView){ setTimeout(step,300); return }
       if(phase==='type'){ n++; render(n); if(n>=total){ phase='hold'; setTimeout(()=>{ phase='erase'; step() },2600); return }
         setTimeout(step, charAt(n)==='\n'?300:(charAt(n)===' '?60:30+Math.random()*60)); return }
