@@ -469,34 +469,6 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 }
 
 
-/* engine: the brain as a living letter field, plus what we do together */
-#ov-engine .ovin{max-width:none}
-#ov-engine .eg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(1rem,3vw,3.4rem);align-items:center;min-height:calc(100vh - clamp(96px,14vh,150px))}
-#ov-engine .ecv{width:100%;height:min(76vh,calc(52vw * .84));display:block}
-#ov-engine .etx{display:grid;gap:clamp(.6rem,1.6vh,1.1rem);align-content:center}
-#ov-engine .t-headline{font-size:clamp(1.9rem,min(3.1vw,6vh),3.2rem);line-height:1.06;max-width:none}
-#ov-engine .ovlede{max-width:none;opacity:.8}
-#ov-engine .elist{display:grid;margin-top:clamp(.3rem,1.2vh,.8rem);border-top:1px solid rgba(205,235,165,.28)}
-#ov-engine .elist .t-cap{color:var(--botanical);padding:.9rem 0 .6rem}
-#ov-engine .ei{cursor:pointer;display:grid;grid-template-columns:1fr;gap:.2rem;padding:clamp(.7rem,1.8vh,1.1rem) 0;border-top:1px solid rgba(205,235,165,.28);transition:color .3s}
-#ov-engine .ei b{font-weight:300;font-size:clamp(1.3rem,2vw,2.1rem);line-height:1.1;letter-spacing:-.02em;opacity:.55;transition:opacity .3s,color .3s}
-#ov-engine .ei .eh{font-size:clamp(.85rem,.95vw,1rem);opacity:.5}
-#ov-engine .ei:hover b{opacity:.85}
-#ov-engine .ei:focus-visible{outline:2px solid #CDEBA5;outline-offset:3px}
-#ov-engine .ei[aria-selected="true"] b{opacity:1;color:#CDEBA5}
-#ov-engine .ei[aria-selected="true"] .eh{opacity:.8}
-#ov-engine .ex{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
-#ov-engine .ex dl{overflow:hidden;margin:0;display:grid;gap:.55rem}
-#ov-engine .ei[aria-selected="true"] .ex{grid-template-rows:1fr}
-#ov-engine .ei[aria-selected="true"] .ex dl{padding-top:.8rem}
-#ov-engine .ex dl>div{display:grid;grid-template-columns:4.2rem 1fr;gap:.8rem;align-items:baseline}
-#ov-engine .ex dt{font:500 .72rem/1 Geist,Helvetica,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--botanical)}
-#ov-engine .ex dd{margin:0;font-size:clamp(.95rem,1.15vw,1.2rem);line-height:1.3;opacity:.92}
-#ov-engine .eback{opacity:.6;font-size:clamp(.85rem,.95vw,1rem)}
-#ov-engine .pcta{margin-top:0;font-size:clamp(1.1rem,1.5vw,1.6rem)}
-@media(min-width:861px){#ov-engine.ov{padding-top:clamp(84px,11vh,110px);padding-bottom:12px}}
-@media(min-width:861px) and (max-height:760px){#ov-engine .eback{display:none}#ov-engine .elist .t-cap{padding:.5rem 0 .3rem}#ov-engine .ei{padding:.5rem 0}#ov-engine .ei b{font-size:1.25rem}#ov-engine .ex dd{font-size:.92rem}#ov-engine .t-headline{font-size:1.9rem}}
-@media(max-width:860px){#ov-engine .eg{grid-template-columns:1fr;min-height:0}#ov-engine .ecv{height:36vh}#ov-engine .t-headline{font-size:1.9rem}}
 /* partnering v2: two visual cards on a nucleotide field */
 #ov-partnering{position:fixed}
 #pbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -1222,7 +1194,6 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
     <li><a href="#focus">Pipeline</a></li>
     <li><a href="#platform">Platform</a></li>
     <li><a href="#about">About</a></li>
-    <li><a href="#engine" data-ov="engine">Engine</a></li>
     <li><a href="#partnering" data-ov="partnering">Partnering</a></li>
     <li><a href="#news" data-ov="news">News</a></li>
     <li><a href="#team" data-ov="team">Team</a></li>
@@ -1233,24 +1204,9 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   <i class="prog" aria-hidden="true"></i>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <a href="#science">Science</a><a href="#focus">Pipeline</a><a href="#platform">Platform</a><a href="#about">About</a><a href="#engine" data-ov="engine">Engine</a><a href="#partnering" data-ov="partnering">Partnering</a><a href="#news" data-ov="news">News</a><a href="#team" data-ov="team">Team</a><a href="#careers" data-ov="careers">Careers</a><a href="#contact">Contact</a>
+  <a href="#science">Science</a><a href="#focus">Pipeline</a><a href="#platform">Platform</a><a href="#about">About</a><a href="#partnering" data-ov="partnering">Partnering</a><a href="#news" data-ov="news">News</a><a href="#team" data-ov="team">Team</a><a href="#careers" data-ov="careers">Careers</a><a href="#contact">Contact</a>
 </div>
 
-<div class="ov" id="ov-engine" role="dialog" aria-modal="true" aria-label="Engine" hidden>
-  <div class="ovin eg">
-    <canvas id="ecv" class="ecv" aria-hidden="true"></canvas>
-    <div class="etx">
-      <h2 class="t-headline">Bring a brain problem. We design the answer with you.</h2>
-      <p class="t-body ovlede">AI trained on our own brain data, closed by wet-lab testing.</p>
-      <div class="elist" role="tablist" aria-label="What are you bringing?">
-        <span class="t-cap">What are you bringing?</span>
-        <div class="ei" role="tab" tabindex="0" aria-selected="true" data-k="0"><b>A gene or mutation</b><span class="eh">to replace, silence or correct</span><div class="ex"><dl><div><dt>Design</dt><dd>RNA medicines and gene cassettes: miRNA, siRNA, splicing, CpG-free replacement.</dd></div><div><dt>Test</dt><dd>Human neurons, then the mouse brain.</dd></div><div><dt>Get</dt><dd>Validated candidates with measured brain data.</dd></div></dl></div></div><div class="ei" role="tab" tabindex="0" aria-selected="false" data-k="1"><b>A medicine that must reach the brain</b><span class="eh">any payload, any target cell type</span><div class="ex"><dl><div><dt>Design</dt><dd>Capsids and payloads co-optimized for your cell type.</dd></div><div><dt>Test</dt><dd>Brain against liver, cell type by cell type.</dd></div><div><dt>Get</dt><dd>A delivery ranking and biodistribution data.</dd></div></dl></div></div><div class="ei" role="tab" tabindex="0" aria-selected="false" data-k="2"><b>A candidate to de-risk</b><span class="eh">a vector or sequence you plan to advance</span><div class="ex"><dl><div><dt>Design</dt><dd>A redesign that cuts CpG and other immune triggers.</dd></div><div><dt>Test</dt><dd>Innate immune readouts in neurons and liver.</dd></div><div><dt>Get</dt><dd>An immunogenicity report and a cleaner design.</dd></div></dl></div></div>
-      </div>
-      <p class="eback t-body">Every project writes structured data back into our brain dataset.</p>
-      <p class="pcta t-title">To start, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
-    </div>
-  </div>
-</div>
 <div class="ov" id="ov-partnering" role="dialog" aria-modal="true" aria-label="Partnering" hidden>
   <canvas id="pbg" aria-hidden="true"></canvas>
   <div class="ovin"><h2 class="t-headline">Partnering</h2>
@@ -2701,63 +2657,6 @@ if(hasGSAP&&!reduce){
 }else{
   pfState.p=1;dvState.p=1;
 }
-})();
-</script>
-<script>
-(function(){
-  const ov=document.getElementById('ov-engine'); if(!ov) return;
-  const cv=document.getElementById('ecv'), ctx=cv.getContext('2d'), items=[...ov.querySelectorAll('.ei')];
-  const RA=1.186441, LET='ATGC'; let w=0,h=0,dpr=1,cw=11,ch=15,cols=0,rows=0,mask=null,Lt=null,cp=null,glow=null,fix=null,parts=[],mode=0,t0=0,run=false,loop=-1,lastSp=0,bb=null;
-  function build(){
-    const r=cv.getBoundingClientRect(); if(r.width<20||r.height<20) return false;
-    w=r.width;h=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
-    const mob=w<560; cw=mob?9:13; ch=mob?13:19; cols=Math.ceil(w/cw); rows=Math.ceil(h/ch);
-    const bw=Math.min(w*.98,h*.98*RA), bh=bw/RA, bx=(w-bw)/2, by=(h-bh)/2; bb={x0:bx/cw,x1:(bx+bw)/cw};
-    const mc=document.createElement('canvas'); mc.width=cols; mc.height=rows; const g=mc.getContext('2d'); const im=window.__brainImg;
-    if(im){ g.drawImage(im,bx/cw,by/ch,bw/cw,bh/ch) } else { g.fillStyle='#fff'; g.beginPath(); g.ellipse((bx+bw/2)/cw,(by+bh/2)/ch,bw/cw/2,bh/ch/2,0,0,7); g.fill() }
-    const d=g.getImageData(0,0,cols,rows).data; mask=new Float32Array(cols*rows);
-    for(let i=0;i<mask.length;i++){const al=d[i*4+3]/255; if(im){const lum=(.3*d[i*4]+.59*d[i*4+1]+.11*d[i*4+2])/255; mask[i]=al>0?al*(.4+.6*Math.min(1,lum*1.7)):0} else mask[i]=al}
-    Lt=new Uint8Array(mask.length); cp=new Uint8Array(mask.length); glow=new Float32Array(mask.length); fix=new Uint8Array(mask.length);
-    for(let i=0;i<Lt.length;i++) Lt[i]=(Math.random()*4)|0;
-    for(let r2=0;r2<rows;r2++)for(let c=0;c<cols-1;c++){const i=r2*cols+c; if(mask[i]>.35&&mask[i+1]>.35&&Math.random()<.07&&!cp[i-1>=0?i-1:0]){Lt[i]=3;Lt[i+1]=2;cp[i]=1;cp[i+1]=2}}
-    return true;
-  }
-  function reset(){ if(glow){glow.fill(0);fix.fill(0)} parts=[]; t0=performance.now(); loop=-1; lastSp=0 }
-  function pick(){ for(let k=0;k<200;k++){const i=(Math.random()*mask.length)|0; if(mask[i]>.5) return i} return 0 }
-  function frame(now){
-    if(ov.hidden){run=false;return} requestAnimationFrame(frame); if(!mask) return;
-    const t=(now-t0)/1000, per=5.4, li=Math.floor(t/per), ph=(t%per)/per, wx=-.12+ph*1.25;
-    if(li!==loop){loop=li; if(mode===2) fix.fill(0)}
-    ctx.clearRect(0,0,w,h); ctx.font='500 '+Math.round(ch*.74)+'px Geist,Helvetica,Arial,sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-    const span=bb.x1-bb.x0;
-    if(mode===1){
-      if(t-lastSp>.42&&parts.length<8){lastSp=t; const ti=pick(), tx=(ti%cols+.5)*cw, ty=(((ti/cols)|0)+.5)*ch; parts.push({x0:-10,y0:ty+(Math.random()-.5)*90,x1:tx,y1:ty,s:now,dur:1500+Math.random()*900,ti})}
-    }
-    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
-      const i=r*cols+c, m=mask[i]; if(m<.06) continue;
-      if(mode!==1){ const u=(c-bb.x0)/span; if(Math.abs(u-wx)<.05){glow[i]=1; if(mode===2&&cp[i]===1) fix[i]=1} if(mode===2&&cp[i]===2&&fix[i-1]) fix[i]=1 }
-      glow[i]*= mode===1?.993:.985; const gl=glow[i];
-      let L=Lt[i], col, a=.09+.2*m;
-      if(mode===2&&cp[i]){ if(fix[i]){ if(cp[i]===1) L=1; else L=0; col='205,235,165'; a=Math.max(a,.35+.5*gl) } else { col='255,92,80'; a=.5+.4*m } }
-      else if(gl>.03){ col='205,235,165'; a=a+gl*.7 } else col='255,255,255';
-      ctx.fillStyle='rgba('+col+','+Math.min(1,a).toFixed(2)+')'; ctx.fillText(LET[L],(c+.5)*cw,(r+.5)*ch+1);
-    }
-    if(mode===1){
-      for(let k=parts.length-1;k>=0;k--){const p=parts[k], f=Math.min(1,(now-p.s)/p.dur), e=1-Math.pow(1-f,3), x=p.x0+(p.x1-p.x0)*e, y=p.y0+(p.y1-p.y0)*e;
-        ctx.fillStyle='rgba(205,235,165,.35)'; ctx.fillRect(x-26,y-.7,26,1.4); ctx.fillStyle='#CDEBA5'; ctx.beginPath(); ctx.arc(x,y,3.2,0,7); ctx.fill();
-        if(f>=1){ const cc=p.ti%cols, rr=(p.ti/cols)|0; for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){ if(dx*dx+dy*dy>10) continue; const ii=(rr+dy)*cols+cc+dx; if(ii>=0&&ii<glow.length&&mask[ii]>.06) glow[ii]=1 } parts.splice(k,1) } }
-    }
-  }
-  function start(){ if(!build()) return; reset(); if(!run){run=true;requestAnimationFrame(frame)} }
-  function set(k){ if(k===mode&&items[k].getAttribute('aria-selected')==='true') return; mode=k; items.forEach((e,i)=>e.setAttribute('aria-selected',i===k?'true':'false')); reset() }
-  let timer=null,user=false;
-  items.forEach((e,i)=>{ e.addEventListener('click',()=>{user=true;clearInterval(timer);set(i)}); e.addEventListener('keydown',ev=>{ if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();user=true;clearInterval(timer);set(i)} }) });
-  new ResizeObserver(()=>{ if(!ov.hidden){ const was=mode; build(); reset() } }).observe(cv);
-  new MutationObserver(()=>{
-    clearInterval(timer);
-    if(!ov.hidden){ requestAnimationFrame(()=>requestAnimationFrame(start)); if(!user) timer=setInterval(()=>{ if(!ov.hidden&&!user) set((mode+1)%3) },9000) }
-    else { user=false; mode=0; items.forEach((e,i)=>e.setAttribute('aria-selected',i===0?'true':'false')) }
-  }).observe(ov,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 </body>
