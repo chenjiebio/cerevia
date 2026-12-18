@@ -1201,6 +1201,11 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
   #platform .pgB .flist{margin-top:calc(var(--u)*10)!important}
   #platform .pgA{padding-bottom:calc(var(--u)*26)!important}
 }
+/* phone polish round 5 */
+@media(max-width:860px){
+#contact .fb .fbase{text-wrap:balance}
+#platform .pgB .flist>*{border-color:rgba(255,255,255,.14)!important}
+}
 </style>
 </head>
 <body>
@@ -2122,7 +2127,7 @@ function drawPlatform(t){
   const head=((tt*.4)%1)*6.2832;
   ctx.textAlign='center'; ctx.textBaseline='middle';
   // outer ring: where delivery goes (organs). The brain is the target.
-  const RY=R*1.44, bigW=R*.5*1.5/2, RX=Math.max(RY,Math.min(w/2-R*.5-24,RY*1.9));
+  const RY=R*1.44, bigW=R*.5*1.5/2, RX=(innerWidth<=860)?RY:Math.max(RY,Math.min(w/2-R*.5-24,RY*1.9));
   ctx.strokeStyle=INK; ctx.globalAlpha=.1*orgA; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(cx,cy,RX,RY,0,0,6.2832); ctx.stroke();
   ORGS.forEach(([k,lab,deg],i)=>{
     const a=rad(deg), brain=k==='brain', sz=R*(brain?.5:.36), box=sz*(brain?1.5:1.6);
