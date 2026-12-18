@@ -482,6 +482,24 @@ footer .fslogan,footer .fcols{text-shadow:0 0 18px rgba(11,33,27,.9),0 0 6px rgb
 .pv .b2{animation-delay:.25s}.pv .b3{animation-delay:.5s}.pv .b4{animation-delay:.75s}
 @keyframes barup{0%{transform:scaleY(.12)}40%,85%{transform:scaleY(1)}100%{transform:scaleY(.12)}}
 @media(min-width:861px){#ov-access.ov{padding-top:clamp(84px,12vh,120px);padding-bottom:12px}#ov-access .t-headline{font-size:clamp(2.6rem,min(6.4vw,11vh),5.4rem);line-height:1}#ov-access .pduo{margin-top:clamp(1.2rem,4vh,2.6rem)}#ov-access .pv{max-height:clamp(60px,14vh,130px)}#ov-access .pcta{margin-top:clamp(.8rem,2.5vh,1.6rem)}}
+
+/* access: white cards */
+#ov-access .pcard{--goff:#fff;--gon:#2f7a3d;background:#fff;border-color:rgba(255,255,255,.9);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+#ov-access .pcard .t-cap{color:#2f7a3d}
+#ov-access .pcard .t-title{color:var(--ink)}
+#ov-access .pcard .acl{color:var(--ink);opacity:.82}
+#ov-access .pcard .acl li::before{background:#2f7a3d}
+#ov-access .pcard .pv{color:var(--ink)}
+#ov-access .pcard .pv line:not(.cut){stroke:rgba(16,38,34,.28)}
+#ov-access .pcard .pv circle[fill=none]{stroke:rgba(16,38,34,.6)}
+#ov-access .pcard .pv circle[fill="#CDEBA5"]{fill:#2f7a3d}
+#ov-access .pcard .pv .nuc{fill:#2f7a3d}
+#ov-access .pcard .pv .cgx{stroke:#2f7a3d}
+#ov-access .acm{color:var(--botanical)}
+.pv .mir{animation:mirdock 6s ease-in-out infinite}
+@keyframes mirdock{0%{transform:translateY(-34px);opacity:0}25%,72%{transform:translateY(0);opacity:1}92%,100%{transform:translateY(0);opacity:0}}
+.pv .cut{stroke-dasharray:100;animation:cutfade 6s ease-in-out infinite}
+@keyframes cutfade{0%,30%{opacity:1}55%,80%{opacity:0}100%{opacity:1}}
 /* partnering v2: two visual cards on a nucleotide field */
 #ov-partnering{position:fixed}
 #pbg{position:absolute;inset:0;width:100%;height:100%;z-index:0;display:block}
@@ -1223,14 +1241,16 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
 
 <div class="ov" id="ov-access" role="dialog" aria-modal="true" aria-label="Access" hidden>
   <div class="ovin"><h2 class="t-headline">From sequence to synapse.</h2>
-    <p class="t-body ovlede">An open platform to design, deliver and decode genetic medicines in the brain.</p>
+    <p class="t-body ovlede">Foundation models, trained on our own brain data and closed by wet-lab validation.</p>
     <div class="pduo acc">
       <div class="pcard">
         <svg viewBox="0 0 400 130" aria-hidden="true" class="pv">
-          <g class="seq"><text x="26" y="48" text-anchor="middle">A</text><text x="48" y="48" text-anchor="middle">T</text><text x="70" y="48" text-anchor="middle">G</text><text x="92" y="48" text-anchor="middle">C</text><text x="114" y="48" text-anchor="middle">G</text><text x="136" y="48" text-anchor="middle">A</text><text x="158" y="48" text-anchor="middle">T</text><text x="180" y="48" text-anchor="middle">C</text><text x="202" y="48" text-anchor="middle">C</text><text x="224" y="48" text-anchor="middle">G</text><text x="246" y="48" text-anchor="middle">T</text><text x="268" y="48" text-anchor="middle">A</text><text x="290" y="48" text-anchor="middle">G</text><text x="312" y="48" text-anchor="middle">C</text><text x="334" y="48" text-anchor="middle">G</text><text x="356" y="48" text-anchor="middle">T</text><text x="26" y="92" text-anchor="middle">T</text><text x="48" y="92" text-anchor="middle">A</text><text x="70" y="92" text-anchor="middle">C</text><text x="92" y="92" text-anchor="middle">G</text><text x="114" y="92" text-anchor="middle">C</text><text x="136" y="92" text-anchor="middle">T</text><text x="158" y="92" text-anchor="middle">A</text><text x="180" y="92" text-anchor="middle">G</text><text x="202" y="92" text-anchor="middle">G</text><text x="224" y="92" text-anchor="middle">C</text><text x="246" y="92" text-anchor="middle">A</text><text x="268" y="92" text-anchor="middle">T</text><text x="290" y="92" text-anchor="middle">C</text><text x="312" y="92" text-anchor="middle">G</text><text x="334" y="92" text-anchor="middle">C</text><text x="356" y="92" text-anchor="middle">A</text></g><rect class="cgx" x="81" y="28" width="44" height="28" rx="6"/><rect class="cgx" x="301" y="28" width="44" height="28" rx="6"/><rect class="cgx" x="59" y="72" width="44" height="28" rx="6"/>
+          <line x1="20" y1="82" x2="380" y2="82" stroke="rgba(16,38,34,.45)" stroke-width="3" stroke-linecap="round"/>
+          <line class="cut" x1="20" y1="82" x2="380" y2="82" stroke="#2f7a3d" stroke-width="3" stroke-linecap="round" pathLength="100"/>
+          <g class="mir"><rect x="150" y="52" width="100" height="10" rx="5" fill="#2f7a3d"/><g stroke="#2f7a3d" stroke-width="1.5"><line x1="164" y1="62" x2="164" y2="80"/><line x1="182" y1="62" x2="182" y2="80"/><line x1="200" y1="62" x2="200" y2="80"/><line x1="218" y1="62" x2="218" y2="80"/><line x1="236" y1="62" x2="236" y2="80"/></g></g>
         </svg>
-        <span class="t-cap">01 &middot; Design</span><h3 class="t-title">Optimize your vector</h3>
-        <ul class="acl"><li>CpG depletion and codon optimization</li><li>Promoter, enhancer and polyA selection</li><li>Fit to AAV packaging capacity</li></ul>
+        <span class="t-cap">01 &middot; RNA medicine design</span><h3 class="t-title">Design for your gene</h3>
+        <ul class="acl"><li>miRNA and siRNA silencing</li><li>Splicing modulation</li><li>Brain-specific off-target prediction</li></ul>
       </div>
       <div class="pcard">
         <svg viewBox="0 0 400 130" aria-hidden="true" class="pv">
@@ -1238,19 +1258,18 @@ header.nav.on-light::after{background:rgba(16,38,34,.35)}
           <g transform="translate(0,65)"><g class="aav" style="--d:-0.0s"><circle r="7" fill="#CDEBA5"/></g><g class="aav" style="--d:-1.5s"><circle r="7" fill="#CDEBA5"/></g><g class="aav" style="--d:-3.0s"><circle r="7" fill="#CDEBA5"/></g><g class="aav" style="--d:-4.5s"><circle r="7" fill="#CDEBA5"/></g></g>
           <circle class="cell" cx="340" cy="65" r="38" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.5"/><circle class="nuc" cx="340" cy="65" r="15" fill="#CDEBA5"/>
         </svg>
-        <span class="t-cap">02 &middot; Deliver</span><h3 class="t-title">Find the route to the brain</h3>
-        <ul class="acl"><li>Capsid and delivery screening</li><li>Cell-type targeting</li><li>Brain and liver biodistribution</li></ul>
+        <span class="t-cap">02 &middot; Delivery</span><h3 class="t-title">Co-develop delivery</h3>
+        <ul class="acl"><li>Capsid and payload co-optimization</li><li>Cell-type targeting in the brain</li><li>Brain and liver biodistribution</li></ul>
       </div>
       <div class="pcard">
         <svg viewBox="0 0 400 130" aria-hidden="true" class="pv">
-          <line x1="40" y1="110" x2="360" y2="110" stroke="rgba(205,235,165,.4)" stroke-width="1"/>
-          <rect class="bar b1" x="70" y="30" width="34" height="80" rx="4"/><rect class="bar b2" x="140" y="30" width="34" height="80" rx="4"/><rect class="bar b3" x="210" y="30" width="34" height="80" rx="4"/><rect class="bar b4" x="280" y="30" width="34" height="80" rx="4"/>
+          <g class="seq"><text x="26" y="48" text-anchor="middle">A</text><text x="48" y="48" text-anchor="middle">T</text><text x="70" y="48" text-anchor="middle">G</text><text x="92" y="48" text-anchor="middle">C</text><text x="114" y="48" text-anchor="middle">G</text><text x="136" y="48" text-anchor="middle">A</text><text x="158" y="48" text-anchor="middle">T</text><text x="180" y="48" text-anchor="middle">C</text><text x="202" y="48" text-anchor="middle">C</text><text x="224" y="48" text-anchor="middle">G</text><text x="246" y="48" text-anchor="middle">T</text><text x="268" y="48" text-anchor="middle">A</text><text x="290" y="48" text-anchor="middle">G</text><text x="312" y="48" text-anchor="middle">C</text><text x="334" y="48" text-anchor="middle">G</text><text x="356" y="48" text-anchor="middle">T</text><text x="26" y="92" text-anchor="middle">T</text><text x="48" y="92" text-anchor="middle">A</text><text x="70" y="92" text-anchor="middle">C</text><text x="92" y="92" text-anchor="middle">G</text><text x="114" y="92" text-anchor="middle">C</text><text x="136" y="92" text-anchor="middle">T</text><text x="158" y="92" text-anchor="middle">A</text><text x="180" y="92" text-anchor="middle">G</text><text x="202" y="92" text-anchor="middle">G</text><text x="224" y="92" text-anchor="middle">C</text><text x="246" y="92" text-anchor="middle">A</text><text x="268" y="92" text-anchor="middle">T</text><text x="290" y="92" text-anchor="middle">C</text><text x="312" y="92" text-anchor="middle">G</text><text x="334" y="92" text-anchor="middle">C</text><text x="356" y="92" text-anchor="middle">A</text></g><rect class="cgx" x="81" y="28" width="44" height="28" rx="6"/><rect class="cgx" x="301" y="28" width="44" height="28" rx="6"/><rect class="cgx" x="59" y="72" width="44" height="28" rx="6"/>
         </svg>
-        <span class="t-cap">03 &middot; Decode</span><h3 class="t-title">Know what worked</h3>
-        <ul class="acl"><li>Expression and activity readouts</li><li>Mouse in vivo testing</li><li>Structured data and benchmarking</li></ul>
+        <span class="t-cap">03 &middot; Immunogenicity</span><h3 class="t-title">Build in safety</h3>
+        <ul class="acl"><li>CpG and sequence de-risking</li><li>Innate immune readouts in neurons</li><li>Liver and off-target response</li></ul>
       </div>
     </div>
-    <p class="acm t-cap">Gene replacement &middot; Base editing &middot; RNA editing &middot; Silencing</p>
+    <p class="acm t-cap">Foundation models &middot; Our brain data &middot; Wet-lab validation &middot; Back into the model</p>
     <p class="pcta t-title">To bring us your program, write to <a class="ul" href="mailto:contact@cerevia.com">contact@cerevia.com</a></p>
   </div>
 </div>
